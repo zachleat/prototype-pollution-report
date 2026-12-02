@@ -610,7 +610,7 @@ function summarize(report, date, owned, vendoredUnder = new Map()) {
 		vulnerabilities: count([...rank.keys()].map(severityOf)),
 		advisories: count([...advisories.values()]),
 		vulnerablePackages: [...reached]
-			.map(([name, names]) => ({ name, severity: SEVERITIES[Math.max(...[...names].map(n => rank.get(n)))], vulnerabilities: count([...names].map(severityOf)) }))
+			.map(([name, names]) => ({ name, severity: SEVERITIES[Math.max(...[...names].map(n => rank.get(n)))], vulnerabilities: count([...names].map(severityOf)), advisories: [...new Set([...names].flatMap(n => vulns[n].via.filter(via => typeof via === "object" && isPublic(via)).map(via => advisoryId(via.url)).filter(Boolean)))].sort() }))
 			.sort((a, b) => SEVERITIES.indexOf(b.severity) - SEVERITIES.indexOf(a.severity) || a.name.localeCompare(b.name)),
 	};
 }

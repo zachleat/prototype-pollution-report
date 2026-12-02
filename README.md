@@ -4,7 +4,7 @@ Compares `npm audit` results over time for each framework's official packages. R
 
 - `node collect.js` adds today's snapshot to `data/snapshots.json`.
 - `node collect.js --months 12` backfills the first of each month for a year; dates can also be passed directly (`node collect.js 2025-06-01`), and `--only 11ty,astro` limits frameworks.
-- `node render.js` writes `index.html`.
+- `node render.js` writes `index.html` and a JSON API of each framework's latest per-package audit results at `https://ppr.zachleat.dev/api/<framework>.json`, listed in `/api/index.json`.
 
 Ecosystems are defined in `frameworks.js` as npm orgs (optionally narrowed by a `match` pattern) plus `include`/`exclude` lists. Deprecated, placeholder (`0.0.0`), nightly/edge/canary and platform-binary packages are skipped.
 

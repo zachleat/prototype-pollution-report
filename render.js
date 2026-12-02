@@ -1,4 +1,4 @@
-import { readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { faCircleCheck as faCircleCheckRegular, faCircleXmark } from "@fortawesome/free-regular-svg-icons";
 import { faArrowDown, faArrowUp, faArrowUpRightFromSquare, faBook, faBoxOpen, faCircleCheck, faCircleInfo, faCloud, faCloudBolt, faCloudRain, faCloudShowersHeavy, faCloudSun, faCube, faCubes, faListUl, faSun } from "@fortawesome/free-solid-svg-icons";
 import frameworks from "./frameworks.js";
@@ -878,3 +878,25 @@ for (const svg of document.querySelectorAll("svg[data-points]")) {
 
 await writeFile(OUTPUT, html);
 console.log(`Wrote index.html (${dates.length} dates)`);
+
+const API = new URL("./api/", import.meta.url);
+const origin = `https://${(await readFile(new URL("./CNAME", import.meta.url), "utf8")).trim()}`;
+const vulnCounts = v => ({ low: v?.low ?? 0, moderate: v?.moderate ?? 0, high: v?.high ?? 0, critical: v?.critical ?? 0, total: v?.total ?? 0 });
+await mkdir(API, { recursive: true });
+let apiIndex = [];
+for (let f of frameworks) {
+	let s = snapshots.findLast(s => s.framework === f.id && !s.error);
+	if (!s) {
+		continue;
+	}
+	let vulnerable = new Map(s.vulnerablePackages.map(p => [p.name, p]));
+	let packages = Object.fromEntries(Object.keys(s.packages).sort().map(name => {
+		let p = vulnerable.get(name);
+		return [name, { version: s.packages[name], vulnerabilities: vulnCounts(p?.vulnerabilities), ...(p ? p.advisories && { advisories: p.advisories } : { advisories: [] }) }];
+	}));
+	let core = s.core && { name: s.core.name, version: s.core.version, vulnerabilities: vulnCounts(s.core.vulnerabilities) };
+	await writeFile(new URL(`${f.id}.json`, API), JSON.stringify({ framework: f.id, date: s.date, collectedAt: s.collectedAt, core, packages }));
+	apiIndex.push({ id: f.id, name: f.name, date: s.date, url: `${origin}/api/${f.id}.json` });
+}
+await writeFile(new URL("index.json", API), JSON.stringify({ frameworks: apiIndex }));
+console.log(`Wrote api/ (${apiIndex.length} frameworks)`);
