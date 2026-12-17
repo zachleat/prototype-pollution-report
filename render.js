@@ -322,6 +322,10 @@ let correlation = pairs => {
 	return r == null ? "" : `<li>Across these ${pairs.length} frameworks, dependencies and vulnerabilities correlate at r = ${r.toFixed(2)}.</li>`;
 };
 
+// Each advisory counts once across frameworks, and stays hidden until snapshots record advisory severities.
+let uniqueSeverities = Object.assign({}, ...latest.map(({ s }) => s.advisorySeverities));
+let uniqueAdvisories = latest.some(({ s }) => s.advisorySeverities) ? `<p class="note">Currently <strong>${num(Object.keys(uniqueSeverities).length)}</strong> unique advisories across all ${latest.length} frameworks${pills(Object.fromEntries(SEVERITIES.map(sev => [sev, Object.values(uniqueSeverities).filter(v => v === sev).length])))}</p>` : "";
+
 let latestOf = f =>latest.find(l => l.f === f)?.s;
 let staleDateOf = f => latest.find(l => l.f === f)?.date;
 let staleRow = date => isOutdated(date) ? ` class="outdated"` : "";
@@ -584,6 +588,11 @@ td.spark { position: relative; width: 5.2em; padding-inline: 0; }
 .toggle { align-self: flex-end; color: var(--text-2); font-size: 0.875em; }
 label:has([disabled]) { opacity: .65; }
 .multiples { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1.5em; }
+/* Block padding keeps focus outlines inside the scroller, and the next chart peeks in to hint at scrolling. */
+@media (width < 40em) {
+	.multiples { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 60%; gap: 1em; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; padding: 0.5em var(--page-pad-inline); scroll-padding-inline: var(--page-pad-inline); margin-inline: calc(-1 * var(--page-pad-inline)); }
+	.panel { scroll-snap-align: start; }
+}
 .panel h3 { font-size: 0.875em; font-weight: 500; margin: 0 0 0.5em; }
 /* Overflowing sparklines sit beneath the rows they run into. */
 .sparkline { z-index: 1; }
@@ -722,6 +731,7 @@ ${sprite}
 		${health}
 	</div>
 	<p class="note">Every non-deprecated package published by each framework’s npm organization, installed as of the first of each month and checked with <code>npm audit</code>. Last updated${sinceBadge} ${lastUpdated}.</p>
+	${uniqueAdvisories}
 </header>
 
 <nav class="toc" aria-label="Table of contents">
