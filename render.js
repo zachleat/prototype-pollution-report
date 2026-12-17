@@ -257,7 +257,7 @@ function smallMultiples({ id, title, description, measures, nameOf = f => f.name
 					+ (fits ? `<text class="tick version" x="${(c.x + 3).toFixed(1)}" y="${SM.top - 4}">${esc(c.label)}</text>` : "");
 			}).join("");
 			// Tooltips use a measure's shorter `tooltip` label when it has one.
-			let labels = [{ name: primary.label, color }, { name: alt?.tooltip ?? alt?.label, color, style: "dashed" }, { name: secondary.label, color, style: "dotted" }];
+			let labels = [{ name: primary.label, singular: primary.singular, color }, { name: alt?.tooltip ?? alt?.label, color, style: "dashed" }, { name: secondary.label, singular: secondary.singular, color, style: "dotted" }];
 			return `<div class="panel">
 				<h3>${icon(f)}${esc(nameOf(f))}${requestTimeCaution(f, present.at(-1)?.values[i])}</h3>
 				<div class="plot${f.id === skip ? " overflows" : ""}">
@@ -777,7 +777,7 @@ ${sprite}
 			<li>Each ecosystem also installs its core package’s required peer dependencies, like Vite for SvelteKit or React for Next.js, and its core package’s version of Vite (or the latest Vite, if the core doesn’t use it), so older versions from stale packages don’t displace it. Peer dependencies of other official packages aren’t installed.</li>
 		</ul>
 	</div>
-	${smallMultiples({ id: "vulnerabilities", title: "Vulnerabilities over time (all official packages)", order: latest.map(({ f }) => f.id), measures: [{ label: "Vulnerabilities", value: s => s.vulnerabilities.total }, { label: "Dependencies", value: s => s.dependencies }, { label: "Raw npm audit (bundled dependencies not counted)", tooltip: "Raw npm audit", value: s => s.nonVendoredVulnerabilities?.total ?? s.vulnerabilities.total }] })}
+	${smallMultiples({ id: "vulnerabilities", title: "Vulnerabilities over time (all official packages)", order: latest.map(({ f }) => f.id), measures: [{ label: "Vulnerabilities", singular: "Vulnerability", value: s => s.vulnerabilities.total }, { label: "Dependencies", singular: "Dependency", value: s => s.dependencies }, { label: "Raw npm audit (bundled dependencies not counted)", tooltip: "Raw npm audit", value: s => s.nonVendoredVulnerabilities?.total ?? s.vulnerabilities.total }] })}
 	${failures.length ? `<p class="note">Missing data, where the install failed: ${failures.map(s => `${esc(series.find(f => f.id === s.framework)?.name ?? s.framework)} on ${formatDate(s.date)}`).join(", ")}.</p>` : ""}
 </section>
 
@@ -796,7 +796,7 @@ ${sprite}
 			<li>Note that Vite’s bundled dependencies run in its dev server and at build time, not when serving production requests.</li>
 		</ul>
 	</div>
-	${smallMultiples({ id: "core-vulnerabilities", title: "Vulnerabilities over time (core package only)", order: latestCore.map(({ f }) => f.id), measures: [{ label: "Vulnerabilities", value: s => s.core?.vulnerabilities.total }, { label: "Dependencies", value: s => s.core?.dependencies }, { label: "Raw npm audit (bundled dependencies not counted)", tooltip: "Raw npm audit", value: s => s.core?.nonVendoredVulnerabilities?.total ?? s.core?.vulnerabilities.total }], nameOf: f => f.coreName ?? f.name, versionOf: s => s.core?.version })}
+	${smallMultiples({ id: "core-vulnerabilities", title: "Vulnerabilities over time (core package only)", order: latestCore.map(({ f }) => f.id), measures: [{ label: "Vulnerabilities", singular: "Vulnerability", value: s => s.core?.vulnerabilities.total }, { label: "Dependencies", singular: "Dependency", value: s => s.core?.dependencies }, { label: "Raw npm audit (bundled dependencies not counted)", tooltip: "Raw npm audit", value: s => s.core?.nonVendoredVulnerabilities?.total ?? s.core?.vulnerabilities.total }], nameOf: f => f.coreName ?? f.name, versionOf: s => s.core?.version })}
 </section>
 
 <section class="card" id="packages">
@@ -840,7 +840,7 @@ for (const svg of document.querySelectorAll("svg[data-points]")) {
 		const rows = p.values
 			.map((value, k) => ({ value, ...labels[k] }))
 			.filter(r => r.value != null)
-			.map(({ value, name: label, color, style }) => {
+			.map(({ value, name: label, singular, color, style }) => {
 				const row = document.createElement("div");
 				row.className = "row";
 				const key = document.createElement("i");
@@ -851,7 +851,7 @@ for (const svg of document.querySelectorAll("svg[data-points]")) {
 				const b = document.createElement("b");
 				b.textContent = value.toLocaleString("en-US");
 				const name = document.createElement("span");
-				name.textContent = label;
+				name.textContent = value === 1 && singular ? singular : label;
 				row.append(key, b, name);
 				return row;
 			});
