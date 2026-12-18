@@ -353,7 +353,7 @@ let affectedChart = uniqueTrend.length ? `<div class="note affected">
 			<label class="sort">Sort by <select class="sort-bars" autocomplete="off" disabled>${["total", ...SEVERITIES].map(key => `<option value="${key}">${key[0].toUpperCase()}${key.slice(1)}</option>`).join("")}</select></label>
 		</div>
 	</div>` : "";
-let trendChart = (points, { name, singular, step = 1 }) => {
+let trendChart = (points, { name, singular, step = 100 }) => {
 	if (points.length < 2) {
 		return "";
 	}
@@ -362,10 +362,9 @@ let trendChart = (points, { name, singular, step = 1 }) => {
 	let [start, end] = [time(points[0].date), time(points.at(-1).date)];
 	let [startMonth, endMonth] = [points[0], points.at(-1)].map(p => formatDate(p.date, { month: "short", year: "numeric" }));
 	let x = date => (time(date) - start) / (end - start) * (w - left - right) + left;
-	// The axis runs from 5% below the lowest value to 5% above the highest, rounded down to a `step` that still fits the data.
-	let [lowest, highest] = [Math.min(...values), Math.max(1, ...values)];
-	let min = Math.floor(lowest * 0.95 / step) * step;
-	let max = Math.max(Math.ceil(highest / step), Math.floor(highest * 1.05 / step)) * step;
+	// The axis runs from 5% below the lowest value to 5% above the highest, rounded outward to the nearest `step`.
+	let min = Math.floor(Math.min(...values) * 0.95 / step) * step;
+	let max = Math.ceil(Math.max(1, ...values) * 1.05 / step) * step;
 	let y = v => h - bottom - (v - min) / (max - min) * (h - top - bottom);
 	let path = points.map((p, k) => `${k ? "L" : "M"}${x(p.date).toFixed(1)},${y(p.value).toFixed(1)}`).join("");
 	let color = "var(--text-2)";
@@ -385,7 +384,7 @@ let trendChart = (points, { name, singular, step = 1 }) => {
 	</div>`;
 };
 let advisoriesChart = trendChart(uniqueTrend, { name: "Unique advisories", singular: "Unique advisory" });
-let dependenciesChart = trendChart(trend.map(({ date, dependencies }) => ({ date, value: dependencies })), { name: "Dependencies (total)", step: 500 });
+let dependenciesChart = trendChart(trend.map(({ date, dependencies }) => ({ date, value: dependencies })), { name: "Dependencies (total)", step: 1000 });
 
 // The row tint matches the forecast pill color.
 let rowClass = (date, counts) => {
