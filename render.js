@@ -341,12 +341,16 @@ let affectedBars = latest.map(({ f, s }) => {
 }).sort((a, b) => b.count - a.count).map(({ f, count, severities }) => {
 	let title = `${f.name}: ${num(count)} affected ${count === 1 ? "package" : "packages"}${count ? ` (${severities.map(({ sev, n }) => `${num(n)} ${sev}`).join(", ")})` : ""}`;
 	let modifier = count > mostAffected ? " overflows" : count ? "" : " empty";
-	return `<li title="${esc(title)}">${num(count)}<span class="bar${modifier}" style="--share:${Math.min(1, count / mostAffected).toFixed(3)}${count ? "" : `;background:var(--series-${f.slot})`}">${severities.map(({ sev, n }) => `<i class="${sev}" style="flex-grow:${n}"></i>`).join("")}</span><svg class="icon" role="img" aria-label="${esc(f.name)}" style="fill:var(--series-${f.slot})"><use href="#icon-${f.id}"/></svg></li>`;
+	let counts = ["total", ...SEVERITIES].map(key => ` data-${key}="${key === "total" ? count : severities.find(({ sev }) => sev === key)?.n ?? 0}"`).join("");
+	return `<li title="${esc(title)}"${counts}><span class="value">${num(count)}</span><span class="bar${modifier}" style="--share:${Math.min(1, count / mostAffected).toFixed(3)}${count ? "" : `;background:var(--series-${f.slot})`}">${severities.map(({ sev, n }) => `<i class="${sev}" style="${count > mostAffected ? `--share:${(n / mostAffected).toFixed(3)}` : `flex-grow:${n}`}"></i>`).join("")}</span><svg class="icon" role="img" aria-label="${esc(f.name)}" style="fill:var(--series-${f.slot})"><use href="#icon-${f.id}"/></svg></li>`;
 }).join("");
 let affectedSummary = uniqueTrend.length ? `<p class="note summary">${counted(uniqueTrend.at(-1).value, "total advisory", "total advisories")} affecting ${counted(affectedPackages, "package", "packages")}${affectedDependencies == null ? "" : ` and ${counted(affectedDependencies, "dependency", "dependencies")}`}</p>` : "";
 let affectedChart = uniqueTrend.length ? `<div class="note affected">
 		<ul class="bars" aria-label="Affected packages by framework">${affectedBars}</ul>
-		<p>${SEVERITIES.map(sev => `<span class="badge ${sev} key">${sev}</span>`).join(" ")}</p>
+		<div class="legend-row">
+			<p>${SEVERITIES.map(sev => `<span class="badge ${sev} key">${sev}</span>`).join(" ")}</p>
+			<label class="sort">Sort by <select class="sort-bars" autocomplete="off" disabled>${["total", ...SEVERITIES].map(key => `<option value="${key}">${key[0].toUpperCase()}${key.slice(1)}</option>`).join("")}</select></label>
+		</div>
 	</div>` : "";
 let trendChart = (points => {
 	if (points.length < 2) {
@@ -740,6 +744,8 @@ td.sev { white-space: normal; line-height: 1.6; min-width: 12em; }
 .note.summary { font-size: 1.25em; }
 .overview { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20em), 1fr)); align-items: start; gap: 1.5em 2em; margin-block: 0.5em; }
 .affected { display: flex; flex-direction: column; gap: 0.5em; }
+.legend-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5em 1em; }
+.sort select { font: inherit; }
 .bars { display: flex; align-items: flex-end; gap: 2px; margin: 0; padding: 0; list-style: none; }
 .bars li { flex: 0 1 2em; min-width: 0; display: flex; flex-direction: column; align-items: center; line-height: 1.3; font-variant-numeric: tabular-nums; }
 /* Reversed so the worst severity sits on the baseline. */
@@ -749,9 +755,14 @@ td.sev { white-space: normal; line-height: 1.6; min-width: 12em; }
 .bar .high { background: var(--serious); }
 .bar .moderate { background: var(--warning); }
 .bar .low { background: #c3c2b7; }
+/* Sorting by a severity moves it to the baseline and fades the others. */
+${SEVERITIES.map(sev => `.affected:has(option[value="${sev}"]:checked) .bar i:not(.${sev})`).join(",\n")} { opacity: 0.25; }
+${SEVERITIES.map(sev => `.affected:has(option[value="${sev}"]:checked) .bar .${sev}`).join(",\n")} { order: -1; }
 .bar.empty { block-size: 1px; }
 /* A bar taller than the scale runs past full height (5em), then fades out. */
 .bar.overflows { block-size: 7em; mask-image: linear-gradient(transparent, #000 40%); }
+/* Segments keep the shared scale, so only the top is cut off. */
+.bar.overflows i { flex: none; block-size: calc(var(--share) * 5em); }
 .bars .icon { box-sizing: content-box; width: 1.125em; height: 1.125em; margin: 0; padding-block-start: 0.35em; }
 .trend-chart { display: flex; flex-direction: column; gap: 0.5em; inline-size: 100%; max-inline-size: 24em; }
 .bundle, .docs { width: 1em; height: 1em; vertical-align: -0.125em; margin-inline-end: 0.3em; fill: currentColor; }
@@ -865,6 +876,20 @@ const toggles = document.querySelectorAll(".include-outlier");
 for (const toggle of toggles) {
 	toggle.disabled = false;
 	toggle.addEventListener("change", () => toggles.forEach(other => other.checked = toggle.checked));
+}
+
+for (const select of document.querySelectorAll(".sort-bars")) {
+	const list = select.closest(".affected").querySelector(".bars");
+	select.disabled = false;
+	select.addEventListener("change", () => {
+		const key = select.value;
+		// Ties fall back to the total.
+		const items = [...list.children].sort((a, b) => b.dataset[key] - a.dataset[key] || b.dataset.total - a.dataset.total);
+		for (const item of items) {
+			item.querySelector(".value").textContent = Number(item.dataset[key]).toLocaleString("en-US");
+		}
+		list.append(...items);
+	});
 }
 
 for (const time of document.querySelectorAll("time.since")) {
