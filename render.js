@@ -774,7 +774,7 @@ ${sprite}
 	${affectedChart}
 	${trendChart}
 	</div>
-	<p class="note">Every non-deprecated package published by each framework’s npm organization, installed as of the first of each month and checked with <code>npm audit</code>. Last updated${sinceBadge} ${lastUpdated}.</p>
+	<p class="note">Every non-deprecated package published by each framework’s npm organization, installed fresh and checked with <code>npm audit</code> every day. Last updated${sinceBadge} ${lastUpdated}.</p>
 </header>
 
 <nav class="toc" aria-label="Table of contents">
