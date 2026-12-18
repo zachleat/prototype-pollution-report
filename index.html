@@ -333,163 +333,12 @@ td.sev { white-space: normal; line-height: 1.6; min-width: 12em; }
 
 <nav class="toc" aria-label="Table of contents">
 	<ol>
-		<li><a href="#forecast"><svg class="section-icon" aria-hidden="true"><use href="#weather-partly-cloudy"/></svg>Forecast</a></li>
 		<li><a href="#ecosystem"><svg class="section-icon" aria-hidden="true"><use href="#toc-ecosystem"/></svg>Ecosystem Scoreboard</a></li>
 		<li><a href="#core"><svg class="section-icon" aria-hidden="true"><use href="#toc-core"/></svg>Core-only Scoreboard</a></li>
+		<li><a href="#forecast"><svg class="section-icon" aria-hidden="true"><use href="#weather-partly-cloudy"/></svg>Overall Forecast</a></li>
 		<li><a href="#packages"><svg class="section-icon" aria-hidden="true"><use href="#toc-packages"/></svg>Full Package Lists</a></li>
 	</ol>
 </nav>
-
-<section class="card" id="forecast">
-	<hgroup>
-		<h2><svg class="section-icon" aria-hidden="true"><use href="#weather-partly-cloudy"/></svg>Forecast</h2>
-		<p class="note">Forecasts weight each vulnerability by severity (critical 10, high 6, moderate 3, low 1) and rank the total from clear to storms.</p>
-	</hgroup>
-	<div class="stack">
-		<ul class="keys legend"><li><span class="badge rank none"><svg class="weather" role="img" aria-label="Clear"><use href="#weather-clear"/></svg></span>Clear</li><li><span class="badge rank low"><svg class="weather" role="img" aria-label="Partly cloudy"><use href="#weather-partly-cloudy"/></svg></span>Partly cloudy</li><li><span class="badge rank moderate"><svg class="weather" role="img" aria-label="Cloudy"><use href="#weather-cloudy"/></svg></span>Cloudy</li><li><span class="badge rank severe"><svg class="weather" role="img" aria-label="Rain"><use href="#weather-rain"/></svg></span>Rain</li><li><span class="badge rank critical"><svg class="weather" role="img" aria-label="Heavy rain"><use href="#weather-heavy-rain"/></svg></span>Heavy rain</li><li><span class="badge rank extreme"><svg class="weather" role="img" aria-label="Storms"><use href="#weather-storms"/></svg></span>Storms</li></ul>
-		<div class="scroll"><table class="scoreboard compact">
-	<thead>
-		<tr>
-			<th rowspan="2">Framework</th>
-			<th colspan="2" class="group">Forecast</th>
-			<th rowspan="2" class="audit">Shows npm audit</th>
-			<th colspan="2" class="group">Rendering</th>
-			<th colspan="2" class="group">Navigation</th>
-		</tr>
-		<tr>
-			<th>Ecosystem</th>
-			<th>Core</th>
-			<th>Build-time (static)</th>
-			<th>Request-time</th>
-			<th>MPA</th>
-			<th>SPA</th>
-		</tr>
-	</thead>
-	<tbody><tr class="tint-none">
-		<th scope="row"><svg class="icon" aria-hidden="true" style="fill:var(--series-13)"><use href="#icon-vite"/></svg>Vite</th>
-		<td class="forecast" title="Clear"><span class="badge rank none"><svg class="weather" role="img" aria-label="Clear"><use href="#weather-clear"/></svg></span></td>
-		<td class="forecast" title="Clear"><span class="badge rank none"><svg class="weather" role="img" aria-label="Clear"><use href="#weather-clear"/></svg></span></td>
-		<td title="create-vite shows install output, but vite bundles many of its dependencies where npm audit can’t see them"><svg class="icon support warn" aria-hidden="true"><use href="#support-warn"/></svg>Hidden<span class="third-party sub"><a href="https://www.npmjs.com/package/create-vite/v/9.3.4">create-vite@9.3.4</a></span></td>
-		<td><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Default</td>
-		<td><svg class="icon support yes" aria-hidden="true"><use href="#support-yes"/></svg>Optional</td>
-		<td><svg class="icon support yes" aria-hidden="true"><use href="#support-yes"/></svg>Optional</td>
-		<td><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Default</td>
-	</tr><tr class="tint-low">
-		<th scope="row"><svg class="icon" aria-hidden="true" style="fill:var(--series-1)"><use href="#icon-11ty"/></svg>Build Awesome (11ty)</th>
-		<td class="forecast" title="Partly cloudy"><span class="badge rank low"><svg class="weather" role="img" aria-label="Partly cloudy"><use href="#weather-partly-cloudy"/></svg></span></td>
-		<td class="forecast" title="Clear"><span class="badge rank none"><svg class="weather" role="img" aria-label="Clear"><use href="#weather-clear"/></svg></span></td>
-		<td title="No create tool; your own npm install shows its audit"><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Shown<span class="third-party sub"><a href="https://www.11ty.dev/docs/"><svg class="docs" aria-hidden="true"><use href="#docs"/></svg>Manual install<svg class="external" aria-hidden="true"><use href="#external"/></svg></a></span></td>
-		<td><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Default</td>
-		<td><svg class="icon support no" aria-hidden="true"><use href="#support-no"/></svg>No</td>
-		<td><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Default</td>
-		<td><svg class="icon support no" aria-hidden="true"><use href="#support-no"/></svg>No</td>
-	</tr><tr class="tint-low">
-		<th scope="row"><svg class="icon" aria-hidden="true" style="fill:var(--series-9)"><use href="#icon-solid"/></svg>Solid</th>
-		<td class="forecast" title="Partly cloudy"><span class="badge rank low"><svg class="weather" role="img" aria-label="Partly cloudy"><use href="#weather-partly-cloudy"/></svg></span></td>
-		<td class="forecast" title="Clear"><span class="badge rank none"><svg class="weather" role="img" aria-label="Clear"><use href="#weather-clear"/></svg></span></td>
-		<td title="create-solid doesn’t install; your own npm install shows its audit"><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Shown<span class="third-party sub"><a href="https://www.npmjs.com/package/create-solid/v/0.12.0">create-solid@0.12.0</a></span></td>
-		<td><svg class="icon support yes" aria-hidden="true"><use href="#support-yes"/></svg>Optional</td>
-		<td><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Default<svg class="support warn" role="img" aria-label="Code runs on request (by default)"><title>Code runs on request (by default)</title><use href="#support-warn"/></svg></td>
-		<td><svg class="icon support no" aria-hidden="true"><use href="#support-no"/></svg>No</td>
-		<td><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Default</td>
-	</tr><tr class="tint-moderate">
-		<th scope="row"><svg class="icon" aria-hidden="true" style="fill:var(--series-2)"><use href="#icon-svelte"/></svg>Svelte</th>
-		<td class="forecast" title="Cloudy"><span class="badge rank moderate"><svg class="weather" role="img" aria-label="Cloudy"><use href="#weather-cloudy"/></svg></span></td>
-		<td class="forecast" title="Clear"><span class="badge rank none"><svg class="weather" role="img" aria-label="Clear"><use href="#weather-clear"/></svg></span></td>
-		<td title="sv create clears the install log on success"><svg class="icon support no hidden" aria-hidden="true"><use href="#support-no"/></svg>Hidden<span class="third-party sub"><a href="https://www.npmjs.com/package/sv/v/1.2.0">sv@1.2.0</a></span></td>
-		<td><svg class="icon support yes" aria-hidden="true"><use href="#support-yes"/></svg>Optional</td>
-		<td><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Default<svg class="support warn" role="img" aria-label="Code runs on request (by default)"><title>Code runs on request (by default)</title><use href="#support-warn"/></svg></td>
-		<td><svg class="icon support yes" aria-hidden="true"><use href="#support-yes"/></svg>Optional</td>
-		<td><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Default</td>
-	</tr><tr class="tint-moderate">
-		<th scope="row"><svg class="icon" aria-hidden="true" style="fill:var(--series-7)"><use href="#icon-angular"/></svg>Angular</th>
-		<td class="forecast" title="Cloudy"><span class="badge rank moderate"><svg class="weather" role="img" aria-label="Cloudy"><use href="#weather-cloudy"/></svg></span></td>
-		<td class="forecast" title="Clear"><span class="badge rank none"><svg class="weather" role="img" aria-label="Clear"><use href="#weather-clear"/></svg></span></td>
-		<td title="ng new prints install output only on failure"><svg class="icon support no hidden" aria-hidden="true"><use href="#support-no"/></svg>Hidden<span class="third-party sub"><a href="https://www.npmjs.com/package/@angular/cli/v/22.2.5">@angular/cli@22.2.5</a></span></td>
-		<td><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Default</td>
-		<td><svg class="icon support yes" aria-hidden="true"><use href="#support-yes"/></svg>Optional</td>
-		<td><svg class="icon support no" aria-hidden="true"><use href="#support-no"/></svg>No</td>
-		<td><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Default</td>
-	</tr><tr class="tint-severe">
-		<th scope="row"><svg class="icon" aria-hidden="true" style="fill:var(--series-12)"><use href="#icon-lit"/></svg>Lit</th>
-		<td class="forecast" title="Rain"><span class="badge rank severe"><svg class="weather" role="img" aria-label="Rain"><use href="#weather-rain"/></svg></span></td>
-		<td class="forecast" title="Clear"><span class="badge rank none"><svg class="weather" role="img" aria-label="Clear"><use href="#weather-clear"/></svg></span></td>
-		<td title="No create tool; your own npm install shows its audit"><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Shown<span class="third-party sub"><a href="https://lit.dev/docs/getting-started/"><svg class="docs" aria-hidden="true"><use href="#docs"/></svg>Manual install<svg class="external" aria-hidden="true"><use href="#external"/></svg></a></span></td>
-		<td><svg class="icon support yes" aria-hidden="true"><use href="#support-yes"/></svg>Optional</td>
-		<td><svg class="icon support yes" aria-hidden="true"><use href="#support-yes"/></svg>Optional</td>
-		<td><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Default</td>
-		<td><svg class="icon support yes" aria-hidden="true"><use href="#support-yes"/></svg>Optional</td>
-	</tr><tr class="tint-critical">
-		<th scope="row"><svg class="icon" aria-hidden="true" style="fill:var(--series-8)"><use href="#icon-tanstack-start"/></svg>TanStack Start</th>
-		<td class="forecast" title="Heavy rain"><span class="badge rank critical"><svg class="weather" role="img" aria-label="Heavy rain"><use href="#weather-heavy-rain"/></svg></span></td>
-		<td class="forecast" title="Clear"><span class="badge rank none"><svg class="weather" role="img" aria-label="Clear"><use href="#weather-clear"/></svg></span></td>
-		<td title="The TanStack create tool captures and discards install output"><svg class="icon support no hidden" aria-hidden="true"><use href="#support-no"/></svg>Hidden<span class="third-party sub"><a href="https://www.npmjs.com/package/@tanstack/cli/v/0.72.15">@tanstack/cli@0.72.15</a></span><span class="third-party sub"><a href="https://tanstack.com/start/latest/docs/framework/react/build-from-scratch"><svg class="docs" aria-hidden="true"><use href="#docs"/></svg>Manual install<svg class="external" aria-hidden="true"><use href="#external"/></svg></a></span></td>
-		<td><svg class="icon support yes" aria-hidden="true"><use href="#support-yes"/></svg>Optional</td>
-		<td><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Default<svg class="support warn" role="img" aria-label="Code runs on request (by default)"><title>Code runs on request (by default)</title><use href="#support-warn"/></svg></td>
-		<td><svg class="icon support no" aria-hidden="true"><use href="#support-no"/></svg>No</td>
-		<td><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Default</td>
-	</tr><tr class="tint-critical">
-		<th scope="row"><svg class="icon" aria-hidden="true" style="fill:var(--series-10)"><use href="#icon-remix"/></svg>Remix</th>
-		<td class="forecast" title="Heavy rain"><span class="badge rank critical"><svg class="weather" role="img" aria-label="Heavy rain"><use href="#weather-heavy-rain"/></svg></span></td>
-		<td class="forecast" title="Partly cloudy"><span class="badge rank low"><svg class="weather" role="img" aria-label="Partly cloudy"><use href="#weather-partly-cloudy"/></svg></span></td>
-		<td title="remix new doesn’t install; your own npm install shows its audit"><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Shown<span class="third-party sub"><a href="https://www.npmjs.com/package/remix/v/3.2.0">remix@3.2.0</a></span></td>
-		<td><svg class="icon support no" aria-hidden="true"><use href="#support-no"/></svg>No</td>
-		<td><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Default<svg class="support warn" role="img" aria-label="Code runs on request (by default)"><title>Code runs on request (by default)</title><use href="#support-warn"/></svg></td>
-		<td><svg class="icon support yes" aria-hidden="true"><use href="#support-yes"/></svg>Optional</td>
-		<td><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Default</td>
-	</tr><tr class="tint-critical">
-		<th scope="row"><svg class="icon" aria-hidden="true" style="fill:var(--series-5)"><use href="#icon-astro"/></svg>Astro</th>
-		<td class="forecast" title="Heavy rain"><span class="badge rank critical"><svg class="weather" role="img" aria-label="Heavy rain"><use href="#weather-heavy-rain"/></svg></span></td>
-		<td class="forecast" title="Partly cloudy"><span class="badge rank low"><svg class="weather" role="img" aria-label="Partly cloudy"><use href="#weather-partly-cloudy"/></svg></span></td>
-		<td title="create-astro discards install output"><svg class="icon support no hidden" aria-hidden="true"><use href="#support-no"/></svg>Hidden<span class="third-party sub"><a href="https://www.npmjs.com/package/create-astro/v/5.3.1">create-astro@5.3.1</a></span><span class="third-party sub"><a href="https://docs.astro.build/en/install-and-setup/#manual-setup"><svg class="docs" aria-hidden="true"><use href="#docs"/></svg>Manual install<svg class="external" aria-hidden="true"><use href="#external"/></svg></a></span></td>
-		<td><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Default</td>
-		<td><svg class="icon support yes" aria-hidden="true"><use href="#support-yes"/></svg>Optional</td>
-		<td><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Default</td>
-		<td><svg class="icon support yes" aria-hidden="true"><use href="#support-yes"/></svg>Optional</td>
-	</tr><tr class="tint-critical">
-		<th scope="row"><svg class="icon" aria-hidden="true" style="fill:var(--series-4)"><use href="#icon-next"/></svg>Next.js</th>
-		<td class="forecast" title="Heavy rain"><span class="badge rank critical"><svg class="weather" role="img" aria-label="Heavy rain"><use href="#weather-heavy-rain"/></svg></span></td>
-		<td class="forecast" title="Rain"><span class="badge rank severe"><svg class="weather" role="img" aria-label="Rain"><use href="#weather-rain"/></svg></span></td>
-		<td title="create-next-app shows install output, but next bundles most of its dependencies where npm audit can’t see them"><svg class="icon support warn" aria-hidden="true"><use href="#support-warn"/></svg>Hidden<span class="third-party sub"><a href="https://www.npmjs.com/package/create-next-app/v/16.4.5">create-next-app@16.4.5</a></span><span class="third-party sub"><a href="https://nextjs.org/docs/app/getting-started/installation#manual-installation"><svg class="docs" aria-hidden="true"><use href="#docs"/></svg>Manual install<svg class="external" aria-hidden="true"><use href="#external"/></svg></a></span></td>
-		<td><svg class="icon support yes" aria-hidden="true"><use href="#support-yes"/></svg>Optional</td>
-		<td><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Default<svg class="support warn" role="img" aria-label="Code runs on request (by default)"><title>Code runs on request (by default)</title><use href="#support-warn"/></svg></td>
-		<td><svg class="icon support no" aria-hidden="true"><use href="#support-no"/></svg>No</td>
-		<td><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Default</td>
-	</tr><tr class="tint-extreme">
-		<th scope="row"><svg class="icon" aria-hidden="true" style="fill:var(--series-11)"><use href="#icon-preact"/></svg>Preact</th>
-		<td class="forecast" title="Storms"><span class="badge rank extreme"><svg class="weather" role="img" aria-label="Storms"><use href="#weather-storms"/></svg></span></td>
-		<td class="forecast" title="Clear"><span class="badge rank none"><svg class="weather" role="img" aria-label="Clear"><use href="#weather-clear"/></svg></span></td>
-		<td title="create-preact installs with output ignored"><svg class="icon support no hidden" aria-hidden="true"><use href="#support-no"/></svg>Hidden<span class="third-party sub"><a href="https://www.npmjs.com/package/create-preact/v/0.6.0">create-preact@0.6.0</a></span></td>
-		<td><svg class="icon support yes" aria-hidden="true"><use href="#support-yes"/></svg>Optional</td>
-		<td><svg class="icon support yes" aria-hidden="true"><use href="#support-yes"/></svg>Optional</td>
-		<td><svg class="icon support yes" aria-hidden="true"><use href="#support-yes"/></svg>Optional</td>
-		<td><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Default</td>
-	</tr><tr class="tint-extreme">
-		<th scope="row"><svg class="icon" aria-hidden="true" style="fill:var(--series-3)"><use href="#icon-nuxt"/></svg>Nuxt</th>
-		<td class="forecast" title="Storms"><span class="badge rank extreme"><svg class="weather" role="img" aria-label="Storms"><use href="#weather-storms"/></svg></span></td>
-		<td class="forecast" title="Cloudy"><span class="badge rank moderate"><svg class="weather" role="img" aria-label="Cloudy"><use href="#weather-cloudy"/></svg></span></td>
-		<td title="create-nuxt prints install output only on failure or with --logLevel verbose"><svg class="icon support no hidden" aria-hidden="true"><use href="#support-no"/></svg>Hidden<span class="third-party sub"><a href="https://www.npmjs.com/package/create-nuxt/v/4.0.3">create-nuxt@4.0.3</a></span></td>
-		<td><svg class="icon support yes" aria-hidden="true"><use href="#support-yes"/></svg>Optional</td>
-		<td><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Default<svg class="support warn" role="img" aria-label="Code runs on request (by default)"><title>Code runs on request (by default)</title><use href="#support-warn"/></svg></td>
-		<td><svg class="icon support yes" aria-hidden="true"><use href="#support-yes"/></svg>Optional</td>
-		<td><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Default</td>
-	</tr><tr class="tint-extreme">
-		<th scope="row"><svg class="icon" aria-hidden="true" style="fill:var(--series-6)"><use href="#icon-gatsby"/></svg>Gatsby</th>
-		<td class="forecast" title="Storms"><span class="badge rank extreme"><svg class="weather" role="img" aria-label="Storms"><use href="#weather-storms"/></svg></span></td>
-		<td class="forecast" title="Heavy rain"><span class="badge rank critical"><svg class="weather" role="img" aria-label="Heavy rain"><use href="#weather-heavy-rain"/></svg></span></td>
-		<td title="create-gatsby installs with --no-audit"><svg class="icon support no hidden" aria-hidden="true"><use href="#support-no"/></svg>Hidden<span class="third-party sub"><a href="https://www.npmjs.com/package/create-gatsby/v/3.16.0">create-gatsby@3.16.0</a></span></td>
-		<td><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Default</td>
-		<td><svg class="icon support yes" aria-hidden="true"><use href="#support-yes"/></svg>Optional</td>
-		<td><svg class="icon support no" aria-hidden="true"><use href="#support-no"/></svg>No</td>
-		<td><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Default</td>
-	</tr></tbody>
-</table></div>
-		<p class="footnote">In a static build, server dependencies are limited to the build machine. A ReDoS in a Markdown parser might slow down a build, but visitors can’t trigger it. <svg class="support warn" role="img" aria-label="Code runs on request (by default)"><title>Code runs on request (by default)</title><use href="#support-warn"/></svg>Request-time code runs on a live server, where anyone loading a page can reach it. Note that client dependencies ship to the browser either way, so their vulnerabilities can affect both Build-time and Request-time projects.</p>
-		<p class="footnote">npm is the only package manager that audits on install at all. pnpm and Yarn audit only when you ask, with <code>pnpm audit</code> or <code>yarn npm audit</code> — and each create tool here prompts to ask which package manager is preferred.</p>
-		<p class="footnote">Furthermore, many create tools swallow npm’s install output, so new projects start without ever seeing its vulnerability warnings while using npm. <em>Shows npm audit</em> marks the frameworks that leave <code>npm audit</code> results visible.</p>
-		<p class="footnote">There are two ways it disappears. <code>npm install --no-audit</code> skips the audit entirely, which is what <code>create-gatsby</code> does. More often the audit still runs and the create tool captures its output: <code>create-astro</code>, <code>create-preact</code> and the TanStack CLI discard it, <code>create-nuxt</code> and <code>ng new</code> print it only when the install fails, and <code>sv create</code> clears the log once the install succeeds. Running <code>npm audit</code> manually will show the same warnings the tool hid.</p>
-	</div>
-</section>
 
 <section class="card" id="ecosystem">
 	<hgroup>
@@ -1808,6 +1657,157 @@ td.sev { white-space: normal; line-height: 1.6; min-width: 12em; }
 		</table></div>
 	</details></div>
 </figure>
+</section>
+
+<section class="card" id="forecast">
+	<hgroup>
+		<h2><svg class="section-icon" aria-hidden="true"><use href="#weather-partly-cloudy"/></svg>Overall Forecast</h2>
+		<p class="note">Forecasts weight each vulnerability by severity (critical 10, high 6, moderate 3, low 1) and rank the total from clear to storms.</p>
+	</hgroup>
+	<div class="stack">
+		<ul class="keys legend"><li><span class="badge rank none"><svg class="weather" role="img" aria-label="Clear"><use href="#weather-clear"/></svg></span>Clear</li><li><span class="badge rank low"><svg class="weather" role="img" aria-label="Partly cloudy"><use href="#weather-partly-cloudy"/></svg></span>Partly cloudy</li><li><span class="badge rank moderate"><svg class="weather" role="img" aria-label="Cloudy"><use href="#weather-cloudy"/></svg></span>Cloudy</li><li><span class="badge rank severe"><svg class="weather" role="img" aria-label="Rain"><use href="#weather-rain"/></svg></span>Rain</li><li><span class="badge rank critical"><svg class="weather" role="img" aria-label="Heavy rain"><use href="#weather-heavy-rain"/></svg></span>Heavy rain</li><li><span class="badge rank extreme"><svg class="weather" role="img" aria-label="Storms"><use href="#weather-storms"/></svg></span>Storms</li></ul>
+		<div class="scroll"><table class="scoreboard compact">
+	<thead>
+		<tr>
+			<th rowspan="2">Framework</th>
+			<th colspan="2" class="group">Forecast</th>
+			<th rowspan="2" class="audit">Shows npm audit</th>
+			<th colspan="2" class="group">Rendering</th>
+			<th colspan="2" class="group">Navigation</th>
+		</tr>
+		<tr>
+			<th>Ecosystem</th>
+			<th>Core</th>
+			<th>Build-time (static)</th>
+			<th>Request-time</th>
+			<th>MPA</th>
+			<th>SPA</th>
+		</tr>
+	</thead>
+	<tbody><tr class="tint-none">
+		<th scope="row"><svg class="icon" aria-hidden="true" style="fill:var(--series-13)"><use href="#icon-vite"/></svg>Vite</th>
+		<td class="forecast" title="Clear"><span class="badge rank none"><svg class="weather" role="img" aria-label="Clear"><use href="#weather-clear"/></svg></span></td>
+		<td class="forecast" title="Clear"><span class="badge rank none"><svg class="weather" role="img" aria-label="Clear"><use href="#weather-clear"/></svg></span></td>
+		<td title="create-vite shows install output, but vite bundles many of its dependencies where npm audit can’t see them"><svg class="icon support warn" aria-hidden="true"><use href="#support-warn"/></svg>Hidden<span class="third-party sub"><a href="https://www.npmjs.com/package/create-vite/v/9.3.4">create-vite@9.3.4</a></span></td>
+		<td><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Default</td>
+		<td><svg class="icon support yes" aria-hidden="true"><use href="#support-yes"/></svg>Optional</td>
+		<td><svg class="icon support yes" aria-hidden="true"><use href="#support-yes"/></svg>Optional</td>
+		<td><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Default</td>
+	</tr><tr class="tint-low">
+		<th scope="row"><svg class="icon" aria-hidden="true" style="fill:var(--series-1)"><use href="#icon-11ty"/></svg>Build Awesome (11ty)</th>
+		<td class="forecast" title="Partly cloudy"><span class="badge rank low"><svg class="weather" role="img" aria-label="Partly cloudy"><use href="#weather-partly-cloudy"/></svg></span></td>
+		<td class="forecast" title="Clear"><span class="badge rank none"><svg class="weather" role="img" aria-label="Clear"><use href="#weather-clear"/></svg></span></td>
+		<td title="No create tool; your own npm install shows its audit"><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Shown<span class="third-party sub"><a href="https://www.11ty.dev/docs/"><svg class="docs" aria-hidden="true"><use href="#docs"/></svg>Manual install<svg class="external" aria-hidden="true"><use href="#external"/></svg></a></span></td>
+		<td><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Default</td>
+		<td><svg class="icon support no" aria-hidden="true"><use href="#support-no"/></svg>No</td>
+		<td><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Default</td>
+		<td><svg class="icon support no" aria-hidden="true"><use href="#support-no"/></svg>No</td>
+	</tr><tr class="tint-low">
+		<th scope="row"><svg class="icon" aria-hidden="true" style="fill:var(--series-9)"><use href="#icon-solid"/></svg>Solid</th>
+		<td class="forecast" title="Partly cloudy"><span class="badge rank low"><svg class="weather" role="img" aria-label="Partly cloudy"><use href="#weather-partly-cloudy"/></svg></span></td>
+		<td class="forecast" title="Clear"><span class="badge rank none"><svg class="weather" role="img" aria-label="Clear"><use href="#weather-clear"/></svg></span></td>
+		<td title="create-solid doesn’t install; your own npm install shows its audit"><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Shown<span class="third-party sub"><a href="https://www.npmjs.com/package/create-solid/v/0.12.0">create-solid@0.12.0</a></span></td>
+		<td><svg class="icon support yes" aria-hidden="true"><use href="#support-yes"/></svg>Optional</td>
+		<td><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Default<svg class="support warn" role="img" aria-label="Code runs on request (by default)"><title>Code runs on request (by default)</title><use href="#support-warn"/></svg></td>
+		<td><svg class="icon support no" aria-hidden="true"><use href="#support-no"/></svg>No</td>
+		<td><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Default</td>
+	</tr><tr class="tint-moderate">
+		<th scope="row"><svg class="icon" aria-hidden="true" style="fill:var(--series-2)"><use href="#icon-svelte"/></svg>Svelte</th>
+		<td class="forecast" title="Cloudy"><span class="badge rank moderate"><svg class="weather" role="img" aria-label="Cloudy"><use href="#weather-cloudy"/></svg></span></td>
+		<td class="forecast" title="Clear"><span class="badge rank none"><svg class="weather" role="img" aria-label="Clear"><use href="#weather-clear"/></svg></span></td>
+		<td title="sv create clears the install log on success"><svg class="icon support no hidden" aria-hidden="true"><use href="#support-no"/></svg>Hidden<span class="third-party sub"><a href="https://www.npmjs.com/package/sv/v/1.2.0">sv@1.2.0</a></span></td>
+		<td><svg class="icon support yes" aria-hidden="true"><use href="#support-yes"/></svg>Optional</td>
+		<td><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Default<svg class="support warn" role="img" aria-label="Code runs on request (by default)"><title>Code runs on request (by default)</title><use href="#support-warn"/></svg></td>
+		<td><svg class="icon support yes" aria-hidden="true"><use href="#support-yes"/></svg>Optional</td>
+		<td><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Default</td>
+	</tr><tr class="tint-moderate">
+		<th scope="row"><svg class="icon" aria-hidden="true" style="fill:var(--series-7)"><use href="#icon-angular"/></svg>Angular</th>
+		<td class="forecast" title="Cloudy"><span class="badge rank moderate"><svg class="weather" role="img" aria-label="Cloudy"><use href="#weather-cloudy"/></svg></span></td>
+		<td class="forecast" title="Clear"><span class="badge rank none"><svg class="weather" role="img" aria-label="Clear"><use href="#weather-clear"/></svg></span></td>
+		<td title="ng new prints install output only on failure"><svg class="icon support no hidden" aria-hidden="true"><use href="#support-no"/></svg>Hidden<span class="third-party sub"><a href="https://www.npmjs.com/package/@angular/cli/v/22.2.5">@angular/cli@22.2.5</a></span></td>
+		<td><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Default</td>
+		<td><svg class="icon support yes" aria-hidden="true"><use href="#support-yes"/></svg>Optional</td>
+		<td><svg class="icon support no" aria-hidden="true"><use href="#support-no"/></svg>No</td>
+		<td><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Default</td>
+	</tr><tr class="tint-severe">
+		<th scope="row"><svg class="icon" aria-hidden="true" style="fill:var(--series-12)"><use href="#icon-lit"/></svg>Lit</th>
+		<td class="forecast" title="Rain"><span class="badge rank severe"><svg class="weather" role="img" aria-label="Rain"><use href="#weather-rain"/></svg></span></td>
+		<td class="forecast" title="Clear"><span class="badge rank none"><svg class="weather" role="img" aria-label="Clear"><use href="#weather-clear"/></svg></span></td>
+		<td title="No create tool; your own npm install shows its audit"><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Shown<span class="third-party sub"><a href="https://lit.dev/docs/getting-started/"><svg class="docs" aria-hidden="true"><use href="#docs"/></svg>Manual install<svg class="external" aria-hidden="true"><use href="#external"/></svg></a></span></td>
+		<td><svg class="icon support yes" aria-hidden="true"><use href="#support-yes"/></svg>Optional</td>
+		<td><svg class="icon support yes" aria-hidden="true"><use href="#support-yes"/></svg>Optional</td>
+		<td><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Default</td>
+		<td><svg class="icon support yes" aria-hidden="true"><use href="#support-yes"/></svg>Optional</td>
+	</tr><tr class="tint-critical">
+		<th scope="row"><svg class="icon" aria-hidden="true" style="fill:var(--series-8)"><use href="#icon-tanstack-start"/></svg>TanStack Start</th>
+		<td class="forecast" title="Heavy rain"><span class="badge rank critical"><svg class="weather" role="img" aria-label="Heavy rain"><use href="#weather-heavy-rain"/></svg></span></td>
+		<td class="forecast" title="Clear"><span class="badge rank none"><svg class="weather" role="img" aria-label="Clear"><use href="#weather-clear"/></svg></span></td>
+		<td title="The TanStack create tool captures and discards install output"><svg class="icon support no hidden" aria-hidden="true"><use href="#support-no"/></svg>Hidden<span class="third-party sub"><a href="https://www.npmjs.com/package/@tanstack/cli/v/0.72.15">@tanstack/cli@0.72.15</a></span><span class="third-party sub"><a href="https://tanstack.com/start/latest/docs/framework/react/build-from-scratch"><svg class="docs" aria-hidden="true"><use href="#docs"/></svg>Manual install<svg class="external" aria-hidden="true"><use href="#external"/></svg></a></span></td>
+		<td><svg class="icon support yes" aria-hidden="true"><use href="#support-yes"/></svg>Optional</td>
+		<td><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Default<svg class="support warn" role="img" aria-label="Code runs on request (by default)"><title>Code runs on request (by default)</title><use href="#support-warn"/></svg></td>
+		<td><svg class="icon support no" aria-hidden="true"><use href="#support-no"/></svg>No</td>
+		<td><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Default</td>
+	</tr><tr class="tint-critical">
+		<th scope="row"><svg class="icon" aria-hidden="true" style="fill:var(--series-10)"><use href="#icon-remix"/></svg>Remix</th>
+		<td class="forecast" title="Heavy rain"><span class="badge rank critical"><svg class="weather" role="img" aria-label="Heavy rain"><use href="#weather-heavy-rain"/></svg></span></td>
+		<td class="forecast" title="Partly cloudy"><span class="badge rank low"><svg class="weather" role="img" aria-label="Partly cloudy"><use href="#weather-partly-cloudy"/></svg></span></td>
+		<td title="remix new doesn’t install; your own npm install shows its audit"><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Shown<span class="third-party sub"><a href="https://www.npmjs.com/package/remix/v/3.2.0">remix@3.2.0</a></span></td>
+		<td><svg class="icon support no" aria-hidden="true"><use href="#support-no"/></svg>No</td>
+		<td><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Default<svg class="support warn" role="img" aria-label="Code runs on request (by default)"><title>Code runs on request (by default)</title><use href="#support-warn"/></svg></td>
+		<td><svg class="icon support yes" aria-hidden="true"><use href="#support-yes"/></svg>Optional</td>
+		<td><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Default</td>
+	</tr><tr class="tint-critical">
+		<th scope="row"><svg class="icon" aria-hidden="true" style="fill:var(--series-5)"><use href="#icon-astro"/></svg>Astro</th>
+		<td class="forecast" title="Heavy rain"><span class="badge rank critical"><svg class="weather" role="img" aria-label="Heavy rain"><use href="#weather-heavy-rain"/></svg></span></td>
+		<td class="forecast" title="Partly cloudy"><span class="badge rank low"><svg class="weather" role="img" aria-label="Partly cloudy"><use href="#weather-partly-cloudy"/></svg></span></td>
+		<td title="create-astro discards install output"><svg class="icon support no hidden" aria-hidden="true"><use href="#support-no"/></svg>Hidden<span class="third-party sub"><a href="https://www.npmjs.com/package/create-astro/v/5.3.1">create-astro@5.3.1</a></span><span class="third-party sub"><a href="https://docs.astro.build/en/install-and-setup/#manual-setup"><svg class="docs" aria-hidden="true"><use href="#docs"/></svg>Manual install<svg class="external" aria-hidden="true"><use href="#external"/></svg></a></span></td>
+		<td><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Default</td>
+		<td><svg class="icon support yes" aria-hidden="true"><use href="#support-yes"/></svg>Optional</td>
+		<td><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Default</td>
+		<td><svg class="icon support yes" aria-hidden="true"><use href="#support-yes"/></svg>Optional</td>
+	</tr><tr class="tint-critical">
+		<th scope="row"><svg class="icon" aria-hidden="true" style="fill:var(--series-4)"><use href="#icon-next"/></svg>Next.js</th>
+		<td class="forecast" title="Heavy rain"><span class="badge rank critical"><svg class="weather" role="img" aria-label="Heavy rain"><use href="#weather-heavy-rain"/></svg></span></td>
+		<td class="forecast" title="Rain"><span class="badge rank severe"><svg class="weather" role="img" aria-label="Rain"><use href="#weather-rain"/></svg></span></td>
+		<td title="create-next-app shows install output, but next bundles most of its dependencies where npm audit can’t see them"><svg class="icon support warn" aria-hidden="true"><use href="#support-warn"/></svg>Hidden<span class="third-party sub"><a href="https://www.npmjs.com/package/create-next-app/v/16.4.5">create-next-app@16.4.5</a></span><span class="third-party sub"><a href="https://nextjs.org/docs/app/getting-started/installation#manual-installation"><svg class="docs" aria-hidden="true"><use href="#docs"/></svg>Manual install<svg class="external" aria-hidden="true"><use href="#external"/></svg></a></span></td>
+		<td><svg class="icon support yes" aria-hidden="true"><use href="#support-yes"/></svg>Optional</td>
+		<td><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Default<svg class="support warn" role="img" aria-label="Code runs on request (by default)"><title>Code runs on request (by default)</title><use href="#support-warn"/></svg></td>
+		<td><svg class="icon support no" aria-hidden="true"><use href="#support-no"/></svg>No</td>
+		<td><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Default</td>
+	</tr><tr class="tint-extreme">
+		<th scope="row"><svg class="icon" aria-hidden="true" style="fill:var(--series-11)"><use href="#icon-preact"/></svg>Preact</th>
+		<td class="forecast" title="Storms"><span class="badge rank extreme"><svg class="weather" role="img" aria-label="Storms"><use href="#weather-storms"/></svg></span></td>
+		<td class="forecast" title="Clear"><span class="badge rank none"><svg class="weather" role="img" aria-label="Clear"><use href="#weather-clear"/></svg></span></td>
+		<td title="create-preact installs with output ignored"><svg class="icon support no hidden" aria-hidden="true"><use href="#support-no"/></svg>Hidden<span class="third-party sub"><a href="https://www.npmjs.com/package/create-preact/v/0.6.0">create-preact@0.6.0</a></span></td>
+		<td><svg class="icon support yes" aria-hidden="true"><use href="#support-yes"/></svg>Optional</td>
+		<td><svg class="icon support yes" aria-hidden="true"><use href="#support-yes"/></svg>Optional</td>
+		<td><svg class="icon support yes" aria-hidden="true"><use href="#support-yes"/></svg>Optional</td>
+		<td><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Default</td>
+	</tr><tr class="tint-extreme">
+		<th scope="row"><svg class="icon" aria-hidden="true" style="fill:var(--series-3)"><use href="#icon-nuxt"/></svg>Nuxt</th>
+		<td class="forecast" title="Storms"><span class="badge rank extreme"><svg class="weather" role="img" aria-label="Storms"><use href="#weather-storms"/></svg></span></td>
+		<td class="forecast" title="Cloudy"><span class="badge rank moderate"><svg class="weather" role="img" aria-label="Cloudy"><use href="#weather-cloudy"/></svg></span></td>
+		<td title="create-nuxt prints install output only on failure or with --logLevel verbose"><svg class="icon support no hidden" aria-hidden="true"><use href="#support-no"/></svg>Hidden<span class="third-party sub"><a href="https://www.npmjs.com/package/create-nuxt/v/4.0.3">create-nuxt@4.0.3</a></span></td>
+		<td><svg class="icon support yes" aria-hidden="true"><use href="#support-yes"/></svg>Optional</td>
+		<td><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Default<svg class="support warn" role="img" aria-label="Code runs on request (by default)"><title>Code runs on request (by default)</title><use href="#support-warn"/></svg></td>
+		<td><svg class="icon support yes" aria-hidden="true"><use href="#support-yes"/></svg>Optional</td>
+		<td><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Default</td>
+	</tr><tr class="tint-extreme">
+		<th scope="row"><svg class="icon" aria-hidden="true" style="fill:var(--series-6)"><use href="#icon-gatsby"/></svg>Gatsby</th>
+		<td class="forecast" title="Storms"><span class="badge rank extreme"><svg class="weather" role="img" aria-label="Storms"><use href="#weather-storms"/></svg></span></td>
+		<td class="forecast" title="Heavy rain"><span class="badge rank critical"><svg class="weather" role="img" aria-label="Heavy rain"><use href="#weather-heavy-rain"/></svg></span></td>
+		<td title="create-gatsby installs with --no-audit"><svg class="icon support no hidden" aria-hidden="true"><use href="#support-no"/></svg>Hidden<span class="third-party sub"><a href="https://www.npmjs.com/package/create-gatsby/v/3.16.0">create-gatsby@3.16.0</a></span></td>
+		<td><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Default</td>
+		<td><svg class="icon support yes" aria-hidden="true"><use href="#support-yes"/></svg>Optional</td>
+		<td><svg class="icon support no" aria-hidden="true"><use href="#support-no"/></svg>No</td>
+		<td><svg class="icon support default" aria-hidden="true"><use href="#support-default"/></svg>Default</td>
+	</tr></tbody>
+</table></div>
+		<p class="footnote">In a static build, server dependencies are limited to the build machine. A ReDoS in a Markdown parser might slow down a build, but visitors can’t trigger it. <svg class="support warn" role="img" aria-label="Code runs on request (by default)"><title>Code runs on request (by default)</title><use href="#support-warn"/></svg>Request-time code runs on a live server, where anyone loading a page can reach it. Note that client dependencies ship to the browser either way, so their vulnerabilities can affect both Build-time and Request-time projects.</p>
+		<p class="footnote">npm is the only package manager that audits on install at all. pnpm and Yarn audit only when you ask, with <code>pnpm audit</code> or <code>yarn npm audit</code> — and each create tool here prompts to ask which package manager is preferred.</p>
+		<p class="footnote">Furthermore, many create tools swallow npm’s install output, so new projects start without ever seeing its vulnerability warnings while using npm. <em>Shows npm audit</em> marks the frameworks that leave <code>npm audit</code> results visible.</p>
+		<p class="footnote">There are two ways it disappears. <code>npm install --no-audit</code> skips the audit entirely, which is what <code>create-gatsby</code> does. More often the audit still runs and the create tool captures its output: <code>create-astro</code>, <code>create-preact</code> and the TanStack CLI discard it, <code>create-nuxt</code> and <code>ng new</code> print it only when the install fails, and <code>sv create</code> clears the log once the install succeeds. Running <code>npm audit</code> manually will show the same warnings the tool hid.</p>
+	</div>
 </section>
 
 <section class="card" id="packages">

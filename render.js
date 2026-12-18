@@ -765,27 +765,12 @@ ${sprite}
 
 <nav class="toc" aria-label="Table of contents">
 	<ol>
-		<li><a href="#forecast"><svg class="section-icon" aria-hidden="true"><use href="#weather-partly-cloudy"/></svg>Forecast</a></li>
 		<li><a href="#ecosystem"><svg class="section-icon" aria-hidden="true"><use href="#toc-ecosystem"/></svg>Ecosystem Scoreboard</a></li>
 		<li><a href="#core"><svg class="section-icon" aria-hidden="true"><use href="#toc-core"/></svg>Core-only Scoreboard</a></li>
+		<li><a href="#forecast"><svg class="section-icon" aria-hidden="true"><use href="#weather-partly-cloudy"/></svg>Overall Forecast</a></li>
 		<li><a href="#packages"><svg class="section-icon" aria-hidden="true"><use href="#toc-packages"/></svg>Full Package Lists</a></li>
 	</ol>
 </nav>
-
-<section class="card" id="forecast">
-	<hgroup>
-		<h2><svg class="section-icon" aria-hidden="true"><use href="#weather-partly-cloudy"/></svg>Forecast</h2>
-		<p class="note">Forecasts weight each vulnerability by severity (${Object.entries(SEVERITY_POINTS).map(([sev, points]) => `${sev} ${points}`).join(", ")}) and rank the total from clear to storms.</p>
-	</hgroup>
-	<div class="stack">
-		${forecastLegend}
-		${renderingTable}
-		<p class="footnote">In a static build, server dependencies are limited to the build machine. A ReDoS in a Markdown parser might slow down a build, but visitors can’t trigger it. ${cautionIcon(REQUEST_TIME_WARNING)}Request-time code runs on a live server, where anyone loading a page can reach it. Note that client dependencies ship to the browser either way, so their vulnerabilities can affect both Build-time and Request-time projects.</p>
-		<p class="footnote">npm is the only package manager that audits on install at all. pnpm and Yarn audit only when you ask, with <code>pnpm audit</code> or <code>yarn npm audit</code> — and each create tool here prompts to ask which package manager is preferred.</p>
-		<p class="footnote">Furthermore, many create tools swallow npm’s install output, so new projects start without ever seeing its vulnerability warnings while using npm. <em>Shows npm audit</em> marks the frameworks that leave <code>npm audit</code> results visible.</p>
-		<p class="footnote">There are two ways it disappears. <code>npm install --no-audit</code> skips the audit entirely, which is what <code>create-gatsby</code> does. More often the audit still runs and the create tool captures its output: <code>create-astro</code>, <code>create-preact</code> and the TanStack CLI discard it, <code>create-nuxt</code> and <code>ng new</code> print it only when the install fails, and <code>sv create</code> clears the log once the install succeeds. Running <code>npm audit</code> manually will show the same warnings the tool hid.</p>
-	</div>
-</section>
 
 <section class="card" id="ecosystem">
 	<hgroup>
@@ -826,6 +811,21 @@ ${sprite}
 		</ul>
 	</div>
 	${smallMultiples({ id: "core-vulnerabilities", title: "Vulnerabilities over time (core package only)", order: latestCore.map(({ f }) => f.id), measures: [{ label: "Vulnerabilities", singular: "Vulnerability", value: s => s.core?.vulnerabilities.total }, { label: "Dependencies", singular: "Dependency", value: s => s.core?.dependencies }, { label: "Raw npm audit (bundled dependencies not counted)", tooltip: "Raw npm audit", value: s => s.core?.nonVendoredVulnerabilities?.total ?? s.core?.vulnerabilities.total }], nameOf: f => f.coreName ?? f.name, versionOf: s => s.core?.version })}
+</section>
+
+<section class="card" id="forecast">
+	<hgroup>
+		<h2><svg class="section-icon" aria-hidden="true"><use href="#weather-partly-cloudy"/></svg>Overall Forecast</h2>
+		<p class="note">Forecasts weight each vulnerability by severity (${Object.entries(SEVERITY_POINTS).map(([sev, points]) => `${sev} ${points}`).join(", ")}) and rank the total from clear to storms.</p>
+	</hgroup>
+	<div class="stack">
+		${forecastLegend}
+		${renderingTable}
+		<p class="footnote">In a static build, server dependencies are limited to the build machine. A ReDoS in a Markdown parser might slow down a build, but visitors can’t trigger it. ${cautionIcon(REQUEST_TIME_WARNING)}Request-time code runs on a live server, where anyone loading a page can reach it. Note that client dependencies ship to the browser either way, so their vulnerabilities can affect both Build-time and Request-time projects.</p>
+		<p class="footnote">npm is the only package manager that audits on install at all. pnpm and Yarn audit only when you ask, with <code>pnpm audit</code> or <code>yarn npm audit</code> — and each create tool here prompts to ask which package manager is preferred.</p>
+		<p class="footnote">Furthermore, many create tools swallow npm’s install output, so new projects start without ever seeing its vulnerability warnings while using npm. <em>Shows npm audit</em> marks the frameworks that leave <code>npm audit</code> results visible.</p>
+		<p class="footnote">There are two ways it disappears. <code>npm install --no-audit</code> skips the audit entirely, which is what <code>create-gatsby</code> does. More often the audit still runs and the create tool captures its output: <code>create-astro</code>, <code>create-preact</code> and the TanStack CLI discard it, <code>create-nuxt</code> and <code>ng new</code> print it only when the install fails, and <code>sv create</code> clears the log once the install succeeds. Running <code>npm audit</code> manually will show the same warnings the tool hid.</p>
+	</div>
 </section>
 
 <section class="card" id="packages">
