@@ -320,12 +320,13 @@ let correlation = pairs => {
 	return r == null ? "" : `<li>Across these ${pairs.length} frameworks, dependencies and vulnerabilities correlate at r = ${r.toFixed(2)}.</li>`;
 };
 
-// Each advisory counts once across frameworks, starting once every snapshot lists its advisory ids; a failed collection falls back to the framework's last good one.
-let uniqueTrend = dates.flatMap(date => {
+// Each advisory counts once across frameworks, and stays null until every snapshot lists its advisory ids; a failed collection falls back to the framework's last good one.
+let trend = dates.flatMap(date => {
 	let snaps = latest.map(({ f }) => get(dates.findLast(d => d <= date && get(d, f.id) && !get(d, f.id).error), f.id));
-	let listsIds = s => s && s.vulnerablePackages.every(p => p.advisories);
-	return snaps.length && snaps.every(listsIds) ? [{ date, value: new Set(snaps.flatMap(s => s.vulnerablePackages.flatMap(p => p.advisories))).size, dependencies: snaps.reduce((sum, s) => sum + s.dependencies, 0) }] : [];
+	let listsIds = s => s.vulnerablePackages.every(p => p.advisories);
+	return snaps.length && snaps.every(Boolean) ? [{ date, value: snaps.every(listsIds) ? new Set(snaps.flatMap(s => s.vulnerablePackages.flatMap(p => p.advisories))).size : null, dependencies: snaps.reduce((sum, s) => sum + s.dependencies, 0) }] : [];
 });
+let uniqueTrend = trend.filter(p => p.value != null);
 let officialNames = new Set(latest.flatMap(({ s }) => Object.keys(s.packages)));
 let counted = (n, one, many) => `<strong>${num(n)}</strong> ${n === 1 ? one : many}`;
 let affectedIn = s => s.vulnerablePackages.filter(p => !p.vendoredBy && s.packages[p.name]);
@@ -352,43 +353,39 @@ let affectedChart = uniqueTrend.length ? `<div class="note affected">
 			<label class="sort">Sort by <select class="sort-bars" autocomplete="off" disabled>${["total", ...SEVERITIES].map(key => `<option value="${key}">${key[0].toUpperCase()}${key.slice(1)}</option>`).join("")}</select></label>
 		</div>
 	</div>` : "";
-let trendChart = (points => {
+let trendChart = (points, { name, singular, step = 1 }) => {
 	if (points.length < 2) {
 		return "";
 	}
-	let [w, h, top, right, bottom, left] = [320, 114, 8, 32, 20, 36];
+	let [w, h, top, right, bottom, left] = [240, 114, 8, 8, 20, 36];
 	let values = points.map(p => p.value);
-	let totals = points.map(p => p.dependencies);
 	let [start, end] = [time(points[0].date), time(points.at(-1).date)];
+	let [startMonth, endMonth] = [points[0], points.at(-1)].map(p => formatDate(p.date, { month: "short", year: "numeric" }));
 	let x = date => (time(date) - start) / (end - start) * (w - left - right) + left;
-	// Each axis runs from 5% below its lowest value to 5% above its highest, rounded down to a `step` that still fits the data.
-	let scale = (values, step = 1) => {
-		let [lowest, highest] = [Math.min(...values), Math.max(1, ...values)];
-		let min = Math.floor(lowest * 0.95 / step) * step;
-		let max = Math.max(Math.ceil(highest / step), Math.floor(highest * 1.05 / step)) * step;
-		return { ticks: [min, max], y: v => h - bottom - (v - min) / (max - min) * (h - top - bottom) };
-	};
-	let [advisories, dependencies] = [scale(values), scale(totals, 500)];
-	let path = (values, y) => values.map((v, k) => `${k ? "L" : "M"}${x(points[k].date).toFixed(1)},${y(v).toFixed(1)}`).join("");
+	// The axis runs from 5% below the lowest value to 5% above the highest, rounded down to a `step` that still fits the data.
+	let [lowest, highest] = [Math.min(...values), Math.max(1, ...values)];
+	let min = Math.floor(lowest * 0.95 / step) * step;
+	let max = Math.max(Math.ceil(highest / step), Math.floor(highest * 1.05 / step)) * step;
+	let y = v => h - bottom - (v - min) / (max - min) * (h - top - bottom);
+	let path = points.map((p, k) => `${k ? "L" : "M"}${x(p.date).toFixed(1)},${y(p.value).toFixed(1)}`).join("");
 	let color = "var(--text-2)";
-	let labels = [{ name: "Unique advisories", singular: "Unique advisory", color }, { name: "Dependencies (all frameworks)", color, style: "dotted" }];
 	return `<div class="trend-chart">
 		<div class="plot">
-		<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Unique advisories over time, from ${num(values[0])} to ${num(values.at(-1))}, and total dependencies, from ${num(totals[0])} to ${num(totals.at(-1))}" tabindex="0" data-labels="${esc(JSON.stringify(labels))}" data-points="${esc(JSON.stringify(points.map(p => ({ x: x(p.date), label: formatDate(p.date), values: [p.value, p.dependencies] }))))}">
-			${advisories.ticks.map(t => `<line class="grid" x1="${left}" x2="${w - right}" y1="${advisories.y(t)}" y2="${advisories.y(t)}"/><text class="tick" x="${w - right + 6}" y="${advisories.y(t)}" dominant-baseline="middle">${num(t)}</text>`).join("")}
-			${dependencies.ticks.map(t => `<text class="tick secondary" x="${left - 6}" y="${dependencies.y(t)}" text-anchor="end" dominant-baseline="middle">${compact(t, { maximumFractionDigits: 1 })}</text>`).join("")}
-			<text class="tick" x="${left}" y="${h - 4}">${formatDate(points[0].date, { month: "short", day: "numeric" })}</text>
-			<text class="tick" x="${w - right}" y="${h - 4}" text-anchor="end">${formatDate(points.at(-1).date, { month: "short", day: "numeric" })}</text>
-			<path d="${path(totals, dependencies.y)}" class="line dotted" style="stroke:${color}"/>
-			<path d="${path(values, advisories.y)}" class="line" style="stroke:${color}"/>
+		<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(name)} over time, from ${num(values[0])} to ${num(values.at(-1))}" tabindex="0" data-labels="${esc(JSON.stringify([{ name, singular, color }]))}" data-points="${esc(JSON.stringify(points.map(p => ({ x: x(p.date), label: formatDate(p.date), values: [p.value] }))))}">
+			${[min, max].map(t => `<line class="grid" x1="${left}" x2="${w - right}" y1="${y(t)}" y2="${y(t)}"/><text class="tick" x="${left - 6}" y="${y(t)}" text-anchor="end" dominant-baseline="middle">${compact(t, { maximumFractionDigits: 1 })}</text>`).join("")}
+			<text class="tick" x="${left}" y="${h - 4}">${startMonth}</text>
+			${endMonth === startMonth ? "" : `<text class="tick" x="${w - right}" y="${h - 4}" text-anchor="end">${endMonth}</text>`}
+			<path d="${path}" class="line" style="stroke:${color}"/>
 			<line class="crosshair" y1="${top}" y2="${h - bottom}" visibility="hidden"/>
 		</svg>
 		<div class="tooltip-anchor"></div>
 		<div class="tooltip" hidden></div>
 	</div>
-		<ul class="keys"><li><i class="dotted"></i>Dependencies, summed across frameworks (left axis)</li><li><i></i>Unique advisories (right axis)</li></ul>
+		<p class="note">${esc(name)}</p>
 	</div>`;
-})(uniqueTrend);
+};
+let advisoriesChart = trendChart(uniqueTrend, { name: "Unique advisories", singular: "Unique advisory" });
+let dependenciesChart = trendChart(trend.map(({ date, dependencies }) => ({ date, value: dependencies })), { name: "Dependencies (total)", step: 500 });
 
 // The row tint matches the forecast pill color.
 let rowClass = (date, counts) => {
@@ -742,7 +739,15 @@ td.sev { white-space: normal; line-height: 1.6; min-width: 12em; }
 .badge .count { font-weight: 600; padding-inline-start: 0.4em; margin-inline-start: 0.4em; border-inline-start: 1px solid color-mix(in srgb, currentColor 40%, transparent); }
 .badge.rank .weather { fill: currentColor; }
 .note.summary { font-size: 1.25em; }
-.overview { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20em), 1fr)); align-items: start; gap: 1.5em 2em; margin-block: 0.5em; }
+.overview { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 1.5em 2em; margin-block: 0.5em; }
+@media (width >= 40em) {
+	.overview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.overview .affected { grid-column: 1 / -1; }
+}
+@media (width >= 56em) {
+	.overview { grid-template-columns: minmax(0, 4fr) repeat(2, minmax(0, 3fr)); }
+	.overview .affected { grid-column: auto; }
+}
 .affected { display: flex; flex-direction: column; gap: 0.5em; }
 .legend-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5em 1em; }
 .sort select { font: inherit; }
@@ -764,7 +769,8 @@ ${SEVERITIES.map(sev => `.affected:has(option[value="${sev}"]:checked) .bar .${s
 /* Segments keep the shared scale, so only the top is cut off. */
 .bar.overflows i { flex: none; block-size: calc(var(--share) * 5em); }
 .bars .icon { box-sizing: content-box; width: 1.125em; height: 1.125em; margin: 0; padding-block-start: 0.35em; }
-.trend-chart { display: flex; flex-direction: column; gap: 0.5em; inline-size: 100%; max-inline-size: 24em; }
+.trend-chart { display: flex; flex-direction: column; gap: 0.5em; inline-size: 100%; max-inline-size: 20em; }
+.trend-chart .note { text-align: center; }
 .bundle, .docs { width: 1em; height: 1em; vertical-align: -0.125em; margin-inline-end: 0.3em; fill: currentColor; }
 .external { width: 0.75em; height: 0.75em; margin-inline-start: 0.3em; fill: currentColor; }
 .badge.rank.none .weather { fill: light-dark(#f9cc05, var(--sun)); }
@@ -795,7 +801,8 @@ ${sprite}
 	${affectedSummary}
 	<div class="overview">
 	${affectedChart}
-	${trendChart}
+	${advisoriesChart}
+	${dependenciesChart}
 	</div>
 	<p class="note">Every non-deprecated package published by each framework’s npm organization, installed fresh and checked with <code>npm audit</code> every day. Last updated${sinceBadge} ${lastUpdated}.</p>
 </header>
