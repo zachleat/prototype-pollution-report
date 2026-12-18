@@ -95,7 +95,7 @@ const createAudit = audit => {
 
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const num = n => (n ?? "—").toLocaleString("en-US");
-const compact = n => new Intl.NumberFormat("en-US", { notation: "compact" }).format(n).toLowerCase();
+const compact = (n, opts) => new Intl.NumberFormat("en-US", { notation: "compact", ...opts }).format(n).toLowerCase();
 const time = d => new Date(`${d}T00:00:00Z`).getTime();
 const formatDate = (d, opts = { month: "short", day: "numeric", year: "numeric" }) =>
 	new Intl.DateTimeFormat("en-US", { timeZone: "UTC", ...opts }).format(time(d));
@@ -324,7 +324,7 @@ let correlation = pairs => {
 let uniqueTrend = dates.flatMap(date => {
 	let snaps = latest.map(({ f }) => get(dates.findLast(d => d <= date && get(d, f.id) && !get(d, f.id).error), f.id));
 	let listsIds = s => s && s.vulnerablePackages.every(p => p.advisories);
-	return snaps.length && snaps.every(listsIds) ? [{ date, value: new Set(snaps.flatMap(s => s.vulnerablePackages.flatMap(p => p.advisories))).size }] : [];
+	return snaps.length && snaps.every(listsIds) ? [{ date, value: new Set(snaps.flatMap(s => s.vulnerablePackages.flatMap(p => p.advisories))).size, dependencies: snaps.reduce((sum, s) => sum + s.dependencies, 0) }] : [];
 });
 let officialNames = new Set(latest.flatMap(({ s }) => Object.keys(s.packages)));
 let counted = (n, one, many) => `<strong>${num(n)}</strong> ${n === 1 ? one : many}`;
@@ -352,25 +352,37 @@ let trendChart = (points => {
 	if (points.length < 2) {
 		return "";
 	}
-	let [w, h, top, right, bottom] = [320, 114, 8, 32, 20];
+	let [w, h, top, right, bottom, left] = [320, 114, 8, 32, 20, 36];
 	let values = points.map(p => p.value);
-	let [min, max] = [Math.min(...values), Math.max(...values)];
+	let totals = points.map(p => p.dependencies);
 	let [start, end] = [time(points[0].date), time(points.at(-1).date)];
-	let x = date => (time(date) - start) / (end - start) * (w - right);
-	// The axis spans only the observed range, since a zero baseline would flatten the trend.
-	let y = v => max === min ? (top + h - bottom) / 2 : h - bottom - (v - min) / (max - min) * (h - top - bottom);
+	let x = date => (time(date) - start) / (end - start) * (w - left - right) + left;
+	// Each axis runs from 5% below its lowest value to 5% above its highest, rounded down to a `step` that still fits the data.
+	let scale = (values, step = 1) => {
+		let [lowest, highest] = [Math.min(...values), Math.max(1, ...values)];
+		let min = Math.floor(lowest * 0.95 / step) * step;
+		let max = Math.max(Math.ceil(highest / step), Math.floor(highest * 1.05 / step)) * step;
+		return { ticks: [min, max], y: v => h - bottom - (v - min) / (max - min) * (h - top - bottom) };
+	};
+	let [advisories, dependencies] = [scale(values), scale(totals, 500)];
+	let path = (values, y) => values.map((v, k) => `${k ? "L" : "M"}${x(points[k].date).toFixed(1)},${y(v).toFixed(1)}`).join("");
 	let color = "var(--text-2)";
-	let labels = [{ name: "Unique advisories", singular: "Unique advisory", color }];
-	return `<div class="plot trend-chart">
-		<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Unique advisories over time, from ${num(values[0])} to ${num(values.at(-1))}" tabindex="0" data-labels="${esc(JSON.stringify(labels))}" data-points="${esc(JSON.stringify(points.map(p => ({ x: x(p.date), label: formatDate(p.date), values: [p.value] }))))}">
-			${[...new Set([min, max])].map(t => `<line class="grid" x1="0" x2="${w - right}" y1="${y(t)}" y2="${y(t)}"/><text class="tick" x="${w - right + 6}" y="${y(t)}" dominant-baseline="middle">${num(t)}</text>`).join("")}
-			<text class="tick" x="0" y="${h - 4}">${formatDate(points[0].date, { month: "short", day: "numeric" })}</text>
+	let labels = [{ name: "Unique advisories", singular: "Unique advisory", color }, { name: "Dependencies (all frameworks)", color, style: "dotted" }];
+	return `<div class="trend-chart">
+		<div class="plot">
+		<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Unique advisories over time, from ${num(values[0])} to ${num(values.at(-1))}, and total dependencies, from ${num(totals[0])} to ${num(totals.at(-1))}" tabindex="0" data-labels="${esc(JSON.stringify(labels))}" data-points="${esc(JSON.stringify(points.map(p => ({ x: x(p.date), label: formatDate(p.date), values: [p.value, p.dependencies] }))))}">
+			${advisories.ticks.map(t => `<line class="grid" x1="${left}" x2="${w - right}" y1="${advisories.y(t)}" y2="${advisories.y(t)}"/><text class="tick" x="${w - right + 6}" y="${advisories.y(t)}" dominant-baseline="middle">${num(t)}</text>`).join("")}
+			${dependencies.ticks.map(t => `<text class="tick secondary" x="${left - 6}" y="${dependencies.y(t)}" text-anchor="end" dominant-baseline="middle">${compact(t, { maximumFractionDigits: 1 })}</text>`).join("")}
+			<text class="tick" x="${left}" y="${h - 4}">${formatDate(points[0].date, { month: "short", day: "numeric" })}</text>
 			<text class="tick" x="${w - right}" y="${h - 4}" text-anchor="end">${formatDate(points.at(-1).date, { month: "short", day: "numeric" })}</text>
-			<path d="${points.map((p, k) => `${k ? "L" : "M"}${x(p.date).toFixed(1)},${y(p.value).toFixed(1)}`).join("")}" class="line" style="stroke:${color}"/>
+			<path d="${path(totals, dependencies.y)}" class="line dotted" style="stroke:${color}"/>
+			<path d="${path(values, advisories.y)}" class="line" style="stroke:${color}"/>
 			<line class="crosshair" y1="${top}" y2="${h - bottom}" visibility="hidden"/>
 		</svg>
 		<div class="tooltip-anchor"></div>
 		<div class="tooltip" hidden></div>
+	</div>
+		<ul class="keys"><li><i class="dotted"></i>Dependencies, summed across frameworks (left axis)</li><li><i></i>Unique advisories (right axis)</li></ul>
 	</div>`;
 })(uniqueTrend);
 
@@ -741,7 +753,7 @@ td.sev { white-space: normal; line-height: 1.6; min-width: 12em; }
 /* A bar taller than the scale runs past full height (5em), then fades out. */
 .bar.overflows { block-size: 7em; mask-image: linear-gradient(transparent, #000 40%); }
 .bars .icon { box-sizing: content-box; width: 1.125em; height: 1.125em; margin: 0; padding-block-start: 0.35em; }
-.trend-chart { inline-size: 100%; max-inline-size: 24em; }
+.trend-chart { display: flex; flex-direction: column; gap: 0.5em; inline-size: 100%; max-inline-size: 24em; }
 .bundle, .docs { width: 1em; height: 1em; vertical-align: -0.125em; margin-inline-end: 0.3em; fill: currentColor; }
 .external { width: 0.75em; height: 0.75em; margin-inline-start: 0.3em; fill: currentColor; }
 .badge.rank.none .weather { fill: light-dark(#f9cc05, var(--sun)); }
