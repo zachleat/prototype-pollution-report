@@ -1,6 +1,6 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { faCircleCheck as faCircleCheckRegular, faCircleXmark } from "@fortawesome/free-regular-svg-icons";
-import { faArrowDown, faArrowUp, faArrowUpRightFromSquare, faBook, faBoxOpen, faCircleCheck, faCircleInfo, faCloud, faCloudBolt, faCloudRain, faCloudShowersHeavy, faCloudSun, faCube, faCubes, faListUl, faSitemap, faSun } from "@fortawesome/free-solid-svg-icons";
+import { faArrowDown, faArrowUp, faArrowUpRightFromSquare, faBook, faBoxOpen, faCircleCheck, faCircleInfo, faCircleXmark as faCircleXmarkSolid, faCloud, faCloudBolt, faCloudRain, faCloudShowersHeavy, faCloudSun, faCube, faCubes, faListUl, faSitemap, faSun } from "@fortawesome/free-solid-svg-icons";
 import frameworks from "./frameworks.js";
 
 const snapshots = JSON.parse(await readFile(new URL("./data/snapshots.json", import.meta.url), "utf8"));
@@ -120,6 +120,7 @@ const sprite = `<svg class="sprite" aria-hidden="true">${[
 	...series.map(f => symbol(`icon-${f.id}`, f.icon)),
 	...Object.entries(SUPPORT).map(([key, { icon }]) => symbol(`support-${key}`, icon)),
 	symbol("support-warn", faCircleInfo),
+	symbol("support-vulnerable", faCircleXmarkSolid),
 	...FORECAST.map(({ id, icon }) => symbol(`weather-${id}`, icon)),
 	symbol("trend-up", faArrowUp),
 	symbol("trend-down", faArrowDown),
@@ -386,9 +387,8 @@ let trendChart = (points, { name, singular, step = 100 }) => {
 let advisoriesChart = trendChart(uniqueTrend, { name: "Unique advisories", singular: "Unique advisory" });
 let dependenciesChart = trendChart(trend.map(({ date, dependencies }) => ({ date, value: dependencies })), { name: "Dependencies (total)", step: 1000 });
 
-// The row tint matches the forecast pill color.
-let rowClass = (date, counts) => {
-	let classes = [isOutdated(date) && "outdated", counts && `tint-${FORECAST[forecastRank(counts)].severity}`].filter(Boolean);
+let rowClass = (date, tint) => {
+	let classes = [isOutdated(date) && "outdated", tint && `tint-${tint}`].filter(Boolean);
 	return classes.length ? ` class="${classes.join(" ")}"` : "";
 };
 
@@ -423,39 +423,44 @@ let scoreboard = `<div class="scroll"><table class="scoreboard">
 		<th>Framework</th>
 		<th class="n">Vulnerabilities<br><span class="third-party">(Raw npm audit)</span></th>
 		<th>Over Time</th>
-		<th class="n">Packages<br><span class="third-party">(Affected)</span></th>
-		<th class="n">Dependencies<br><span class="third-party">(Third-party)</span></th>
+		<th class="n">Packages<br><span class="third-party">(Vulnerable)</span></th>
+		<th class="n">Dependencies</th>
 		<th>Dependency Audits<br>${SEVERITIES.map(sev => `<span class="badge ${sev} key">${sev}</span>`).join(" ")}</th>
 		<th class="n">GitHub<br>Advisories</th>
 	</tr></thead>
-	<tbody>${latest.map(({ f, s, date }) => `<tr${rowClass(date, s.vulnerabilities)}>
+	<tbody>${latest.map(({ f, s, date }) => `<tr${rowClass(date, FORECAST[forecastRank(s.vulnerabilities)].severity)}>
 		${forecast(s.vulnerabilities)}
 		<th scope="row">${icon(f)}${esc(f.name)}${stale(date)}</th>
 		<td class="n strong">${requestTimeCaution(f, s.vulnerabilities.total)}${num(s.vulnerabilities.total)}${delta(s.vulnerabilities.total, get(baseline, f.id)?.vulnerabilities?.total)}${rawAudit(s)}</td>
 		<td class="spark">${sparkline(f, s => s.vulnerabilities.total)}</td>
 		<td class="n">${num(s.packageCount)}<br><span class="third-party">(${num(officialAffected(s))})</span></td>
-		<td class="n">${num(s.dependencies)}<br><span class="third-party">(${num(s.thirdPartyDependencies)})</span></td>
+		<td class="n">${num(s.dependencies)}</td>
 		<td class="sev">${pills(s.vulnerabilities) || `<span class="muted">—</span>`}</td>
 		<td class="n">${num(s.advisories.total)}</td>
 	</tr>`).join("")}</tbody>
 </table></div>`;
 
+let vulnerableIcon = total => {
+	let [id, extra, label] = total > 0 ? ["vulnerable", " vulnerable", "Vulnerable"] : ["default", "", "No vulnerabilities"];
+	return `<svg class="support status${extra}" role="img" aria-label="${label}"><title>${label}</title><use href="#support-${id}"/></svg>`;
+};
+
 let coreScoreboard = `<div class="scroll"><table class="scoreboard">
 	<thead><tr>
-		<th>Forecast</th>
+		<th>Status</th>
 		<th>Package</th>
 		<th class="n">Vulnerabilities<br><span class="third-party">(Raw npm audit)</span></th>
 		<th>Over Time</th>
-		<th class="n">Dependencies<br><span class="third-party">(Third-party)</span></th>
+		<th class="n">Dependencies</th>
 		<th>Dependency Audits<br>${SEVERITIES.map(sev => `<span class="badge ${sev} key">${sev}</span>`).join(" ")}</th>
 		<th class="n">GitHub<br>Advisories</th>
 	</tr></thead>
-	<tbody>${latestCore.map(({ f, date, s: { core, published } }) => `<tr${rowClass(date, core.vulnerabilities)}>
-		${forecast(core.vulnerabilities)}
+	<tbody>${latestCore.map(({ f, date, s: { core, published } }) => `<tr${rowClass(date, core.vulnerabilities.total > 0 && "critical")}>
+		<td>${vulnerableIcon(core.vulnerabilities.total)}</td>
 		<th scope="row">${icon(f)}<a href="https://www.npmjs.com/package/${esc(core.name)}/v/${esc(core.version)}">${esc(core.name)}</a> <span class="muted">${esc(core.version)}</span>${age(published?.[core.name])}${stale(date)}</th>
 		<td class="n strong">${requestTimeCaution(f, core.vulnerabilities.total)}${num(core.vulnerabilities.total)}${delta(core.vulnerabilities.total, get(baseline, f.id)?.core?.vulnerabilities.total)}${rawAudit(core)}</td>
 		<td class="spark">${sparkline(f, s => s.core?.vulnerabilities.total)}</td>
-		<td class="n">${num(core.dependencies)}<br><span class="third-party">(${num(core.thirdPartyDependencies)})</span></td>
+		<td class="n">${num(core.dependencies)}</td>
 		<td class="sev">${pills(core.vulnerabilities) || `<span class="muted">—</span>`}</td>
 		<td class="n">${num(core.advisories.total)}</td>
 	</tr>`).join("")}</tbody>
@@ -597,13 +602,16 @@ figure { margin: 0; display: flex; flex-direction: column; gap: 1.25em; }
 .trend { width: 0.6em; height: 0.8em; vertical-align: -0.05em; margin-inline-end: 0.1em; fill: currentColor; }
 .weather { width: 1.125em; height: 1.125em; vertical-align: -0.2em; }
 .support { width: 1em; height: 1em; vertical-align: -0.125em; fill: var(--good); }
+.support.status { width: 1.25em; height: 1.25em; vertical-align: -0.25em; }
 .support.no { fill: var(--muted); }
-.support.no.hidden { fill: var(--critical); }
+.support:is(.no.hidden, .vulnerable) { fill: var(--critical); }
 .support.warn { fill: var(--caution); margin-inline-start: 0.375em; }
 .footnote .support.warn { margin-inline: 0 0.25em; }
 td.n > .support.warn:first-child { margin-inline: 0 0.375em; }
 /* Positioned so the sparkline fills the row's height inside the cell's block padding. */
 td.spark { position: relative; width: 5.2em; padding-inline: 0; }
+/* Reserves two lines so sparklines match across tables whose other cells have only one. */
+td.spark::before { content: ""; display: block; height: 2lh; }
 .sparkline { position: absolute; inset-block-start: 0.4em; inset-inline-start: 0; width: 100%; height: calc(100% - 0.8em); outline: 1px solid var(--border); outline-offset: -1px; border-radius: 4px; fill: none; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
 .icon.support.warn { margin-inline-start: 0; }
 .icon { width: 1.375em; height: 1.375em; vertical-align: -0.3em; margin-inline-end: 0.5em; overflow: visible; }
@@ -831,7 +839,7 @@ ${sprite}
 			${correlation(latest.map(({ s }) => [s.dependencies, s.vulnerabilities.total]))}
 			<li>Vulnerabilities are affected packages in the install tree, as reported by <code>npm audit</code>. Next.js and Vite bundle many dependencies into their published code, and those are checked too wherever they appear in the install tree. Raw npm audit leaves them out. Note that Vite’s bundled dependencies run in its dev server and at build time, not when serving production requests.</li>
 			<li>Advisories are distinct GitHub security advisories matched anywhere in the install tree. One advisory can flag every package that depends on the affected one, and one package can have several advisories, so this can be higher or lower than Vulnerabilities.</li>
-			<li>Dependencies are unique <code>name@version</code> pairs across the whole ecosystem, installed together in one tree. Shared dependencies count once per version. Platform-specific builds of a native package (one per OS and CPU) count once. Third-party means not published by the framework’s npm organization.</li>
+			<li>Dependencies are unique <code>name@version</code> pairs across the whole ecosystem, installed together in one tree. Shared dependencies count once per version. Platform-specific builds of a native package (one per OS and CPU) count once.</li>
 			<li>Snapshots are fresh installs, which pick up the newest patch releases each package allows.</li>
 			<li>Each ecosystem also installs its core package’s required peer dependencies, like Vite for SvelteKit or React for Next.js, and its core package’s version of Vite (or the latest Vite, if the core doesn’t use it), so older versions from stale packages don’t displace it. Peer dependencies of other official packages aren’t installed.</li>
 		</ul>
