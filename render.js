@@ -325,24 +325,33 @@ let uniqueTrend = dates.flatMap(date => {
 	let listsIds = s => s && s.vulnerablePackages.every(p => p.advisories);
 	return snaps.length && snaps.every(listsIds) ? [{ date, value: new Set(snaps.flatMap(s => s.vulnerablePackages.flatMap(p => p.advisories))).size }] : [];
 });
-let advisorySeverities = Object.assign({}, ...latest.map(({ s }) => s.advisorySeverities));
 let officialNames = new Set(latest.flatMap(({ s }) => Object.keys(s.packages)));
 let counted = (n, one, many) => `<strong>${num(n)}</strong> ${n === 1 ? one : many}`;
-let severityLines = SEVERITIES.map(sev => {
-	let advisories = Object.values(advisorySeverities).filter(v => v === sev).length;
-	// A package counts under every severity found in itself or its dependencies, not only its worst.
-	let packages = new Set(latest.flatMap(({ s }) => s.vulnerablePackages.filter(p => !p.vendoredBy && s.packages[p.name] && (p.vulnerabilities[sev] || p.advisories?.some(id => advisorySeverities[id] === sev))).map(p => p.name))).size;
-	// Shown once every framework's snapshot lists its dependencies' names.
-	let dependencies = latest.every(({ s }) => s.vulnerableDependencies) ? new Set(latest.flatMap(({ s }) => Object.keys(s.vulnerableDependencies).filter(name => s.vulnerableDependencies[name].includes(sev) && !officialNames.has(name)))).size : null;
-	return advisories ? `<li>${counted(advisories, `${sev} advisory`, `${sev} advisories`)} affecting ${counted(packages, "package", "packages")}${dependencies == null ? "" : ` and <span class="badge ${sev}">${num(dependencies)}</span> ${dependencies === 1 ? "dependency" : "dependencies"}`}</li>` : "";
+let affectedIn = s => s.vulnerablePackages.filter(p => !p.vendoredBy && s.packages[p.name]);
+let affectedPackages = new Set(latest.flatMap(({ s }) => affectedIn(s).map(p => p.name))).size;
+// Shown once every framework's snapshot lists its dependencies' names.
+let affectedDependencies = latest.every(({ s }) => s.vulnerableDependencies) ? new Set(latest.flatMap(({ s }) => Object.keys(s.vulnerableDependencies).filter(name => !officialNames.has(name)))).size : null;
+// The scale leaves out the outlier, so its bar is cut off.
+let mostAffected = Math.max(1, ...latest.filter(({ f }) => f.id !== OUTLIER).map(({ s }) => affectedIn(s).length));
+// Stacked bars count each package once, under its worst severity.
+let affectedBars = latest.map(({ f, s }) => {
+	let affected = affectedIn(s);
+	return { f, count: affected.length, severities: SEVERITIES.map(sev => ({ sev, n: affected.filter(p => p.severity === sev).length })).filter(({ n }) => n) };
+}).sort((a, b) => b.count - a.count).map(({ f, count, severities }) => {
+	let title = `${f.name}: ${num(count)} affected ${count === 1 ? "package" : "packages"}${count ? ` (${severities.map(({ sev, n }) => `${num(n)} ${sev}`).join(", ")})` : ""}`;
+	let modifier = count > mostAffected ? " overflows" : count ? "" : " empty";
+	return `<li title="${esc(title)}">${num(count)}<span class="bar${modifier}" style="--share:${Math.min(1, count / mostAffected).toFixed(3)}${count ? "" : `;background:var(--series-${f.slot})`}">${severities.map(({ sev, n }) => `<i class="${sev}" style="flex-grow:${n}"></i>`).join("")}</span><svg class="icon" role="img" aria-label="${esc(f.name)}" style="fill:var(--series-${f.slot})"><use href="#icon-${f.id}"/></svg></li>`;
 }).join("");
-let uniqueAdvisories = uniqueTrend.length ? `<p class="note cumulative">Currently <strong>${num(uniqueTrend.at(-1).value)}</strong> unique advisories across all ${latest.length} frameworks</p>` : "";
-let severityList = severityLines ? `<ul class="note severities">${severityLines}</ul>` : "";
+let affectedSummary = uniqueTrend.length ? `<p class="note summary">${counted(uniqueTrend.at(-1).value, "total advisory", "total advisories")} affecting ${counted(affectedPackages, "package", "packages")}${affectedDependencies == null ? "" : ` and ${counted(affectedDependencies, "dependency", "dependencies")}`}</p>` : "";
+let affectedChart = uniqueTrend.length ? `<div class="note affected">
+		<ul class="bars" aria-label="Affected packages by framework">${affectedBars}</ul>
+		<p>${SEVERITIES.map(sev => `<span class="badge ${sev} key">${sev}</span>`).join(" ")}</p>
+	</div>` : "";
 let trendChart = (points => {
 	if (points.length < 2) {
 		return "";
 	}
-	let [w, h, top, right, bottom] = [320, 80, 8, 32, 20];
+	let [w, h, top, right, bottom] = [320, 114, 8, 32, 20];
 	let values = points.map(p => p.value);
 	let [min, max] = [Math.min(...values), Math.max(...values)];
 	let [start, end] = [time(points[0].date), time(points.at(-1).date)];
@@ -727,9 +736,23 @@ td.sev { white-space: normal; line-height: 1.6; min-width: 12em; }
 /* The divider runs the full pill height since pills have no block padding. */
 .badge .count { font-weight: 600; padding-inline-start: 0.4em; margin-inline-start: 0.4em; border-inline-start: 1px solid color-mix(in srgb, currentColor 40%, transparent); }
 .badge.rank .weather { fill: currentColor; }
-.severities { margin: 0 0 0.5em; padding-inline-start: 1.25em; }
-.trend-chart { inline-size: 100%; max-inline-size: 24em; margin-block-end: 0.5em; }
-.note.cumulative { font-size: 1.125em; margin-block: 0.5em; }
+.note.summary { font-size: 1.25em; }
+.overview { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20em), 1fr)); align-items: start; gap: 1.5em 2em; margin-block: 0.5em; }
+.affected { display: flex; flex-direction: column; gap: 0.5em; }
+.bars { display: flex; align-items: flex-end; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.bars li { flex: 0 1 2em; min-width: 0; display: flex; flex-direction: column; align-items: center; line-height: 1.3; font-variant-numeric: tabular-nums; }
+/* Reversed so the worst severity sits on the baseline. */
+.bar { display: flex; flex-direction: column-reverse; gap: 1px; overflow: hidden; inline-size: 75%; block-size: max(2px, calc(var(--share) * 5em)); border-start-start-radius: 4px; border-start-end-radius: 4px; }
+.bar i { flex: 0 1 0; }
+.bar .critical { background: var(--critical); }
+.bar .high { background: var(--serious); }
+.bar .moderate { background: var(--warning); }
+.bar .low { background: #c3c2b7; }
+.bar.empty { block-size: 1px; }
+/* A bar taller than the scale runs past full height (5em), then fades out. */
+.bar.overflows { block-size: 7em; mask-image: linear-gradient(transparent, #000 40%); }
+.bars .icon { box-sizing: content-box; width: 1.125em; height: 1.125em; margin: 0; padding-block-start: 0.35em; }
+.trend-chart { inline-size: 100%; max-inline-size: 24em; }
 .bundle, .docs { width: 1em; height: 1em; vertical-align: -0.125em; margin-inline-end: 0.3em; fill: currentColor; }
 .external { width: 0.75em; height: 0.75em; margin-inline-start: 0.3em; fill: currentColor; }
 .badge.rank.none .weather { fill: light-dark(#f9cc05, var(--sun)); }
@@ -757,9 +780,11 @@ ${sprite}
 <main id="main">
 <header>
 	<h1>Prototype Pollution Report</h1>
-	${uniqueAdvisories}
+	${affectedSummary}
+	<div class="overview">
+	${affectedChart}
 	${trendChart}
-	${severityList}
+	</div>
 	<p class="note">Every non-deprecated package published by each framework’s npm organization, installed as of the first of each month and checked with <code>npm audit</code>. Last updated${sinceBadge} ${lastUpdated}.</p>
 </header>
 
