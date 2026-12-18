@@ -566,7 +566,8 @@ function summarize(report, date, owned, vendoredUnder = new Map()) {
 				if (typeof via === "string") {
 					r = rank.get(via) ?? -1;
 				} else if (isPublic(via)) {
-					advisories.set(via.url, via.severity);
+					// Some advisories have no URL.
+					advisories.set(String(via.url ?? via.source ?? via.title), via.severity);
 					r = SEVERITIES.indexOf(via.severity);
 				}
 				best = Math.max(best, r);
@@ -610,6 +611,8 @@ function summarize(report, date, owned, vendoredUnder = new Map()) {
 		vulnerabilities: count([...rank.keys()].map(severityOf)),
 		advisories: count([...advisories.values()]),
 		advisorySeverities: Object.fromEntries([...advisories].map(([url, severity]) => [advisoryId(url) ?? url, severity]).sort(([a], [b]) => a.localeCompare(b))),
+		// Third-party names with every severity that affects them, so the report can count each once across frameworks.
+		vulnerableDependencies: Object.fromEntries([...rank.keys()].filter(name => !owned.has(name)).sort().map(name => [name, [...new Set([severityOf(name), ...vulns[name].via.filter(via => typeof via === "object" && isPublic(via)).map(via => via.severity)])]])),
 		vulnerablePackages: [...reached]
 			.map(([name, names]) => ({ name, severity: SEVERITIES[Math.max(...[...names].map(n => rank.get(n)))], vulnerabilities: count([...names].map(severityOf)), advisories: [...new Set([...names].flatMap(n => vulns[n].via.filter(via => typeof via === "object" && isPublic(via)).map(via => advisoryId(via.url)).filter(Boolean)))].sort() }))
 			.sort((a, b) => SEVERITIES.indexOf(b.severity) - SEVERITIES.indexOf(a.severity) || a.name.localeCompare(b.name)),

@@ -19,10 +19,9 @@ const FORECAST = [
 ];
 const SEVERITY_POINTS = { critical: 10, high: 6, moderate: 3, low: 1 };
 const forecastScore = counts => Object.entries(SEVERITY_POINTS).reduce((sum, [sev, points]) => sum + (counts[sev] ?? 0) * points, 0);
-// The bucket's rank shows beside the icon, from 0 (clear) to 5 (storms).
-const rankPill = (index, caption = "") => {
+const rankPill = index => {
 	let { id, label, severity } = FORECAST[index];
-	return `<span class="badge rank ${severity}">${caption}<svg class="weather" role="img" aria-label="${label}"><use href="#weather-${id}"/></svg>${index}</span>`;
+	return `<span class="badge rank ${severity}"><svg class="weather" role="img" aria-label="${label}"><use href="#weather-${id}"/></svg></span>`;
 };
 const forecastRank = counts => FORECAST.findIndex(f => forecastScore(counts) <= f.max);
 const forecast = counts => {
@@ -148,8 +147,6 @@ const bundles = s => Object.entries(s.vendored || {}).map(([key, deps]) => {
 // Bundled packages count once per unique version across bundlers.
 const bundledCount = (s, field) => new Set(bundles(s).flatMap(b => b[field])).size;
 const officialAffected = s => s.vulnerablePackages.filter(p => !p.vendoredBy && s.packages[p.name]).length;
-// The affected count is left off when nothing is bundled.
-const bundledCell = s => `<td class="n">${num(bundledCount(s, "specs"))}${bundledCount(s, "specs") ? `<br><span class="third-party">(${num(bundledCount(s, "affected"))})</span>` : ""}</td>`;
 // The raw npm audit count (no vendored packages), shown only where it differs.
 const rawAudit = s => s.nonVendoredVulnerabilities && s.nonVendoredVulnerabilities.total !== s.vulnerabilities.total ? `<br><span class="third-party">(${num(s.nonVendoredVulnerabilities.total)})</span>` : "";
 
@@ -322,26 +319,63 @@ let correlation = pairs => {
 	return r == null ? "" : `<li>Across these ${pairs.length} frameworks, dependencies and vulnerabilities correlate at r = ${r.toFixed(2)}.</li>`;
 };
 
-// Each advisory counts once across frameworks, and stays hidden until snapshots record advisory severities.
-let uniqueSeverities = Object.assign({}, ...latest.map(({ s }) => s.advisorySeverities));
-let uniqueAdvisories = latest.some(({ s }) => s.advisorySeverities) ? `<p class="note">Currently <strong>${num(Object.keys(uniqueSeverities).length)}</strong> unique advisories across all ${latest.length} frameworks${pills(Object.fromEntries(SEVERITIES.map(sev => [sev, Object.values(uniqueSeverities).filter(v => v === sev).length])))}</p>` : "";
+// Each advisory counts once across frameworks, starting once every snapshot lists its advisory ids; a failed collection falls back to the framework's last good one.
+let uniqueTrend = dates.flatMap(date => {
+	let snaps = latest.map(({ f }) => get(dates.findLast(d => d <= date && get(d, f.id) && !get(d, f.id).error), f.id));
+	let listsIds = s => s && s.vulnerablePackages.every(p => p.advisories);
+	return snaps.length && snaps.every(listsIds) ? [{ date, value: new Set(snaps.flatMap(s => s.vulnerablePackages.flatMap(p => p.advisories))).size }] : [];
+});
+let advisorySeverities = Object.assign({}, ...latest.map(({ s }) => s.advisorySeverities));
+let officialNames = new Set(latest.flatMap(({ s }) => Object.keys(s.packages)));
+let counted = (n, one, many) => `<strong>${num(n)}</strong> ${n === 1 ? one : many}`;
+let severityLines = SEVERITIES.map(sev => {
+	let advisories = Object.values(advisorySeverities).filter(v => v === sev).length;
+	// A package counts under every severity found in itself or its dependencies, not only its worst.
+	let packages = new Set(latest.flatMap(({ s }) => s.vulnerablePackages.filter(p => !p.vendoredBy && s.packages[p.name] && (p.vulnerabilities[sev] || p.advisories?.some(id => advisorySeverities[id] === sev))).map(p => p.name))).size;
+	// Shown once every framework's snapshot lists its dependencies' names.
+	let dependencies = latest.every(({ s }) => s.vulnerableDependencies) ? new Set(latest.flatMap(({ s }) => Object.keys(s.vulnerableDependencies).filter(name => s.vulnerableDependencies[name].includes(sev) && !officialNames.has(name)))).size : null;
+	return advisories ? `<li>${counted(advisories, `${sev} advisory`, `${sev} advisories`)} affecting ${counted(packages, "package", "packages")}${dependencies == null ? "" : ` and <span class="badge ${sev}">${num(dependencies)}</span> ${dependencies === 1 ? "dependency" : "dependencies"}`}</li>` : "";
+}).join("");
+let uniqueAdvisories = uniqueTrend.length ? `<p class="note cumulative">Currently <strong>${num(uniqueTrend.at(-1).value)}</strong> unique advisories across all ${latest.length} frameworks</p>` : "";
+let severityList = severityLines ? `<ul class="note severities">${severityLines}</ul>` : "";
+let trendChart = (points => {
+	if (points.length < 2) {
+		return "";
+	}
+	let [w, h, top, right, bottom] = [320, 80, 8, 32, 20];
+	let values = points.map(p => p.value);
+	let [min, max] = [Math.min(...values), Math.max(...values)];
+	let [start, end] = [time(points[0].date), time(points.at(-1).date)];
+	let x = date => (time(date) - start) / (end - start) * (w - right);
+	// The axis spans only the observed range, since a zero baseline would flatten the trend.
+	let y = v => max === min ? (top + h - bottom) / 2 : h - bottom - (v - min) / (max - min) * (h - top - bottom);
+	let color = "var(--text-2)";
+	let labels = [{ name: "Unique advisories", singular: "Unique advisory", color }];
+	return `<div class="plot trend-chart">
+		<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Unique advisories over time, from ${num(values[0])} to ${num(values.at(-1))}" tabindex="0" data-labels="${esc(JSON.stringify(labels))}" data-points="${esc(JSON.stringify(points.map(p => ({ x: x(p.date), label: formatDate(p.date), values: [p.value] }))))}">
+			${[...new Set([min, max])].map(t => `<line class="grid" x1="0" x2="${w - right}" y1="${y(t)}" y2="${y(t)}"/><text class="tick" x="${w - right + 6}" y="${y(t)}" dominant-baseline="middle">${num(t)}</text>`).join("")}
+			<text class="tick" x="0" y="${h - 4}">${formatDate(points[0].date, { month: "short", day: "numeric" })}</text>
+			<text class="tick" x="${w - right}" y="${h - 4}" text-anchor="end">${formatDate(points.at(-1).date, { month: "short", day: "numeric" })}</text>
+			<path d="${points.map((p, k) => `${k ? "L" : "M"}${x(p.date).toFixed(1)},${y(p.value).toFixed(1)}`).join("")}" class="line" style="stroke:${color}"/>
+			<line class="crosshair" y1="${top}" y2="${h - bottom}" visibility="hidden"/>
+		</svg>
+		<div class="tooltip-anchor"></div>
+		<div class="tooltip" hidden></div>
+	</div>`;
+})(uniqueTrend);
 
 let latestOf = f =>latest.find(l => l.f === f)?.s;
 let staleDateOf = f => latest.find(l => l.f === f)?.date;
-let staleRow = date => isOutdated(date) ? ` class="outdated"` : "";
+// The row tint matches the forecast pill color.
+let rowClass = (date, counts) => {
+	let classes = [isOutdated(date) && "outdated", counts && `tint-${FORECAST[forecastRank(counts)].severity}`].filter(Boolean);
+	return classes.length ? ` class="${classes.join(" ")}"` : "";
+};
 // Best ecosystem then core forecast first, with ecosystem then core vulnerability counts as tiebreakers; missing data sorts last.
 let ecosystemRank = f => (s => s ? forecastRank(s.vulnerabilities) : Infinity)(latestOf(f));
 let coreRank = f => (core => core ? forecastRank(core.vulnerabilities) : Infinity)(latestOf(f)?.core);
 let coreTotal = f => latestOf(f)?.core?.vulnerabilities.total ?? Infinity;
 let ecosystemTotal = f => latestOf(f)?.vulnerabilities.total ?? Infinity;
-// Overall health averages each framework's ecosystem forecast rank, plus a penalty per way its vulnerabilities stay out of sight.
-const HEALTH_PENALTY = 0.25;
-let hidesAudit = f => ["hidden", "partial"].includes(f.createAudit?.status);
-let hidesBundled = s => s.nonVendoredVulnerabilities != null && s.nonVendoredVulnerabilities.total < s.vulnerabilities.total;
-let healthOf = ({ f, s }) => Math.min(FORECAST.length - 1, forecastRank(s.vulnerabilities) + HEALTH_PENALTY * (hidesAudit(f) + hidesBundled(s)));
-let healthAverage = latest.reduce((sum, l) => sum + healthOf(l), 0) / latest.length;
-let healthRank = Math.round(healthAverage);
-let health = `<p class="health" title="${FORECAST[healthRank].label}">${rankPill(healthRank, `<span class="caption">Overall</span>`)}</p>`;
 
 let renderingTable = `<div class="scroll"><table class="scoreboard compact">
 	<thead>
@@ -361,7 +395,7 @@ let renderingTable = `<div class="scroll"><table class="scoreboard compact">
 			<th>SPA</th>
 		</tr>
 	</thead>
-	<tbody>${series.toSorted((a, b) => ecosystemRank(a) - ecosystemRank(b) || coreRank(a) - coreRank(b) || ecosystemTotal(a) - ecosystemTotal(b) || coreTotal(a) - coreTotal(b) || a.name.localeCompare(b.name)).map(f => `<tr${staleRow(staleDateOf(f))}>
+	<tbody>${series.toSorted((a, b) => ecosystemRank(a) - ecosystemRank(b) || coreRank(a) - coreRank(b) || ecosystemTotal(a) - ecosystemTotal(b) || coreTotal(a) - coreTotal(b) || a.name.localeCompare(b.name)).map(f => `<tr${rowClass(staleDateOf(f), latestOf(f)?.vulnerabilities)}>
 		<th scope="row">${icon(f)}${esc(f.name)}${stale(staleDateOf(f))}</th>
 		${(s => s ? forecast(s.vulnerabilities) : "<td></td>")(latestOf(f))}
 		${(core => core ? forecast(core.vulnerabilities) : "<td></td>")(latestOf(f)?.core)}
@@ -379,47 +413,41 @@ let scoreboard = `<div class="scroll"><table class="scoreboard">
 		<th>Framework</th>
 		<th class="n">Vulnerabilities<br><span class="third-party">(Raw npm audit)</span></th>
 		<th>Over Time</th>
-		<th class="n">GitHub<br>Advisories</th>
 		<th class="n">Packages<br><span class="third-party">(Affected)</span></th>
 		<th class="n">Dependencies<br><span class="third-party">(Third-party)</span></th>
-		<th class="n">Bundled deps<br><span class="third-party">(Affected)</span></th>
-		<th>Severity<br>${SEVERITIES.map(sev => `<span class="badge ${sev} key">${sev}</span>`).join(" ")}</th>
+		<th>Dependency Audits<br>${SEVERITIES.map(sev => `<span class="badge ${sev} key">${sev}</span>`).join(" ")}</th>
+		<th class="n">GitHub<br>Advisories</th>
 	</tr></thead>
-	<tbody>${latest.map(({ f, s, date }) => `<tr${staleRow(date)}>
+	<tbody>${latest.map(({ f, s, date }) => `<tr${rowClass(date, s.vulnerabilities)}>
 		${forecast(s.vulnerabilities)}
 		<th scope="row">${icon(f)}${esc(f.name)}${stale(date)}</th>
 		<td class="n strong">${requestTimeCaution(f, s.vulnerabilities.total)}${num(s.vulnerabilities.total)}${delta(s.vulnerabilities.total, get(baseline, f.id)?.vulnerabilities?.total)}${rawAudit(s)}</td>
 		<td class="spark">${sparkline(f, s => s.vulnerabilities.total)}</td>
-		<td class="n">${num(s.advisories.total)}</td>
 		<td class="n">${num(s.packageCount)}<br><span class="third-party">(${num(officialAffected(s))})</span></td>
 		<td class="n">${num(s.dependencies)}<br><span class="third-party">(${num(s.thirdPartyDependencies)})</span></td>
-		${bundledCell(s)}
 		<td class="sev">${pills(s.vulnerabilities) || `<span class="muted">—</span>`}</td>
+		<td class="n">${num(s.advisories.total)}</td>
 	</tr>`).join("")}</tbody>
 </table></div>`;
 
-// Core snapshots only carry bundled data once they've been recollected.
-let coreHasBundled = latestCore.some(({ s }) => s.core.vendored);
 let coreScoreboard = `<div class="scroll"><table class="scoreboard">
 	<thead><tr>
 		<th>Forecast</th>
 		<th>Package</th>
 		<th class="n">Vulnerabilities<br><span class="third-party">(Raw npm audit)</span></th>
 		<th>Over Time</th>
-		<th class="n">GitHub<br>Advisories</th>
 		<th class="n">Dependencies<br><span class="third-party">(Third-party)</span></th>
-		${coreHasBundled ? `<th class="n">Bundled deps<br><span class="third-party">(Affected)</span></th>` : ""}
-		<th>Severity<br>${SEVERITIES.map(sev => `<span class="badge ${sev} key">${sev}</span>`).join(" ")}</th>
+		<th>Dependency Audits<br>${SEVERITIES.map(sev => `<span class="badge ${sev} key">${sev}</span>`).join(" ")}</th>
+		<th class="n">GitHub<br>Advisories</th>
 	</tr></thead>
-	<tbody>${latestCore.map(({ f, date, s: { core, published } }) => `<tr${staleRow(date)}>
+	<tbody>${latestCore.map(({ f, date, s: { core, published } }) => `<tr${rowClass(date, core.vulnerabilities)}>
 		${forecast(core.vulnerabilities)}
 		<th scope="row">${icon(f)}<a href="https://www.npmjs.com/package/${esc(core.name)}/v/${esc(core.version)}">${esc(core.name)}</a> <span class="muted">${esc(core.version)}</span>${age(published?.[core.name])}${stale(date)}</th>
 		<td class="n strong">${requestTimeCaution(f, core.vulnerabilities.total)}${num(core.vulnerabilities.total)}${delta(core.vulnerabilities.total, get(baseline, f.id)?.core?.vulnerabilities.total)}${rawAudit(core)}</td>
 		<td class="spark">${sparkline(f, s => s.core?.vulnerabilities.total)}</td>
-		<td class="n">${num(core.advisories.total)}</td>
 		<td class="n">${num(core.dependencies)}<br><span class="third-party">(${num(core.thirdPartyDependencies)})</span></td>
-		${!coreHasBundled ? "" : `${bundledCell(core)}`}
 		<td class="sev">${pills(core.vulnerabilities) || `<span class="muted">—</span>`}</td>
+		<td class="n">${num(core.advisories.total)}</td>
 	</tr>`).join("")}</tbody>
 </table></div>`;
 
@@ -650,6 +678,13 @@ thead th[rowspan] { vertical-align: bottom; }
 th, td { padding: 0.4em 0.6em; text-align: start; border-block-end: 1px solid var(--grid); white-space: nowrap; }
 thead th { color: var(--text-2); font-weight: 500; }
 tbody th { font-weight: 500; }
+tbody tr[class*="tint-"] { background: color-mix(in srgb, var(--tint) 8%, transparent); }
+tbody tr.tint-none { background: light-dark(#fff, transparent); }
+.tint-low { --tint: #c3c2b7; }
+.tint-moderate { --tint: #fccd3f; }
+.tint-severe { --tint: var(--severe); }
+.tint-critical { --tint: var(--critical); }
+.tint-extreme { --tint: var(--extreme); }
 tbody tr.outdated { opacity: 0.6; }
 tbody tr.outdated > :is(th, td) { background: light-dark(rgb(227 184 94 / 0.08), rgb(199 165 96 / 0.1)); }
 .n { text-align: end; font-variant-numeric: tabular-nums; }
@@ -686,20 +721,15 @@ td.sev { white-space: normal; line-height: 1.6; min-width: 12em; }
 .badge.stale { background: var(--caution); color: #0b0b0b; font-weight: 600; }
 .badge.key { opacity: 0.65; }
 .badge.bundling { background: rgb(100 108 255 / 0.14); }
-.badge.rank { gap: 0.3em; font-weight: 600; font-size: 1.25em; }
+.badge.rank { font-size: 1.25em; }
+/* A zero-width space gives the icon-only pill the same height and baseline as the text pills. */
+.badge.rank::before { content: "\\200b"; }
 /* The divider runs the full pill height since pills have no block padding. */
 .badge .count { font-weight: 600; padding-inline-start: 0.4em; margin-inline-start: 0.4em; border-inline-start: 1px solid color-mix(in srgb, currentColor 40%, transparent); }
 .badge.rank .weather { fill: currentColor; }
-.title { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5em 1em; }
-/* The heading soaks up the free space so the score only stretches on the line it wraps to alone. */
-.title h1 { flex: 999 1 auto; }
-.health { display: flex; flex: 1 1 auto; }
-.health .badge { flex: 1 1 auto; flex-direction: column; justify-content: center; font-size: 1.5em; padding-block-start: 0.2em; }
-.health .caption { font-size: 0.4em; text-transform: uppercase; letter-spacing: 0.05em; }
-/* Below the width where the heading pushes the score onto its own line, the full-width pill reads better horizontally. */
-@media (width < 30em) {
-	.health .badge { flex-direction: row; padding-block: 0.3em; }
-}
+.severities { margin: 0 0 0.5em; padding-inline-start: 1.25em; }
+.trend-chart { inline-size: 100%; max-inline-size: 24em; margin-block-end: 0.5em; }
+.note.cumulative { font-size: 1.125em; margin-block: 0.5em; }
 .bundle, .docs { width: 1em; height: 1em; vertical-align: -0.125em; margin-inline-end: 0.3em; fill: currentColor; }
 .external { width: 0.75em; height: 0.75em; margin-inline-start: 0.3em; fill: currentColor; }
 .badge.rank.none .weather { fill: light-dark(#f9cc05, var(--sun)); }
@@ -726,12 +756,11 @@ ${sprite}
 <!-- /zachleat nav -->
 <main id="main">
 <header>
-	<div class="title">
-		<h1>Prototype Pollution Report</h1>
-		${health}
-	</div>
-	<p class="note">Every non-deprecated package published by each framework’s npm organization, installed as of the first of each month and checked with <code>npm audit</code>. Last updated${sinceBadge} ${lastUpdated}.</p>
+	<h1>Prototype Pollution Report</h1>
 	${uniqueAdvisories}
+	${trendChart}
+	${severityList}
+	<p class="note">Every non-deprecated package published by each framework’s npm organization, installed as of the first of each month and checked with <code>npm audit</code>. Last updated${sinceBadge} ${lastUpdated}.</p>
 </header>
 
 <nav class="toc" aria-label="Table of contents">
