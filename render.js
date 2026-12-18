@@ -1,6 +1,6 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { faCircleCheck as faCircleCheckRegular, faCircleXmark } from "@fortawesome/free-regular-svg-icons";
-import { faArrowDown, faArrowUp, faArrowUpRightFromSquare, faBook, faBoxOpen, faCircleCheck, faCircleInfo, faCloud, faCloudBolt, faCloudRain, faCloudShowersHeavy, faCloudSun, faCube, faCubes, faListUl, faSun } from "@fortawesome/free-solid-svg-icons";
+import { faArrowDown, faArrowUp, faArrowUpRightFromSquare, faBook, faBoxOpen, faCircleCheck, faCircleInfo, faCloud, faCloudBolt, faCloudRain, faCloudShowersHeavy, faCloudSun, faCube, faCubes, faListUl, faSitemap, faSun } from "@fortawesome/free-solid-svg-icons";
 import frameworks from "./frameworks.js";
 
 const snapshots = JSON.parse(await readFile(new URL("./data/snapshots.json", import.meta.url), "utf8"));
@@ -126,6 +126,7 @@ const sprite = `<svg class="sprite" aria-hidden="true">${[
 	symbol("bundle", faBoxOpen),
 	symbol("toc-ecosystem", faCubes),
 	symbol("toc-core", faCube),
+	symbol("toc-architecture", faSitemap),
 	symbol("toc-packages", faListUl),
 	symbol("docs", faBook),
 	symbol("external", faArrowUpRightFromSquare),
@@ -373,41 +374,29 @@ let trendChart = (points => {
 	</div>`;
 })(uniqueTrend);
 
-let latestOf = f =>latest.find(l => l.f === f)?.s;
-let staleDateOf = f => latest.find(l => l.f === f)?.date;
 // The row tint matches the forecast pill color.
 let rowClass = (date, counts) => {
 	let classes = [isOutdated(date) && "outdated", counts && `tint-${FORECAST[forecastRank(counts)].severity}`].filter(Boolean);
 	return classes.length ? ` class="${classes.join(" ")}"` : "";
 };
-// Best ecosystem then core forecast first, with ecosystem then core vulnerability counts as tiebreakers; missing data sorts last.
-let ecosystemRank = f => (s => s ? forecastRank(s.vulnerabilities) : Infinity)(latestOf(f));
-let coreRank = f => (core => core ? forecastRank(core.vulnerabilities) : Infinity)(latestOf(f)?.core);
-let coreTotal = f => latestOf(f)?.core?.vulnerabilities.total ?? Infinity;
-let ecosystemTotal = f => latestOf(f)?.vulnerabilities.total ?? Infinity;
 
 let renderingTable = `<div class="scroll"><table class="scoreboard compact">
 	<thead>
 		<tr>
 			<th rowspan="2">Framework</th>
-			<th colspan="2" class="group">Forecast</th>
 			<th rowspan="2" class="audit">Shows npm audit</th>
 			<th colspan="2" class="group">Rendering</th>
 			<th colspan="2" class="group">Navigation</th>
 		</tr>
 		<tr>
-			<th>Ecosystem</th>
-			<th>Core</th>
 			<th>Build-time (static)</th>
 			<th>Request-time</th>
 			<th>MPA</th>
 			<th>SPA</th>
 		</tr>
 	</thead>
-	<tbody>${series.toSorted((a, b) => ecosystemRank(a) - ecosystemRank(b) || coreRank(a) - coreRank(b) || ecosystemTotal(a) - ecosystemTotal(b) || coreTotal(a) - coreTotal(b) || a.name.localeCompare(b.name)).map(f => `<tr${rowClass(staleDateOf(f), latestOf(f)?.vulnerabilities)}>
-		<th scope="row">${icon(f)}${esc(f.name)}${stale(staleDateOf(f))}</th>
-		${(s => s ? forecast(s.vulnerabilities) : "<td></td>")(latestOf(f))}
-		${(core => core ? forecast(core.vulnerabilities) : "<td></td>")(latestOf(f)?.core)}
+	<tbody>${series.toSorted((a, b) => a.name.localeCompare(b.name)).map(f => `<tr>
+		<th scope="row">${icon(f)}${esc(f.name)}</th>
 		${createAudit(f.createAudit)}
 		${support(f.static)}
 		${support(f.requestTime, { warn: REQUEST_TIME_WARNING })}
@@ -677,10 +666,10 @@ label:has([disabled]) { opacity: .65; }
 .card .scroll :is(th, td):first-child { padding-inline-start: var(--page-pad-inline); }
 .card .scroll :is(th, td):last-child { padding-inline-end: var(--page-pad-inline); }
 table { border-collapse: collapse; width: 100%; font-size: 0.875em; }
-table.compact { width: auto; }
+table.compact { width: auto; min-width: 100%; }
 /* Each column group starts with extra space, and its header underline stops short so groups read apart. */
-table.compact tbody > tr > :is(:nth-child(2), :nth-child(4), :nth-child(5), :nth-child(7)),
-table.compact thead > tr:last-child > :is(:nth-child(1), :nth-child(3), :nth-child(5)),
+table.compact tbody > tr > :is(:nth-child(2), :nth-child(3), :nth-child(5)),
+table.compact thead > tr:last-child > :is(:nth-child(1), :nth-child(3)),
 th.group, th.audit { padding-inline-start: 2em; }
 th.group { text-align: center; border-block-end: 0; background: linear-gradient(var(--axis), var(--axis)) right bottom / calc(100% - 2em) 1px no-repeat; }
 thead th[rowspan] { vertical-align: bottom; }
@@ -791,9 +780,9 @@ ${sprite}
 <nav class="toc" aria-label="Table of contents">
 	<ol>
 		<li><a href="#ecosystem"><svg class="section-icon" aria-hidden="true"><use href="#toc-ecosystem"/></svg>Ecosystem Scoreboard</a></li>
-		<li><a href="#core"><svg class="section-icon" aria-hidden="true"><use href="#toc-core"/></svg>Core-only Scoreboard</a></li>
-		<li><a href="#forecast"><svg class="section-icon" aria-hidden="true"><use href="#weather-partly-cloudy"/></svg>Overall Forecast</a></li>
 		<li><a href="#packages"><svg class="section-icon" aria-hidden="true"><use href="#toc-packages"/></svg>Full Package Lists</a></li>
+		<li><a href="#core"><svg class="section-icon" aria-hidden="true"><use href="#toc-core"/></svg>Core-only Scoreboard</a></li>
+		<li><a href="#architecture"><svg class="section-icon" aria-hidden="true"><use href="#toc-architecture"/></svg>Architecture Overview</a></li>
 	</ol>
 </nav>
 
@@ -804,8 +793,10 @@ ${sprite}
 	</hgroup>
 	<div class="stack">
 		${scoreboard}
+		${forecastLegend}
 		${outlierToggle}
 		<ul class="footnotes">
+			<li>Forecasts weight each vulnerability by severity (${Object.entries(SEVERITY_POINTS).map(([sev, points]) => `${sev} ${points}`).join(", ")}) and rank the total from clear to storms.</li>
 			<li>Past dates only count advisories published by that date.</li>
 			<li>Ties are broken by the lowest average vulnerability count over the last two months.</li>
 			${correlation(latest.map(({ s }) => [s.dependencies, s.vulnerabilities.total]))}
@@ -818,6 +809,13 @@ ${sprite}
 	</div>
 	${smallMultiples({ id: "vulnerabilities", title: "Vulnerabilities over time (all official packages)", order: latest.map(({ f }) => f.id), measures: [{ label: "Vulnerabilities", singular: "Vulnerability", value: s => s.vulnerabilities.total }, { label: "Dependencies", singular: "Dependency", value: s => s.dependencies }, { label: "Raw npm audit (bundled dependencies not counted)", tooltip: "Raw npm audit", value: s => s.nonVendoredVulnerabilities?.total ?? s.vulnerabilities.total }] })}
 	${failures.length ? `<p class="note">Missing data, where the install failed: ${failures.map(s => `${esc(series.find(f => f.id === s.framework)?.name ?? s.framework)} on ${formatDate(s.date)}`).join(", ")}.</p>` : ""}
+</section>
+
+<section class="card" id="packages">
+	<h2><svg class="section-icon" aria-hidden="true"><use href="#toc-packages"/></svg>Full Package Lists</h2>
+	<div class="stack">
+		${details}
+	</div>
 </section>
 
 <section class="card" id="core">
@@ -838,25 +836,14 @@ ${sprite}
 	${smallMultiples({ id: "core-vulnerabilities", title: "Vulnerabilities over time (core package only)", order: latestCore.map(({ f }) => f.id), measures: [{ label: "Vulnerabilities", singular: "Vulnerability", value: s => s.core?.vulnerabilities.total }, { label: "Dependencies", singular: "Dependency", value: s => s.core?.dependencies }, { label: "Raw npm audit (bundled dependencies not counted)", tooltip: "Raw npm audit", value: s => s.core?.nonVendoredVulnerabilities?.total ?? s.core?.vulnerabilities.total }], nameOf: f => f.coreName ?? f.name, versionOf: s => s.core?.version })}
 </section>
 
-<section class="card" id="forecast">
-	<hgroup>
-		<h2><svg class="section-icon" aria-hidden="true"><use href="#weather-partly-cloudy"/></svg>Overall Forecast</h2>
-		<p class="note">Forecasts weight each vulnerability by severity (${Object.entries(SEVERITY_POINTS).map(([sev, points]) => `${sev} ${points}`).join(", ")}) and rank the total from clear to storms.</p>
-	</hgroup>
+<section class="card" id="architecture">
+	<h2><svg class="section-icon" aria-hidden="true"><use href="#toc-architecture"/></svg>Architecture Overview</h2>
 	<div class="stack">
-		${forecastLegend}
 		${renderingTable}
 		<p class="footnote">In a static build, server dependencies are limited to the build machine. A ReDoS in a Markdown parser might slow down a build, but visitors can’t trigger it. ${cautionIcon(REQUEST_TIME_WARNING)}Request-time code runs on a live server, where anyone loading a page can reach it. Note that client dependencies ship to the browser either way, so their vulnerabilities can affect both Build-time and Request-time projects.</p>
 		<p class="footnote">npm is the only package manager that audits on install at all. pnpm and Yarn audit only when you ask, with <code>pnpm audit</code> or <code>yarn npm audit</code> — and each create tool here prompts to ask which package manager is preferred.</p>
 		<p class="footnote">Furthermore, many create tools swallow npm’s install output, so new projects start without ever seeing its vulnerability warnings while using npm. <em>Shows npm audit</em> marks the frameworks that leave <code>npm audit</code> results visible.</p>
 		<p class="footnote">There are two ways it disappears. <code>npm install --no-audit</code> skips the audit entirely, which is what <code>create-gatsby</code> does. More often the audit still runs and the create tool captures its output: <code>create-astro</code>, <code>create-preact</code> and the TanStack CLI discard it, <code>create-nuxt</code> and <code>ng new</code> print it only when the install fails, and <code>sv create</code> clears the log once the install succeeds. Running <code>npm audit</code> manually will show the same warnings the tool hid.</p>
-	</div>
-</section>
-
-<section class="card" id="packages">
-	<h2><svg class="section-icon" aria-hidden="true"><use href="#toc-packages"/></svg>Full Package Lists</h2>
-	<div class="stack">
-		${details}
 	</div>
 </section>
 </main>
