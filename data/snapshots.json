@@ -836429,29 +836429,29 @@
 	},
 	{
 		"date": "2026-12-23",
-		"collectedAt": "2026-12-23T00:38:24.284Z",
+		"collectedAt": "2026-12-23T03:29:19.888Z",
 		"framework": "11ty",
 		"packageCount": 47,
 		"core": {
 			"name": "@11ty/eleventy",
-			"version": "3.1.8",
-			"dependencies": 128,
-			"thirdPartyDependencies": 116,
+			"version": "3.2.0",
+			"dependencies": 124,
+			"thirdPartyDependencies": 111,
 			"vulnerabilities": {
 				"info": 0,
 				"low": 0,
 				"moderate": 0,
-				"high": 6,
+				"high": 0,
 				"critical": 0,
-				"total": 6
+				"total": 0
 			},
 			"advisories": {
 				"info": 0,
 				"low": 0,
-				"moderate": 3,
-				"high": 2,
+				"moderate": 0,
+				"high": 0,
 				"critical": 0,
-				"total": 5
+				"total": 0
 			}
 		},
 		"bundlers": {
@@ -836463,9 +836463,9 @@
 			"info": 0,
 			"low": 0,
 			"moderate": 3,
-			"high": 13,
+			"high": 11,
 			"critical": 0,
-			"total": 16
+			"total": 14
 		},
 		"advisories": {
 			"info": 0,
@@ -836509,9 +836509,6 @@
 			"posthtml": [
 				"high"
 			],
-			"posthtml-match-helper": [
-				"high"
-			],
 			"posthtml-parser": [
 				"high"
 			],
@@ -836520,25 +836517,6 @@
 			]
 		},
 		"vulnerablePackages": [
-			{
-				"name": "@11ty/eleventy",
-				"severity": "high",
-				"vulnerabilities": {
-					"info": 0,
-					"low": 0,
-					"moderate": 0,
-					"high": 6,
-					"critical": 0,
-					"total": 6
-				},
-				"advisories": [
-					"GHSA-42h4-gpjh-8xhf",
-					"GHSA-5pwf-qwq7-cwxj",
-					"GHSA-67qx-9g9r-35qr",
-					"GHSA-f3vc-4w2g-4762",
-					"GHSA-pvqx-4ghw-x6gp"
-				]
-			},
 			{
 				"name": "@11ty/eleventy-activity-feed",
 				"severity": "high",
@@ -836662,9 +836640,9 @@
 			"info": 0,
 			"low": 0,
 			"moderate": 0,
-			"high": 13,
+			"high": 11,
 			"critical": 0,
-			"total": 13
+			"total": 11
 		},
 		"vendored": {
 			"vite@8.4.5": {
@@ -836791,7 +836769,7 @@
 			"@11ty/dependency-tree-esm": "2.0.4",
 			"@11ty/dependency-tree-typescript": "1.0.0",
 			"@11ty/dom-diff": "1.1.0",
-			"@11ty/eleventy": "3.1.8",
+			"@11ty/eleventy": "3.2.0",
 			"@11ty/eleventy-activity-feed": "2.0.0",
 			"@11ty/eleventy-dev-server": "2.1.2",
 			"@11ty/eleventy-fetch": "6.0.1",
@@ -836840,7 +836818,7 @@
 			"@11ty/dependency-tree-esm": "2025-12-19",
 			"@11ty/dependency-tree-typescript": "2025-12-19",
 			"@11ty/dom-diff": "2026-12-22",
-			"@11ty/eleventy": "2026-11-03",
+			"@11ty/eleventy": "2026-12-23",
 			"@11ty/eleventy-activity-feed": "2024-12-13",
 			"@11ty/eleventy-dev-server": "2026-10-15",
 			"@11ty/eleventy-fetch": "2026-10-21",
@@ -836883,7 +836861,7 @@
 	},
 	{
 		"date": "2026-12-23",
-		"collectedAt": "2026-12-23T00:47:06.001Z",
+		"collectedAt": "2026-12-23T03:36:12.925Z",
 		"framework": "angular",
 		"packageCount": 50,
 		"core": {
@@ -837441,7 +837419,7 @@
 	},
 	{
 		"date": "2026-12-23",
-		"collectedAt": "2026-12-23T00:42:17.464Z",
+		"collectedAt": "2026-12-23T03:32:35.058Z",
 		"framework": "astro",
 		"packageCount": 65,
 		"core": {
@@ -839301,7 +839279,7 @@
 	},
 	{
 		"date": "2026-12-23",
-		"collectedAt": "2026-12-23T00:43:30.241Z",
+		"collectedAt": "2026-12-23T03:33:36.924Z",
 		"framework": "gatsby",
 		"packageCount": 133,
 		"core": {
@@ -846293,7 +846271,7 @@
 	},
 	{
 		"date": "2026-12-23",
-		"collectedAt": "2026-12-23T00:51:46.118Z",
+		"collectedAt": "2026-12-23T03:39:56.383Z",
 		"framework": "lit",
 		"packageCount": 39,
 		"core": {
@@ -847819,7 +847797,7 @@
 	},
 	{
 		"date": "2026-12-23",
-		"collectedAt": "2026-12-23T00:41:15.105Z",
+		"collectedAt": "2026-12-23T03:31:44.229Z",
 		"framework": "next",
 		"packageCount": 28,
 		"core": {
@@ -849283,7 +849261,7 @@
 	},
 	{
 		"date": "2026-12-23",
-		"collectedAt": "2026-12-23T00:39:30.075Z",
+		"collectedAt": "2026-12-23T03:30:14.969Z",
 		"framework": "nuxt",
 		"packageCount": 59,
 		"core": {
@@ -851565,7 +851543,7 @@
 	},
 	{
 		"date": "2026-12-23",
-		"collectedAt": "2026-12-23T00:50:43.373Z",
+		"collectedAt": "2026-12-23T03:39:07.921Z",
 		"framework": "preact",
 		"packageCount": 47,
 		"core": {
@@ -853538,7 +853516,7 @@
 	},
 	{
 		"date": "2026-12-23",
-		"collectedAt": "2026-12-23T00:49:23.004Z",
+		"collectedAt": "2026-12-23T03:38:00.007Z",
 		"framework": "remix",
 		"packageCount": 96,
 		"core": {
@@ -855301,7 +855279,7 @@
 	},
 	{
 		"date": "2026-12-23",
-		"collectedAt": "2026-12-23T00:48:49.950Z",
+		"collectedAt": "2026-12-23T03:37:33.078Z",
 		"framework": "solid",
 		"packageCount": 27,
 		"core": {
@@ -855883,7 +855861,7 @@
 	},
 	{
 		"date": "2026-12-23",
-		"collectedAt": "2026-12-23T00:38:56.292Z",
+		"collectedAt": "2026-12-23T03:29:45.720Z",
 		"framework": "svelte",
 		"packageCount": 48,
 		"core": {
@@ -856612,7 +856590,7 @@
 	},
 	{
 		"date": "2026-12-23",
-		"collectedAt": "2026-12-23T00:47:45.026Z",
+		"collectedAt": "2026-12-23T03:36:43.296Z",
 		"framework": "tanstack-start",
 		"packageCount": 81,
 		"core": {
@@ -859203,7 +859181,7 @@
 	},
 	{
 		"date": "2026-12-23",
-		"collectedAt": "2026-12-23T00:52:44.082Z",
+		"collectedAt": "2026-12-23T03:40:34.812Z",
 		"framework": "vite",
 		"packageCount": 24,
 		"core": {
