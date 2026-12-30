@@ -1,6 +1,6 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { faCircleCheck as faCircleCheckRegular, faCircleXmark } from "@fortawesome/free-regular-svg-icons";
-import { faArrowDown, faArrowUp, faArrowUpRightFromSquare, faBook, faBoxOpen, faCircleCheck, faCircleInfo, faCircleXmark as faCircleXmarkSolid, faCloud, faCloudBolt, faCloudRain, faCloudShowersHeavy, faCloudSun, faCube, faCubes, faListUl, faSitemap, faSun } from "@fortawesome/free-solid-svg-icons";
+import { faArrowDown, faArrowUp, faArrowUpRightFromSquare, faBook, faBoxOpen, faBug, faCircleCheck, faCircleInfo, faCircleXmark as faCircleXmarkSolid, faCloud, faCloudBolt, faCloudRain, faCloudShowersHeavy, faCloudSun, faCube, faDiagramProject, faShieldHalved, faSun } from "@fortawesome/free-solid-svg-icons";
 import frameworks from "./frameworks.js";
 
 const snapshots = JSON.parse(await readFile(new URL("./data/snapshots.json", import.meta.url), "utf8"));
@@ -125,17 +125,23 @@ const sprite = `<svg class="sprite" aria-hidden="true">${[
 	symbol("trend-up", faArrowUp),
 	symbol("trend-down", faArrowDown),
 	symbol("bundle", faBoxOpen),
-	symbol("toc-ecosystem", faCubes),
-	symbol("toc-core", faCube),
-	symbol("toc-architecture", faSitemap),
-	symbol("toc-packages", faListUl),
+	symbol("kind-package", faCube),
+	symbol("kind-vulnerability", faBug),
+	symbol("kind-dependency", faDiagramProject),
+	symbol("kind-advisory", faShieldHalved),
 	symbol("docs", faBook),
 	symbol("external", faArrowUpRightFromSquare),
 ].join("")}</svg>`;
+const kindIcon = kind => `<svg class="kind" aria-hidden="true"><use href="#kind-${kind}"/></svg>`;
 const icon = f => `<svg class="icon" aria-hidden="true" style="fill:var(--series-${f.slot})"><use href="#icon-${f.id}"/></svg>`;
 
 // Only the most severe pill is labeled; the rest show counts, with the severity in the tooltip.
 const pills = counts => SEVERITIES.filter(sev => counts[sev]).map((sev, i) => i ? ` <span class="badge ${sev}" title="${num(counts[sev])} ${sev}">${num(counts[sev])}</span>` : ` <span class="badge ${sev}">${sev}<span class="count">${num(counts[sev])}</span></span>`).join("");
+// Colored counts only; the table header carries the severity key.
+const severityCounts = counts => SEVERITIES.filter(sev => counts[sev]).map(sev => {
+	let label = `${num(counts[sev])} ${sev}`;
+	return `<span class="badge ${sev}" role="img" aria-label="${label}" title="${label}">${num(counts[sev])}</span>`;
+}).join(" ");
 const packagePills = p => p.vulnerabilities ? pills(p.vulnerabilities) : ` <span class="badge ${p.severity}">${p.severity}</span>`;
 // Bundled copies per bundler version, sorted by bundler then version; older snapshots key by bundler name and only know which names were vulnerable.
 const bundles = s => Object.entries(s.vendored || {}).map(([key, deps]) => {
@@ -149,8 +155,16 @@ const bundles = s => Object.entries(s.vendored || {}).map(([key, deps]) => {
 // Bundled packages count once per unique version across bundlers.
 const bundledCount = (s, field) => new Set(bundles(s).flatMap(b => b[field])).size;
 const officialAffected = s => s.vulnerablePackages.filter(p => !p.vendoredBy && s.packages[p.name]).length;
-// The raw npm audit count (no vendored packages), shown only where it differs.
-const rawAudit = s => s.nonVendoredVulnerabilities && s.nonVendoredVulnerabilities.total !== s.vulnerabilities.total ? `<br><span class="third-party">(${num(s.nonVendoredVulnerabilities.total)})</span>` : "";
+// The frameworks whose vendored copies are vulnerable, which accounts for everything npm audit misses.
+const vulnerableBundlers = s => {
+	let names = new Set(Object.entries(s.vendoredAffected || {}).filter(([, specs]) => specs.length).map(([key]) => key.slice(0, key.lastIndexOf("@"))));
+	return series.filter(f => names.has(f.id));
+};
+// Vulnerabilities in vendored packages, which npm audit can't see.
+const missingVulnerabilities = s => {
+	let missing = s.vulnerabilities.total - (s.nonVendoredVulnerabilities ?? s.vulnerabilities).total;
+	return missing ? `${num(missing)}${vulnerableBundlers(s).map(f => `<br><span class="third-party">${icon(f)}via ${esc(f.name)}</span>`).join("")}` : `<span class="muted">—</span>`;
+};
 
 function linearScale(max, count = 5) {
 	let raw = Math.max(max, 1) / count;
@@ -215,7 +229,7 @@ const SM = { top: 12, right: 40, bottom: 24, left: 40 };
 
 // One panel per framework: the first measure (solid) on the right axis, the second (dotted) on the left, and an optional third (dashed) sharing the first's axis.
 // Each axis is shared across frameworks so sizes stay comparable.
-function smallMultiples({ id, title, description, measures, nameOf = f => f.name, versionOf, order = [] }) {
+function smallMultiples({ id, title, kind, description, measures, nameOf = f => f.name, versionOf, order = [] }) {
 	let x = timeX(SM.left, SW - SM.left - SM.right);
 	let scaled = skip => measures.map(m => {
 		let rows = chartRows(m.value);
@@ -282,7 +296,7 @@ function smallMultiples({ id, title, description, measures, nameOf = f => f.name
 
 	return `<figure class="chart" id="${id}">
 	<figcaption>
-		<h3>${esc(title)}</h3>
+		<h3>${kind ? kindIcon(kind) : ""}${esc(title)}</h3>
 		${description ? `<p>${esc(description)}</p>` : ""}
 		<ul class="keys"><li><i class="dotted"></i>${esc(secondary.label)} (left axis)</li><li><i></i>${esc(primary.label)} (right axis)</li>${alt ? `<li><i class="dashed"></i>${esc(alt.label)} (right axis)</li>` : ""}</ul>
 	</figcaption>
@@ -346,15 +360,16 @@ let affectedBars = latest.map(({ f, s }) => {
 	let counts = ["total", ...SEVERITIES].map(key => ` data-${key}="${key === "total" ? count : severities.find(({ sev }) => sev === key)?.n ?? 0}"`).join("");
 	return `<li title="${esc(title)}"${counts}><span class="value">${num(count)}</span><span class="bar${modifier}" style="--share:${Math.min(1, count / mostAffected).toFixed(3)}${count ? "" : `;background:var(--series-${f.slot})`}">${severities.map(({ sev, n }) => `<i class="${sev}" style="${count > mostAffected ? `--share:${(n / mostAffected).toFixed(3)}` : `flex-grow:${n}`}"></i>`).join("")}</span><svg class="icon" role="img" aria-label="${esc(f.name)}" style="fill:var(--series-${f.slot})"><use href="#icon-${f.id}"/></svg></li>`;
 }).join("");
-let affectedSummary = uniqueTrend.length ? `<p class="note summary">${counted(uniqueTrend.at(-1).value, "total advisory", "total advisories")} affecting ${counted(affectedPackages, "package", "packages")}${affectedDependencies == null ? "" : ` and ${counted(affectedDependencies, "dependency", "dependencies")}`}</p>` : "";
+let affectedSummary = uniqueTrend.length ? `<p class="note summary">${kindIcon("advisory")}${counted(uniqueTrend.at(-1).value, "total advisory", "total advisories")} affecting ${kindIcon("package")}${counted(affectedPackages, "package", "packages")}${affectedDependencies == null ? "" : ` and ${kindIcon("dependency")}${counted(affectedDependencies, "dependency", "dependencies")}`}</p>` : "";
 let affectedChart = uniqueTrend.length ? `<div class="note affected">
 		<ul class="bars" aria-label="Affected packages by framework">${affectedBars}</ul>
+		<p class="caption">${kindIcon("package")}Affected packages by framework</p>
 		<div class="legend-row">
 			<p>${SEVERITIES.map(sev => `<span class="badge ${sev} key">${sev}</span>`).join(" ")}</p>
 			<label class="sort">Sort by <select class="sort-bars" autocomplete="off" disabled>${["total", ...SEVERITIES].map(key => `<option value="${key}">${key[0].toUpperCase()}${key.slice(1)}</option>`).join("")}</select></label>
 		</div>
 	</div>` : "";
-let trendChart = (points, { name, singular, step = 100 }) => {
+let trendChart = (points, { name, singular, kind, step = 100 }) => {
 	if (points.length < 2) {
 		return "";
 	}
@@ -381,11 +396,11 @@ let trendChart = (points, { name, singular, step = 100 }) => {
 		<div class="tooltip-anchor"></div>
 		<div class="tooltip" hidden></div>
 	</div>
-		<p class="note">${esc(name)}</p>
+		<p class="note">${kindIcon(kind)}${esc(name)}</p>
 	</div>`;
 };
-let advisoriesChart = trendChart(uniqueTrend, { name: "Unique advisories", singular: "Unique advisory" });
-let dependenciesChart = trendChart(trend.map(({ date, dependencies }) => ({ date, value: dependencies })), { name: "Dependencies (total)", step: 1000 });
+let advisoriesChart = trendChart(uniqueTrend, { name: "Unique advisories", singular: "Unique advisory", kind: "advisory" });
+let dependenciesChart = trendChart(trend.map(({ date, dependencies }) => ({ date, value: dependencies })), { name: "Dependencies (total)", kind: "dependency", step: 1000 });
 
 let rowClass = (date, tint) => {
 	let classes = [isOutdated(date) && "outdated", tint && `tint-${tint}`].filter(Boolean);
@@ -421,22 +436,22 @@ let scoreboard = `<div class="scroll"><table class="scoreboard">
 	<thead><tr>
 		<th>Forecast</th>
 		<th>Framework</th>
-		<th class="n">Vulnerabilities<br><span class="third-party">(Raw npm audit)</span></th>
+		<th class="n">${kindIcon("vulnerability")}Vulnerabilities<br>${SEVERITIES.map(sev => `<span class="badge ${sev} key">${sev}</span>`).join(" ")}</th>
 		<th>Over Time</th>
-		<th class="n">Packages<br><span class="third-party">(Vulnerable)</span></th>
-		<th class="n">Dependencies</th>
-		<th>Dependency Audits<br>${SEVERITIES.map(sev => `<span class="badge ${sev} key">${sev}</span>`).join(" ")}</th>
-		<th class="n">GitHub<br>Advisories</th>
+		<th class="n">${kindIcon("vulnerability")}Vulnerabilities missing<br>from npm audit</th>
+		<th class="n">${kindIcon("advisory")}GitHub<br>Advisories</th>
+		<th class="n">${kindIcon("package")}Packages<br><span class="third-party">(Vulnerable)</span></th>
+		<th class="n">${kindIcon("dependency")}Dependencies</th>
 	</tr></thead>
 	<tbody>${latest.map(({ f, s, date }) => `<tr${rowClass(date, FORECAST[forecastRank(s.vulnerabilities)].severity)}>
 		${forecast(s.vulnerabilities)}
 		<th scope="row">${icon(f)}${esc(f.name)}${stale(date)}</th>
-		<td class="n strong">${requestTimeCaution(f, s.vulnerabilities.total)}${num(s.vulnerabilities.total)}${delta(s.vulnerabilities.total, get(baseline, f.id)?.vulnerabilities?.total)}${rawAudit(s)}</td>
+		<td class="n strong">${requestTimeCaution(f, s.vulnerabilities.total)}${num(s.vulnerabilities.total)}${delta(s.vulnerabilities.total, get(baseline, f.id)?.vulnerabilities?.total)}<br>${severityCounts(s.vulnerabilities)}</td>
 		<td class="spark">${sparkline(f, s => s.vulnerabilities.total)}</td>
+		<td class="n">${missingVulnerabilities(s)}</td>
+		<td class="n">${num(s.advisories.total)}</td>
 		<td class="n">${num(s.packageCount)}<br><span class="third-party">(${num(officialAffected(s))})</span></td>
 		<td class="n">${num(s.dependencies)}</td>
-		<td class="sev">${pills(s.vulnerabilities) || `<span class="muted">—</span>`}</td>
-		<td class="n">${num(s.advisories.total)}</td>
 	</tr>`).join("")}</tbody>
 </table></div>`;
 
@@ -448,21 +463,21 @@ let vulnerableIcon = total => {
 let coreScoreboard = `<div class="scroll"><table class="scoreboard">
 	<thead><tr>
 		<th>Status</th>
-		<th>Package</th>
-		<th class="n">Vulnerabilities<br><span class="third-party">(Raw npm audit)</span></th>
+		<th>${kindIcon("package")}Package</th>
+		<th class="n">${kindIcon("vulnerability")}Vulnerabilities<br>${SEVERITIES.map(sev => `<span class="badge ${sev} key">${sev}</span>`).join(" ")}</th>
 		<th>Over Time</th>
-		<th class="n">Dependencies</th>
-		<th>Dependency Audits<br>${SEVERITIES.map(sev => `<span class="badge ${sev} key">${sev}</span>`).join(" ")}</th>
-		<th class="n">GitHub<br>Advisories</th>
+		<th class="n">${kindIcon("vulnerability")}Vulnerabilities missing<br>from npm audit</th>
+		<th class="n">${kindIcon("advisory")}GitHub<br>Advisories</th>
+		<th class="n">${kindIcon("dependency")}Dependencies</th>
 	</tr></thead>
 	<tbody>${latestCore.map(({ f, date, s: { core, published } }) => `<tr${rowClass(date, core.vulnerabilities.total > 0 && "critical")}>
 		<td>${vulnerableIcon(core.vulnerabilities.total)}</td>
 		<th scope="row">${icon(f)}<a href="https://www.npmjs.com/package/${esc(core.name)}/v/${esc(core.version)}">${esc(core.name)}</a> <span class="muted">${esc(core.version)}</span>${age(published?.[core.name])}${stale(date)}</th>
-		<td class="n strong">${requestTimeCaution(f, core.vulnerabilities.total)}${num(core.vulnerabilities.total)}${delta(core.vulnerabilities.total, get(baseline, f.id)?.core?.vulnerabilities.total)}${rawAudit(core)}</td>
+		<td class="n strong">${requestTimeCaution(f, core.vulnerabilities.total)}${num(core.vulnerabilities.total)}${delta(core.vulnerabilities.total, get(baseline, f.id)?.core?.vulnerabilities.total)}<br>${severityCounts(core.vulnerabilities)}</td>
 		<td class="spark">${sparkline(f, s => s.core?.vulnerabilities.total)}</td>
-		<td class="n">${num(core.dependencies)}</td>
-		<td class="sev">${pills(core.vulnerabilities) || `<span class="muted">—</span>`}</td>
+		<td class="n">${missingVulnerabilities(core)}</td>
 		<td class="n">${num(core.advisories.total)}</td>
+		<td class="n">${num(core.dependencies)}</td>
 	</tr>`).join("")}</tbody>
 </table></div>`;
 
@@ -573,7 +588,6 @@ section { margin: 0 0 2em; }
 .toc { font-size: 0.875em; margin-block-end: 2em; }
 .toc ol { display: flex; flex-wrap: wrap; gap: 0.5em; list-style: none; margin: 0; padding: 0; }
 .toc a { display: block; padding: 0.25em 0.75em; border-radius: 4px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--axis); color: var(--text-2); font-weight: 500; text-decoration: none; }
-.section-icon { width: 1em; height: 1em; vertical-align: -0.125em; margin-inline-end: 0.4em; fill: currentColor; }
 .toc a:is(:hover, :focus-visible) { color: var(--text); box-shadow: inset 0 0 0 1px var(--text-2); }
 .card {
 	background: var(--surface);
@@ -717,7 +731,6 @@ summary { cursor: pointer; color: var(--text-2); font-size: 0.875em; }
 .packages li { break-inside: avoid; padding-block: 0.1em; margin-inline-start: 1.25em; }
 .packages .bundled-heading { list-style: none; margin-inline-start: 0; font-weight: 600; padding-block-start: 0.5em; break-after: avoid; }
 /* Severity pills wrap between pills, never inside one. */
-td.sev { white-space: normal; line-height: 1.6; min-width: 12em; }
 /* A fixed line height keeps severity and forecast pills the same height wherever they sit. */
 .badge { display: inline-flex; align-items: center; line-height: 1.5; white-space: nowrap; font-size: 0.875em; padding: 0 0.4em; border-radius: 4px; color: #fff; }
 .badge.critical { background: var(--critical); }
@@ -777,8 +790,8 @@ ${SEVERITIES.map(sev => `.affected:has(option[value="${sev}"]:checked) .bar .${s
 .bar.overflows i { flex: none; block-size: calc(var(--share) * 5em); }
 .bars .icon { box-sizing: content-box; width: 1.125em; height: 1.125em; margin: 0; padding-block-start: 0.35em; }
 .trend-chart { display: flex; flex-direction: column; gap: 0.5em; inline-size: 100%; max-inline-size: 20em; }
-.trend-chart .note { text-align: center; }
-.bundle, .docs { width: 1em; height: 1em; vertical-align: -0.125em; margin-inline-end: 0.3em; fill: currentColor; }
+.affected .caption, .trend-chart .note { text-align: center; }
+.bundle, .docs, .kind { width: 1em; height: 1em; vertical-align: -0.125em; margin-inline-end: 0.3em; fill: currentColor; }
 .external { width: 0.75em; height: 0.75em; margin-inline-start: 0.3em; fill: currentColor; }
 .badge.rank.none .weather { fill: light-dark(#f9cc05, var(--sun)); }
 </style>
@@ -816,16 +829,16 @@ ${sprite}
 
 <nav class="toc" aria-label="Table of contents">
 	<ol>
-		<li><a href="#ecosystem"><svg class="section-icon" aria-hidden="true"><use href="#toc-ecosystem"/></svg>Ecosystem Scoreboard</a></li>
-		<li><a href="#packages"><svg class="section-icon" aria-hidden="true"><use href="#toc-packages"/></svg>Full Package Lists</a></li>
-		<li><a href="#core"><svg class="section-icon" aria-hidden="true"><use href="#toc-core"/></svg>Core-only Scoreboard</a></li>
-		<li><a href="#architecture"><svg class="section-icon" aria-hidden="true"><use href="#toc-architecture"/></svg>Architecture Overview</a></li>
+		<li><a href="#ecosystem">Ecosystem Scoreboard</a></li>
+		<li><a href="#packages">Full Package Lists</a></li>
+		<li><a href="#core">Core-only Scoreboard</a></li>
+		<li><a href="#architecture">Architecture Overview</a></li>
 	</ol>
 </nav>
 
 <section class="card" id="ecosystem">
 	<hgroup>
-		<h2><svg class="section-icon" aria-hidden="true"><use href="#toc-ecosystem"/></svg>Ecosystem Scoreboard</h2>
+		<h2>Ecosystem Scoreboard</h2>
 		<p class="note">As of ${formatDate(latestDate)}, sorted by fewest vulnerabilities.</p>
 	</hgroup>
 	<div class="stack">
@@ -844,12 +857,12 @@ ${sprite}
 			<li>Each ecosystem also installs its core package’s required peer dependencies, like Vite for SvelteKit or React for Next.js, and its core package’s version of Vite (or the latest Vite, if the core doesn’t use it), so older versions from stale packages don’t displace it. Peer dependencies of other official packages aren’t installed.</li>
 		</ul>
 	</div>
-	${smallMultiples({ id: "vulnerabilities", title: "Vulnerabilities over time (all official packages)", order: latest.map(({ f }) => f.id), measures: [{ label: "Vulnerabilities", singular: "Vulnerability", value: s => s.vulnerabilities.total }, { label: "Dependencies", singular: "Dependency", value: s => s.dependencies }, { label: "Raw npm audit (bundled dependencies not counted)", tooltip: "Raw npm audit", value: s => s.nonVendoredVulnerabilities?.total ?? s.vulnerabilities.total }] })}
+	${smallMultiples({ id: "vulnerabilities", title: "Vulnerabilities over time (all official packages)", kind: "vulnerability", order: latest.map(({ f }) => f.id), measures: [{ label: "Vulnerabilities", singular: "Vulnerability", value: s => s.vulnerabilities.total }, { label: "Dependencies", singular: "Dependency", value: s => s.dependencies }, { label: "Raw npm audit (bundled dependencies not counted)", tooltip: "Raw npm audit", value: s => s.nonVendoredVulnerabilities?.total ?? s.vulnerabilities.total }] })}
 	${failures.length ? `<p class="note">Missing data, where the install failed: ${failures.map(s => `${esc(series.find(f => f.id === s.framework)?.name ?? s.framework)} on ${formatDate(s.date)}`).join(", ")}.</p>` : ""}
 </section>
 
 <section class="card" id="packages">
-	<h2><svg class="section-icon" aria-hidden="true"><use href="#toc-packages"/></svg>Full Package Lists</h2>
+	<h2>Full Package Lists</h2>
 	<div class="stack">
 		${details}
 	</div>
@@ -857,7 +870,7 @@ ${sprite}
 
 <section class="card" id="core">
 	<hgroup>
-		<h2><svg class="section-icon" aria-hidden="true"><use href="#toc-core"/></svg>Core-only Scoreboard</h2>
+		<h2>Core-only Scoreboard</h2>
 		<p class="note">Each framework’s main package installed on its own. As of ${formatDate(latestDate)}, sorted by fewest vulnerabilities.</p>
 	</hgroup>
 	<div class="stack">
@@ -870,11 +883,11 @@ ${sprite}
 			<li>Note that Vite’s bundled dependencies run in its dev server and at build time, not when serving production requests.</li>
 		</ul>
 	</div>
-	${smallMultiples({ id: "core-vulnerabilities", title: "Vulnerabilities over time (core package only)", order: latestCore.map(({ f }) => f.id), measures: [{ label: "Vulnerabilities", singular: "Vulnerability", value: s => s.core?.vulnerabilities.total }, { label: "Dependencies", singular: "Dependency", value: s => s.core?.dependencies }, { label: "Raw npm audit (bundled dependencies not counted)", tooltip: "Raw npm audit", value: s => s.core?.nonVendoredVulnerabilities?.total ?? s.core?.vulnerabilities.total }], nameOf: f => f.coreName ?? f.name, versionOf: s => s.core?.version })}
+	${smallMultiples({ id: "core-vulnerabilities", title: "Vulnerabilities over time (core package only)", kind: "vulnerability", order: latestCore.map(({ f }) => f.id), measures: [{ label: "Vulnerabilities", singular: "Vulnerability", value: s => s.core?.vulnerabilities.total }, { label: "Dependencies", singular: "Dependency", value: s => s.core?.dependencies }, { label: "Raw npm audit (bundled dependencies not counted)", tooltip: "Raw npm audit", value: s => s.core?.nonVendoredVulnerabilities?.total ?? s.core?.vulnerabilities.total }], nameOf: f => f.coreName ?? f.name, versionOf: s => s.core?.version })}
 </section>
 
 <section class="card" id="architecture">
-	<h2><svg class="section-icon" aria-hidden="true"><use href="#toc-architecture"/></svg>Architecture Overview</h2>
+	<h2>Architecture Overview</h2>
 	<div class="stack">
 		${renderingTable}
 		<p class="footnote">In a static build, server dependencies are limited to the build machine. A ReDoS in a Markdown parser might slow down a build, but visitors can’t trigger it. ${cautionIcon(REQUEST_TIME_WARNING)}Request-time code runs on a live server, where anyone loading a page can reach it. Note that client dependencies ship to the browser either way, so their vulnerabilities can affect both Build-time and Request-time projects.</p>
