@@ -160,10 +160,10 @@ const vulnerableBundlers = s => {
 	let names = new Set(Object.entries(s.vendoredAffected || {}).filter(([, specs]) => specs.length).map(([key]) => key.slice(0, key.lastIndexOf("@"))));
 	return series.filter(f => names.has(f.id));
 };
-// Vulnerabilities in vendored packages, which npm audit can't see.
+// Vulnerabilities in vendored packages, which npm audit can't see; snapshots don't split the count when a tree has several bundlers.
 const missingVulnerabilities = s => {
 	let missing = s.vulnerabilities.total - (s.nonVendoredVulnerabilities ?? s.vulnerabilities).total;
-	return missing ? `${num(missing)}${vulnerableBundlers(s).map(f => `<br><span class="third-party">${icon(f)}via ${esc(f.name)}</span>`).join("")}` : `<span class="muted">—</span>`;
+	return missing ? `<span class="third-party missing"><strong>${num(missing)}</strong> from ${vulnerableBundlers(s).map(f => `${icon(f)}${esc(f.name)}`).join(" + ")}</span>` : `<span class="muted">—</span>`;
 };
 
 function linearScale(max, count = 5) {
@@ -629,6 +629,8 @@ td.spark::before { content: ""; display: block; height: 2lh; }
 .sparkline { position: absolute; inset-block-start: 0.4em; inset-inline-start: 0; width: 100%; height: calc(100% - 0.8em); outline: 1px solid var(--border); outline-offset: -1px; border-radius: 4px; fill: none; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
 .icon.support.warn { margin-inline-start: 0; }
 .icon { width: 1.375em; height: 1.375em; vertical-align: -0.3em; margin-inline-end: 0.5em; overflow: visible; }
+.missing { display: inline-flex; align-items: center; gap: 0.4em; }
+.missing .icon { margin: 0; }
 .plot { position: relative; anchor-scope: --point; }
 /* Overflowing charts sit beneath their neighbors, and a hovered or focused chart rises so its tooltip stays on top. */
 .plot:not(.overflows) { z-index: 1; }
