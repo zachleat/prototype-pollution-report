@@ -342,12 +342,7 @@ let trend = dates.flatMap(date => {
 	return snaps.length && snaps.every(Boolean) ? [{ date, value: snaps.every(listsIds) ? new Set(snaps.flatMap(s => s.vulnerablePackages.flatMap(p => p.advisories))).size : null, dependencies: snaps.reduce((sum, s) => sum + s.dependencies, 0) }] : [];
 });
 let uniqueTrend = trend.filter(p => p.value != null);
-let officialNames = new Set(latest.flatMap(({ s }) => Object.keys(s.packages)));
 let counted = (n, one, many) => `<strong>${num(n)}</strong> ${n === 1 ? one : many}`;
-let affectedIn = s => s.vulnerablePackages.filter(p => !p.vendoredBy && s.packages[p.name]);
-let affectedPackages = new Set(latest.flatMap(({ s }) => affectedIn(s).map(p => p.name))).size;
-// Shown once every framework's snapshot lists its dependencies' names.
-let affectedDependencies = latest.every(({ s }) => s.vulnerableDependencies) ? new Set(latest.flatMap(({ s }) => Object.keys(s.vulnerableDependencies).filter(name => !officialNames.has(name)))).size : null;
 // The scale leaves out the outlier, so its bar is cut off.
 let mostVulnerable = Math.max(1, ...latest.filter(({ f }) => f.id !== OUTLIER).map(({ s }) => s.vulnerabilities.total));
 let vulnerabilityBars = latest.map(({ f, s }) => ({ f, count: s.vulnerabilities.total, severities: SEVERITIES.map(sev => ({ sev, n: s.vulnerabilities[sev] })).filter(({ n }) => n) })).sort((a, b) => b.count - a.count).map(({ f, count, severities }) => {
@@ -356,7 +351,12 @@ let vulnerabilityBars = latest.map(({ f, s }) => ({ f, count: s.vulnerabilities.
 	let counts = ["total", ...SEVERITIES].map(key => ` data-${key}="${key === "total" ? count : severities.find(({ sev }) => sev === key)?.n ?? 0}"`).join("");
 	return `<li title="${esc(title)}"${counts}><span class="value">${num(count)}</span><span class="bar${modifier}" style="--share:${Math.min(1, count / mostVulnerable).toFixed(3)}${count ? "" : `;background:var(--series-${f.slot})`}">${severities.map(({ sev, n }) => `<i class="${sev}" style="${count > mostVulnerable ? `--share:${(n / mostVulnerable).toFixed(3)}` : `flex-grow:${n}`}"></i>`).join("")}</span><svg class="icon" role="img" aria-label="${esc(f.name)}" style="fill:var(--series-${f.slot})"><use href="#icon-${f.id}"/></svg></li>`;
 }).join("");
-let affectedSummary = uniqueTrend.length ? `<p class="note summary">${kindIcon("advisory")}${counted(uniqueTrend.at(-1).value, "total advisory", "total advisories")} affecting ${kindIcon("package")}${counted(affectedPackages, "package", "packages")}${affectedDependencies == null ? "" : ` and ${kindIcon("dependency")}${counted(affectedDependencies, "dependency", "dependencies")}`}</p>` : "";
+let officialNames = new Set(latest.flatMap(({ s }) => Object.keys(s.packages)));
+// Shown once every framework's snapshot lists its dependencies' names.
+let affectedDependencies = latest.every(({ s }) => s.vulnerableDependencies) ? new Set(latest.flatMap(({ s }) => Object.keys(s.vulnerableDependencies).filter(name => !officialNames.has(name)))).size : null;
+// Summed across frameworks to match the bar chart, so a package shared by two frameworks counts twice.
+let totalVulnerabilities = latest.reduce((sum, { s }) => sum + s.vulnerabilities.total, 0);
+let affectedSummary = uniqueTrend.length ? `<p class="note summary">${kindIcon("vulnerability")}${counted(totalVulnerabilities, "total vulnerability", "total vulnerabilities")} from ${kindIcon("advisory")}${counted(uniqueTrend.at(-1).value, "unique advisory", "unique advisories")}${affectedDependencies == null ? "" : ` affecting ${kindIcon("dependency")}${counted(affectedDependencies, "dependency", "dependencies")}`}</p>` : "";
 let affectedChart = uniqueTrend.length ? `<div class="note affected">
 		<ul class="bars" aria-label="Vulnerabilities by framework">${vulnerabilityBars}</ul>
 		<p class="caption">${kindIcon("vulnerability")}Vulnerabilities by framework</p>
