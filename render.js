@@ -61,7 +61,7 @@ const SUPPORT = {
 };
 const REQUEST_TIME_WARNING = "Code runs on request (by default)";
 const cautionIcon = label => `<svg class="support warn" role="img" aria-label="${esc(label)}"><title>${esc(label)}</title><use href="#support-warn"/></svg>`;
-// Frameworks that run server code per request by default get a warning next to their vulnerability counts.
+// Frameworks that run server code per request by default get a warning next to their name.
 // Left off when there are no vulnerabilities to warn about.
 const requestTimeCaution = (f, total) => f.requestTime === "default" && total !== 0 ? cautionIcon(REQUEST_TIME_WARNING) : "";
 
@@ -348,7 +348,7 @@ let mostVulnerable = Math.max(1, ...latest.filter(({ f }) => f.id !== OUTLIER).m
 let vulnerabilityBars = latest.map(({ f, s }) => ({ f, count: s.vulnerabilities.total, severities: SEVERITIES.map(sev => ({ sev, n: s.vulnerabilities[sev] })).filter(({ n }) => n) })).sort((a, b) => b.count - a.count).map(({ f, count, severities }) => {
 	let title = `${f.name}: ${num(count)} ${count === 1 ? "vulnerability" : "vulnerabilities"}${count ? ` (${severities.map(({ sev, n }) => `${num(n)} ${sev}`).join(", ")})` : ""}`;
 	let modifier = count > mostVulnerable ? " overflows" : count ? "" : " empty";
-	return `<li title="${esc(title)}"><span class="value">${num(count)}</span><span class="bar${modifier}" style="--share:${Math.min(1, count / mostVulnerable).toFixed(3)}${count ? "" : `;background:var(--series-${f.slot})`}">${severities.map(({ sev, n }) => `<i class="${sev}" style="${count > mostVulnerable ? `--share:${(n / mostVulnerable).toFixed(3)}` : `flex-grow:${n}`}"></i>`).join("")}</span><svg class="icon" role="img" aria-label="${esc(f.name)}" style="fill:var(--series-${f.slot})"><use href="#icon-${f.id}"/></svg></li>`;
+	return `<li title="${esc(title)}"><span class="value strong">${num(count)}</span><span class="bar${modifier}" style="--share:${Math.min(1, count / mostVulnerable).toFixed(3)}${count ? "" : `;background:var(--series-${f.slot})`}">${severities.map(({ sev, n }) => `<i class="${sev}" style="${count > mostVulnerable ? `--share:${(n / mostVulnerable).toFixed(3)}` : `flex-grow:${n}`}"></i>`).join("")}</span><svg class="icon" role="img" aria-label="${esc(f.name)}" style="fill:var(--series-${f.slot})"><use href="#icon-${f.id}"/></svg></li>`;
 }).join("");
 let officialNames = new Set(latest.flatMap(({ s }) => Object.keys(s.packages)));
 // Shown once every framework's snapshot lists its dependencies' names.
@@ -365,36 +365,39 @@ let trendChart = (points, { name, singular, kind, step = 100 }) => {
 	if (points.length < 2) {
 		return "";
 	}
-	// At full page width this matches the bar chart’s height and puts both baselines level.
-	let [w, h, top, right, bottom, left] = [240, 179, 8, 8, 27, 36];
 	let values = points.map(p => p.value);
 	let [start, end] = [time(points[0].date), time(points.at(-1).date)];
 	let [startMonth, endMonth] = [points[0], points.at(-1)].map(p => formatDate(p.date, { month: "short", year: "numeric" }));
-	let x = date => (time(date) - start) / (end - start) * (w - left - right) + left;
 	// The axis runs from 5% below the lowest value to 5% above the highest, rounded outward to the nearest `step`.
 	let min = Math.floor(Math.min(...values) * 0.95 / step) * step;
 	let max = Math.ceil(Math.max(1, ...values) * 1.05 / step) * step;
-	let y = v => h - bottom - (v - min) / (max - min) * (h - top - bottom);
-	let path = points.map((p, k) => `${k ? "L" : "M"}${x(p.date).toFixed(1)},${y(p.value).toFixed(1)}`).join("");
 	let color = "var(--text-2)";
+	let plot = (shape, [w, h, top, right, bottom, left]) => {
+		let x = date => (time(date) - start) / (end - start) * (w - left - right) + left;
+		let y = v => h - bottom - (v - min) / (max - min) * (h - top - bottom);
+		let path = points.map((p, k) => `${k ? "L" : "M"}${x(p.date).toFixed(1)},${y(p.value).toFixed(1)}`).join("");
+		return `<div class="plot ${shape}">
+			<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(name)} over time, from ${num(values[0])} to ${num(values.at(-1))}" tabindex="0" data-labels="${esc(JSON.stringify([{ name, singular, color }]))}" data-points="${esc(JSON.stringify(points.map(p => ({ x: x(p.date), label: formatDate(p.date), values: [p.value] }))))}">
+				${[min, max].map(t => `<line class="grid" x1="${left}" x2="${w - right}" y1="${y(t)}" y2="${y(t)}"/><text class="tick" x="${left - 6}" y="${y(t)}" text-anchor="end" dominant-baseline="middle">${compact(t, { maximumFractionDigits: 1 })}</text>`).join("")}
+				<text class="tick" x="${left}" y="${h - 8}">${startMonth}</text>
+				${endMonth === startMonth ? "" : `<text class="tick" x="${w - right}" y="${h - 8}" text-anchor="end">${endMonth}</text>`}
+				<path d="${path}" class="line" style="stroke:${color}"/>
+				<line class="crosshair" y1="${top}" y2="${h - bottom}" visibility="hidden"/>
+			</svg>
+			<div class="tooltip-anchor"></div>
+			<div class="tooltip" hidden></div>
+		</div>`;
+	};
+	// At full page width the tall plot matches the bar chart’s height and puts both baselines level; the wide one is for single-column layouts.
 	return `<div class="trend-chart">
-		<div class="plot">
-		<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(name)} over time, from ${num(values[0])} to ${num(values.at(-1))}" tabindex="0" data-labels="${esc(JSON.stringify([{ name, singular, color }]))}" data-points="${esc(JSON.stringify(points.map(p => ({ x: x(p.date), label: formatDate(p.date), values: [p.value] }))))}">
-			${[min, max].map(t => `<line class="grid" x1="${left}" x2="${w - right}" y1="${y(t)}" y2="${y(t)}"/><text class="tick" x="${left - 6}" y="${y(t)}" text-anchor="end" dominant-baseline="middle">${compact(t, { maximumFractionDigits: 1 })}</text>`).join("")}
-			<text class="tick" x="${left}" y="${h - 8}">${startMonth}</text>
-			${endMonth === startMonth ? "" : `<text class="tick" x="${w - right}" y="${h - 8}" text-anchor="end">${endMonth}</text>`}
-			<path d="${path}" class="line" style="stroke:${color}"/>
-			<line class="crosshair" y1="${top}" y2="${h - bottom}" visibility="hidden"/>
-		</svg>
-		<div class="tooltip-anchor"></div>
-		<div class="tooltip" hidden></div>
-	</div>
+		${plot("tall", [240, 179, 8, 8, 27, 36])}
+		${plot("wide", [360, 120, 8, 8, 27, 36])}
 		<p class="note">${kindIcon(kind)}${esc(name)}</p>
 	</div>`;
 };
 let vulnerabilitiesChart = trendChart(trend.map(({ date, vulnerabilities }) => ({ date, value: vulnerabilities })), { name: "Vulnerabilities (total)", kind: "vulnerability" });
 let advisoriesChart = trendChart(uniqueTrend, { name: "Unique advisories", singular: "Unique advisory", kind: "advisory" });
-let dependenciesChart = trendChart(trend.map(({ date, dependencies }) => ({ date, value: dependencies })), { name: "Dependencies (total)", kind: "dependency", step: 1000 });
+let dependenciesChart = trendChart(trend.map(({ date, dependencies }) => ({ date, value: dependencies })), { name: "Total Dependencies Used", kind: "dependency", step: 1000 });
 
 let rowClass = (date, tint) => {
 	let classes = [isOutdated(date) && "outdated", tint && `tint-${tint}`].filter(Boolean);
@@ -435,12 +438,12 @@ let scoreboard = `<div class="scroll"><table class="scoreboard">
 		<th class="n">${kindIcon("vulnerability")}Vulnerabilities missing<br>from npm audit</th>
 		<th class="n">${kindIcon("advisory")}GitHub<br>Advisories</th>
 		<th class="n">${kindIcon("package")}Packages<br><span class="third-party">(Vulnerable)</span></th>
-		<th class="n">${kindIcon("dependency")}Dependencies</th>
+		<th class="n">${kindIcon("dependency")}Dependencies<br>Used</th>
 	</tr></thead>
 	<tbody>${latest.map(({ f, s, date }) => `<tr${rowClass(date, FORECAST[forecastRank(s.vulnerabilities)].severity)}>
 		${forecast(s.vulnerabilities)}
-		<th scope="row">${icon(f)}${esc(f.name)}${stale(date)}</th>
-		<td class="n strong">${requestTimeCaution(f, s.vulnerabilities.total)}${num(s.vulnerabilities.total)}${delta(s.vulnerabilities.total, get(baseline, f.id)?.vulnerabilities?.total)}<br>${severityCounts(s.vulnerabilities)}</td>
+		<th scope="row">${icon(f)}${esc(f.name)}${requestTimeCaution(f, s.vulnerabilities.total)}${stale(date)}</th>
+		<td class="n strong"><span class="total">${num(s.vulnerabilities.total)}</span>${delta(s.vulnerabilities.total, get(baseline, f.id)?.vulnerabilities?.total)}<br>${severityCounts(s.vulnerabilities)}</td>
 		<td class="spark">${sparkline(f, s => s.vulnerabilities.total)}</td>
 		<td class="n">${missingVulnerabilities(s)}</td>
 		<td class="n">${num(s.advisories.total)}</td>
@@ -462,12 +465,12 @@ let coreScoreboard = `<div class="scroll"><table class="scoreboard">
 		<th>Over Time</th>
 		<th class="n">${kindIcon("vulnerability")}Vulnerabilities missing<br>from npm audit</th>
 		<th class="n">${kindIcon("advisory")}GitHub<br>Advisories</th>
-		<th class="n">${kindIcon("dependency")}Dependencies</th>
+		<th class="n">${kindIcon("dependency")}Dependencies<br>Used</th>
 	</tr></thead>
 	<tbody>${latestCore.map(({ f, date, s: { core, published } }) => `<tr${rowClass(date, core.vulnerabilities.total > 0 && "critical")}>
 		<td>${vulnerableIcon(core.vulnerabilities.total)}</td>
-		<th scope="row">${icon(f)}<a href="https://www.npmjs.com/package/${esc(core.name)}/v/${esc(core.version)}">${esc(core.name)}</a> <span class="muted">${esc(core.version)}</span>${age(published?.[core.name])}${stale(date)}</th>
-		<td class="n strong">${requestTimeCaution(f, core.vulnerabilities.total)}${num(core.vulnerabilities.total)}${delta(core.vulnerabilities.total, get(baseline, f.id)?.core?.vulnerabilities.total)}<br>${severityCounts(core.vulnerabilities)}</td>
+		<th scope="row">${icon(f)}<a href="https://www.npmjs.com/package/${esc(core.name)}/v/${esc(core.version)}">${esc(core.name)}</a>${requestTimeCaution(f, core.vulnerabilities.total)} <span class="muted">${esc(core.version)}</span>${age(published?.[core.name])}${stale(date)}</th>
+		<td class="n strong"><span class="total">${num(core.vulnerabilities.total)}</span>${delta(core.vulnerabilities.total, get(baseline, f.id)?.core?.vulnerabilities.total)}<br>${severityCounts(core.vulnerabilities)}</td>
 		<td class="spark">${sparkline(f, s => s.core?.vulnerabilities.total)}</td>
 		<td class="n">${missingVulnerabilities(core)}</td>
 		<td class="n">${num(core.advisories.total)}</td>
@@ -615,7 +618,6 @@ figure { margin: 0; display: flex; flex-direction: column; gap: 1.25em; }
 .support:is(.no.hidden, .vulnerable) { fill: var(--critical); }
 .support.warn { fill: var(--caution); margin-inline-start: 0.375em; }
 .footnote .support.warn { margin-inline: 0 0.25em; }
-td.n > .support.warn:first-child { margin-inline: 0 0.375em; }
 /* Positioned so the sparkline fills the row's height inside the cell's block padding. */
 td.spark { position: relative; width: 5.2em; padding-inline: 0; }
 /* Reserves two lines so sparklines match across tables whose other cells have only one. */
@@ -717,6 +719,7 @@ tbody tr.outdated { opacity: 0.6; }
 tbody tr.outdated > :is(th, td) { background: light-dark(rgb(227 184 94 / 0.08), rgb(199 165 96 / 0.1)); }
 .n { text-align: end; font-variant-numeric: tabular-nums; }
 .strong { font-weight: 600; }
+.total { font-size: 1.375em; line-height: 1; }
 .third-party { color: var(--muted); font-size: 0.8125em; font-weight: 400; }
 /* Block so its own line height applies instead of the cell's. */
 .sub { display: block; line-height: 1.1; margin-block-start: 0.25em; }
@@ -756,9 +759,12 @@ summary { cursor: pointer; color: var(--text-2); font-size: 0.875em; }
 .badge.rank .weather { fill: currentColor; }
 .note.summary { font-size: 1.25em; }
 .overview { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 1.5em 2em; margin-block: 0.5em; }
+.trend-chart .tall { display: none; }
 @media (width >= 32em) {
 	.overview { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 1.5em; }
 	.overview .affected { grid-column: 1 / -1; }
+	.trend-chart .tall { display: block; }
+	.trend-chart .wide { display: none; }
 }
 @media (width >= 56em) {
 	.overview { grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); }
@@ -780,7 +786,7 @@ summary { cursor: pointer; color: var(--text-2); font-size: 0.875em; }
 /* Segments keep the shared scale, so only the top is cut off. */
 .bar.overflows i { flex: none; block-size: calc(var(--share) * 5em); }
 .bars .icon { box-sizing: content-box; width: 1.125em; height: 1.125em; margin: 0; padding-block-start: 0.35em; }
-.trend-chart { display: flex; flex-direction: column; gap: 0.4375em; inline-size: 100%; max-inline-size: 20em; margin-inline: auto; }
+.trend-chart { display: flex; flex-direction: column; gap: 0.4375em; }
 .affected p, .trend-chart .note { text-align: center; }
 .bundle, .docs, .kind { width: 1em; height: 1em; vertical-align: -0.125em; margin-inline-end: 0.3em; fill: currentColor; }
 .external { width: 0.75em; height: 0.75em; margin-inline-start: 0.3em; fill: currentColor; }
