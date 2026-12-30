@@ -349,21 +349,17 @@ let affectedPackages = new Set(latest.flatMap(({ s }) => affectedIn(s).map(p => 
 // Shown once every framework's snapshot lists its dependencies' names.
 let affectedDependencies = latest.every(({ s }) => s.vulnerableDependencies) ? new Set(latest.flatMap(({ s }) => Object.keys(s.vulnerableDependencies).filter(name => !officialNames.has(name)))).size : null;
 // The scale leaves out the outlier, so its bar is cut off.
-let mostAffected = Math.max(1, ...latest.filter(({ f }) => f.id !== OUTLIER).map(({ s }) => affectedIn(s).length));
-// Stacked bars count each package once, under its worst severity.
-let affectedBars = latest.map(({ f, s }) => {
-	let affected = affectedIn(s);
-	return { f, count: affected.length, severities: SEVERITIES.map(sev => ({ sev, n: affected.filter(p => p.severity === sev).length })).filter(({ n }) => n) };
-}).sort((a, b) => b.count - a.count).map(({ f, count, severities }) => {
-	let title = `${f.name}: ${num(count)} affected ${count === 1 ? "package" : "packages"}${count ? ` (${severities.map(({ sev, n }) => `${num(n)} ${sev}`).join(", ")})` : ""}`;
-	let modifier = count > mostAffected ? " overflows" : count ? "" : " empty";
+let mostVulnerable = Math.max(1, ...latest.filter(({ f }) => f.id !== OUTLIER).map(({ s }) => s.vulnerabilities.total));
+let vulnerabilityBars = latest.map(({ f, s }) => ({ f, count: s.vulnerabilities.total, severities: SEVERITIES.map(sev => ({ sev, n: s.vulnerabilities[sev] })).filter(({ n }) => n) })).sort((a, b) => b.count - a.count).map(({ f, count, severities }) => {
+	let title = `${f.name}: ${num(count)} ${count === 1 ? "vulnerability" : "vulnerabilities"}${count ? ` (${severities.map(({ sev, n }) => `${num(n)} ${sev}`).join(", ")})` : ""}`;
+	let modifier = count > mostVulnerable ? " overflows" : count ? "" : " empty";
 	let counts = ["total", ...SEVERITIES].map(key => ` data-${key}="${key === "total" ? count : severities.find(({ sev }) => sev === key)?.n ?? 0}"`).join("");
-	return `<li title="${esc(title)}"${counts}><span class="value">${num(count)}</span><span class="bar${modifier}" style="--share:${Math.min(1, count / mostAffected).toFixed(3)}${count ? "" : `;background:var(--series-${f.slot})`}">${severities.map(({ sev, n }) => `<i class="${sev}" style="${count > mostAffected ? `--share:${(n / mostAffected).toFixed(3)}` : `flex-grow:${n}`}"></i>`).join("")}</span><svg class="icon" role="img" aria-label="${esc(f.name)}" style="fill:var(--series-${f.slot})"><use href="#icon-${f.id}"/></svg></li>`;
+	return `<li title="${esc(title)}"${counts}><span class="value">${num(count)}</span><span class="bar${modifier}" style="--share:${Math.min(1, count / mostVulnerable).toFixed(3)}${count ? "" : `;background:var(--series-${f.slot})`}">${severities.map(({ sev, n }) => `<i class="${sev}" style="${count > mostVulnerable ? `--share:${(n / mostVulnerable).toFixed(3)}` : `flex-grow:${n}`}"></i>`).join("")}</span><svg class="icon" role="img" aria-label="${esc(f.name)}" style="fill:var(--series-${f.slot})"><use href="#icon-${f.id}"/></svg></li>`;
 }).join("");
 let affectedSummary = uniqueTrend.length ? `<p class="note summary">${kindIcon("advisory")}${counted(uniqueTrend.at(-1).value, "total advisory", "total advisories")} affecting ${kindIcon("package")}${counted(affectedPackages, "package", "packages")}${affectedDependencies == null ? "" : ` and ${kindIcon("dependency")}${counted(affectedDependencies, "dependency", "dependencies")}`}</p>` : "";
 let affectedChart = uniqueTrend.length ? `<div class="note affected">
-		<ul class="bars" aria-label="Affected packages by framework">${affectedBars}</ul>
-		<p class="caption">${kindIcon("package")}Affected packages by framework</p>
+		<ul class="bars" aria-label="Vulnerabilities by framework">${vulnerabilityBars}</ul>
+		<p class="caption">${kindIcon("vulnerability")}Vulnerabilities by framework</p>
 		<div class="legend-row">
 			<p>${SEVERITIES.map(sev => `<span class="badge ${sev} key">${sev}</span>`).join(" ")}</p>
 			<label class="sort">Sort by <select class="sort-bars" autocomplete="off" disabled>${["total", ...SEVERITIES].map(key => `<option value="${key}">${key[0].toUpperCase()}${key.slice(1)}</option>`).join("")}</select></label>
