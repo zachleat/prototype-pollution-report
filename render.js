@@ -429,6 +429,17 @@ let renderingTable = `<div class="scroll"><table class="scoreboard compact">
 	</tr>`).join("")}</tbody>
 </table></div>`;
 
+let dependencyDetails = ({ dependencyDetails: w }) => {
+	if (!w) {
+		return `<span class="muted">—</span>`;
+	}
+	let line = (count, label) => `<strong>${num(count)}</strong> ${label}`;
+	return `<div class="third-party">
+		<div>${line(w.installScripts, w.installScripts === 1 ? "install script" : "install scripts")}</div>
+		<div>${line(w.deprecated, "deprecated")}</div>
+	</div>`;
+};
+
 let scoreboard = `<div class="scroll"><table class="scoreboard">
 	<thead><tr>
 		<th>Forecast</th>
@@ -439,6 +450,7 @@ let scoreboard = `<div class="scroll"><table class="scoreboard">
 		<th class="n">${kindIcon("advisory")}GitHub<br>Advisories</th>
 		<th class="n">${kindIcon("package")}Packages<br><span class="third-party">(Vulnerable)</span></th>
 		<th class="n">${kindIcon("dependency")}Dependencies<br>Used</th>
+		<th class="n">${kindIcon("dependency")}Dependency<br>Flags</th>
 	</tr></thead>
 	<tbody>${latest.map(({ f, s, date }) => `<tr${rowClass(date, FORECAST[forecastRank(s.vulnerabilities)].severity)}>
 		${forecast(s.vulnerabilities)}
@@ -449,6 +461,7 @@ let scoreboard = `<div class="scroll"><table class="scoreboard">
 		<td class="n">${num(s.advisories.total)}</td>
 		<td class="n">${num(s.packageCount)}<br><span class="third-party">(${num(officialAffected(s))})</span></td>
 		<td class="n">${num(s.dependencies)}</td>
+		<td class="n">${dependencyDetails(s)}</td>
 	</tr>`).join("")}</tbody>
 </table></div>`;
 
@@ -466,6 +479,7 @@ let coreScoreboard = `<div class="scroll"><table class="scoreboard">
 		<th class="n">${kindIcon("vulnerability")}Vulnerabilities missing<br>from npm audit</th>
 		<th class="n">${kindIcon("advisory")}GitHub<br>Advisories</th>
 		<th class="n">${kindIcon("dependency")}Dependencies<br>Used</th>
+		<th class="n">${kindIcon("dependency")}Dependency<br>Flags</th>
 	</tr></thead>
 	<tbody>${latestCore.map(({ f, date, s: { core, published } }) => `<tr${rowClass(date, core.vulnerabilities.total > 0 && "critical")}>
 		<td>${vulnerableIcon(core.vulnerabilities.total)}</td>
@@ -475,6 +489,7 @@ let coreScoreboard = `<div class="scroll"><table class="scoreboard">
 		<td class="n">${missingVulnerabilities(core)}</td>
 		<td class="n">${num(core.advisories.total)}</td>
 		<td class="n">${num(core.dependencies)}</td>
+		<td class="n">${dependencyDetails(core)}</td>
 	</tr>`).join("")}</tbody>
 </table></div>`;
 
@@ -851,6 +866,7 @@ ${sprite}
 			<li>Vulnerabilities are affected packages in the install tree, as reported by <code>npm audit</code>. Next.js and Vite bundle many dependencies into their published code, and those are checked too wherever they appear in the install tree. Raw npm audit leaves them out. Note that Vite’s bundled dependencies run in its dev server and at build time, not when serving production requests.</li>
 			<li>Advisories are distinct GitHub security advisories matched anywhere in the install tree. One advisory can flag every package that depends on the affected one, and one package can have several advisories, so this can be higher or lower than Vulnerabilities.</li>
 			<li>Dependencies are unique <code>name@version</code> pairs across the whole ecosystem, installed together in one tree. Shared dependencies count once per version. Platform-specific builds of a native package (one per OS and CPU) count once.</li>
+			<li>Dependency flags count installed packages that run scripts on install or are deprecated today. Bundled dependencies aren’t included.</li>
 			<li>Snapshots are fresh installs, which pick up the newest patch releases each package allows.</li>
 			<li>Each ecosystem also installs its core package’s required peer dependencies, like Vite for SvelteKit or React for Next.js, and its core package’s version of Vite (or the latest Vite, if the core doesn’t use it), so older versions from stale packages don’t displace it. Peer dependencies of other official packages aren’t installed.</li>
 		</ul>

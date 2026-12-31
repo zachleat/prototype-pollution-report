@@ -1023701,7 +1023701,7 @@
 	},
 	{
 		"date": "2026-12-31",
-		"collectedAt": "2026-12-31T00:36:46.022Z",
+		"collectedAt": "2026-12-31T16:20:50.738Z",
 		"framework": "11ty",
 		"packageCount": 47,
 		"core": {
@@ -1023724,6 +1023724,10 @@
 				"high": 0,
 				"critical": 0,
 				"total": 0
+			},
+			"dependencyDetails": {
+				"installScripts": 1,
+				"deprecated": 0
 			}
 		},
 		"bundlers": {
@@ -1023852,6 +1023856,10 @@
 				"advisories": []
 			}
 		],
+		"dependencyDetails": {
+			"installScripts": 1,
+			"deprecated": 0
+		},
 		"nonVendoredVulnerabilities": {
 			"info": 0,
 			"low": 0,
@@ -1024077,7 +1024085,7 @@
 	},
 	{
 		"date": "2026-12-31",
-		"collectedAt": "2026-12-31T00:44:59.254Z",
+		"collectedAt": "2026-12-31T16:26:53.436Z",
 		"framework": "angular",
 		"packageCount": 50,
 		"core": {
@@ -1024100,6 +1024108,10 @@
 				"high": 0,
 				"critical": 0,
 				"total": 0
+			},
+			"dependencyDetails": {
+				"installScripts": 0,
+				"deprecated": 0
 			}
 		},
 		"peers": {
@@ -1024122,15 +1024134,17 @@
 			"info": 0,
 			"low": 0,
 			"moderate": 4,
-			"high": 4,
+			"high": 6,
 			"critical": 0,
-			"total": 8
+			"total": 10
 		},
 		"advisorySeverities": {
+			"GHSA-25qv-j4h4-x525": "high",
 			"GHSA-2g4f-4pwh-qvx6": "moderate",
 			"GHSA-37g9-w4hg-h9qr": "high",
 			"GHSA-67xj-gfww-g738": "moderate",
 			"GHSA-6jpm-p5cq-9q44": "moderate",
+			"GHSA-8862-65x6-997w": "high",
 			"GHSA-hvp5-3mrg-q5hg": "high",
 			"GHSA-rfgr-cjwv-66j6": "moderate",
 			"GHSA-rx28-c24h-x234": "high",
@@ -1024248,7 +1024262,9 @@
 					"total": 1
 				},
 				"advisories": [
+					"GHSA-25qv-j4h4-x525",
 					"GHSA-37g9-w4hg-h9qr",
+					"GHSA-8862-65x6-997w",
 					"GHSA-rx28-c24h-x234",
 					"GHSA-w7p6-25gg-jppr"
 				],
@@ -1024301,6 +1024317,10 @@
 				"vendoredBy": "vite"
 			}
 		],
+		"dependencyDetails": {
+			"installScripts": 5,
+			"deprecated": 2
+		},
 		"nonVendoredVulnerabilities": {
 			"info": 0,
 			"low": 0,
@@ -1024639,12 +1024659,12 @@
 	},
 	{
 		"date": "2026-12-31",
-		"collectedAt": "2026-12-31T00:40:52.072Z",
+		"collectedAt": "2026-12-31T16:23:54.541Z",
 		"framework": "astro",
 		"packageCount": 65,
 		"core": {
 			"name": "astro",
-			"version": "7.5.5",
+			"version": "7.5.6",
 			"dependencies": 328,
 			"thirdPartyDependencies": 318,
 			"vulnerabilities": {
@@ -1024662,6 +1024682,10 @@
 				"high": 2,
 				"critical": 0,
 				"total": 10
+			},
+			"dependencyDetails": {
+				"installScripts": 1,
+				"deprecated": 0
 			},
 			"nonVendoredVulnerabilities": {
 				"info": 0,
@@ -1024796,16 +1024820,17 @@
 		},
 		"advisories": {
 			"info": 0,
-			"low": 20,
+			"low": 21,
 			"moderate": 71,
-			"high": 74,
+			"high": 76,
 			"critical": 2,
-			"total": 167
+			"total": 170
 		},
 		"advisorySeverities": {
 			"GHSA-2328-f5f3-gj25": "high",
 			"GHSA-23c5-xmqv-rm74": "high",
 			"GHSA-25mm-r35j-6hgm": "high",
+			"GHSA-25qv-j4h4-x525": "high",
 			"GHSA-2c5r-wgj8-9fr5": "low",
 			"GHSA-2g46-22mc-6gwp": "high",
 			"GHSA-2h56-6pjq-xv8m": "low",
@@ -1024870,6 +1024895,7 @@
 			"GHSA-8282-h5g3-523j": "moderate",
 			"GHSA-844h-fxvq-x544": "moderate",
 			"GHSA-859w-5945-r5v3": "moderate",
+			"GHSA-8862-65x6-997w": "high",
 			"GHSA-8hrf-8g6f-7xwp": "high",
 			"GHSA-9239-v992-p74f": "high",
 			"GHSA-93m4-6634-74q7": "moderate",
@@ -1024957,6 +1024983,7 @@
 			"GHSA-v6wh-96g9-6wx3": "moderate",
 			"GHSA-vg6x-rcgg-rjx6": "moderate",
 			"GHSA-w3gc-668g-rf8f": "high",
+			"GHSA-w4g8-mp59-hhc3": "low",
 			"GHSA-w4xr-hqv8-ch44": "moderate",
 			"GHSA-w73w-hhm4-q25p": "low",
 			"GHSA-w7jw-789q-3m8p": "critical",
@@ -1025048,7 +1025075,8 @@
 			],
 			"glob": [
 				"high",
-				"moderate"
+				"moderate",
+				"low"
 			],
 			"json5": [
 				"high"
@@ -1025233,6 +1025261,7 @@
 					"total": 10
 				},
 				"advisories": [
+					"GHSA-25qv-j4h4-x525",
 					"GHSA-2xp8-p559-r942",
 					"GHSA-37g9-w4hg-h9qr",
 					"GHSA-3h5v-q93c-6h6q",
@@ -1025241,6 +1025270,7 @@
 					"GHSA-58qx-3vcg-4xpx",
 					"GHSA-5pwf-qwq7-cwxj",
 					"GHSA-67qx-9g9r-35qr",
+					"GHSA-8862-65x6-997w",
 					"GHSA-96hv-2xvq-fx4p",
 					"GHSA-9j36-46c5-8qff",
 					"GHSA-f3vc-4w2g-4762",
@@ -1025371,6 +1025401,7 @@
 				"advisories": [
 					"GHSA-23c5-xmqv-rm74",
 					"GHSA-25mm-r35j-6hgm",
+					"GHSA-25qv-j4h4-x525",
 					"GHSA-2h56-6pjq-xv8m",
 					"GHSA-2xp8-p559-r942",
 					"GHSA-343g-5v7x-x325",
@@ -1025393,6 +1025424,7 @@
 					"GHSA-7r86-cg39-jmmj",
 					"GHSA-8282-h5g3-523j",
 					"GHSA-844h-fxvq-x544",
+					"GHSA-8862-65x6-997w",
 					"GHSA-9239-v992-p74f",
 					"GHSA-96hv-2xvq-fx4p",
 					"GHSA-98v3-7xjr-fg83",
@@ -1025422,6 +1025454,7 @@
 					"GHSA-qxr8-q827-836c",
 					"GHSA-rgjp-p5j7-w36x",
 					"GHSA-rx28-c24h-x234",
+					"GHSA-w4g8-mp59-hhc3",
 					"GHSA-w7p6-25gg-jppr",
 					"GHSA-wpwg-r92p-fjjh",
 					"GHSA-xm6h-2993-3ch9"
@@ -1025703,6 +1025736,7 @@
 					"GHSA-qx47-vpjg-465w",
 					"GHSA-qxr8-q827-836c",
 					"GHSA-rgjp-p5j7-w36x",
+					"GHSA-w4g8-mp59-hhc3",
 					"GHSA-wpwg-r92p-fjjh",
 					"GHSA-xm6h-2993-3ch9"
 				]
@@ -1026048,9 +1026082,11 @@
 					"total": 1
 				},
 				"advisories": [
+					"GHSA-25qv-j4h4-x525",
 					"GHSA-37g9-w4hg-h9qr",
 					"GHSA-3h5v-q93c-6h6q",
 					"GHSA-58qx-3vcg-4xpx",
+					"GHSA-8862-65x6-997w",
 					"GHSA-96hv-2xvq-fx4p",
 					"GHSA-rx28-c24h-x234",
 					"GHSA-w7p6-25gg-jppr"
@@ -1026158,6 +1026194,10 @@
 				"vendoredBy": "vite"
 			}
 		],
+		"dependencyDetails": {
+			"installScripts": 6,
+			"deprecated": 8
+		},
 		"nonVendoredVulnerabilities": {
 			"info": 0,
 			"low": 0,
@@ -1026483,7 +1026523,7 @@
 			"@astrojs/compiler-rs": "0.6.0",
 			"@astrojs/deno": "5.0.1",
 			"@astrojs/image-napi": "0.1.0",
-			"@astrojs/internal-helpers": "0.14.1",
+			"@astrojs/internal-helpers": "0.14.2",
 			"@astrojs/language-server": "2.17.5",
 			"@astrojs/lit": "4.3.0",
 			"@astrojs/markdoc": "2.1.7",
@@ -1026500,8 +1026540,8 @@
 			"@astrojs/preact": "6.1.7",
 			"@astrojs/preact-renderer": "0.1.7",
 			"@astrojs/prism": "4.1.2",
-			"@astrojs/react": "7.1.11",
-			"@astrojs/react-renderer": "0.1.6",
+			"@astrojs/react": "7.1.12",
+			"@astrojs/react-renderer": "0.1.7",
 			"@astrojs/renderer-lit": "0.4.0",
 			"@astrojs/renderer-preact": "0.5.0",
 			"@astrojs/renderer-react": "0.5.0",
@@ -1026509,7 +1026549,7 @@
 			"@astrojs/renderer-svelte": "0.5.2",
 			"@astrojs/renderer-vue": "0.4.0",
 			"@astrojs/rss": "4.0.20",
-			"@astrojs/runtime": "0.1.7",
+			"@astrojs/runtime": "0.1.8",
 			"@astrojs/sitemap": "3.7.8",
 			"@astrojs/solid-js": "8.0.1",
 			"@astrojs/solid-js-renderer": "0.2.2",
@@ -1026529,12 +1026569,12 @@
 			"@astrojs/underscore-redirects": "1.0.6",
 			"@astrojs/upgrade": "0.8.1",
 			"@astrojs/vercel": "12.0.3",
-			"@astrojs/vite-plugin-astro": "0.1.9",
+			"@astrojs/vite-plugin-astro": "0.1.10",
 			"@astrojs/vue": "7.1.7",
 			"@astrojs/vue-language-integration": "0.1.1",
 			"@astrojs/vue-renderer": "0.1.4",
 			"@astrojs/yaml2ts": "0.2.4",
-			"astro": "7.5.5",
+			"astro": "7.5.6",
 			"create-astro": "5.3.3"
 		},
 		"published": {
@@ -1026550,7 +1026590,7 @@
 			"@astrojs/compiler-rs": "2026-12-07",
 			"@astrojs/deno": "2023-09-25",
 			"@astrojs/image-napi": "2026-12-10",
-			"@astrojs/internal-helpers": "2026-12-21",
+			"@astrojs/internal-helpers": "2026-12-31",
 			"@astrojs/language-server": "2026-12-21",
 			"@astrojs/lit": "2024-06-17",
 			"@astrojs/markdoc": "2026-12-10",
@@ -1026567,8 +1026607,8 @@
 			"@astrojs/preact": "2026-12-10",
 			"@astrojs/preact-renderer": "2026-12-21",
 			"@astrojs/prism": "2026-10-28",
-			"@astrojs/react": "2026-12-21",
-			"@astrojs/react-renderer": "2026-12-21",
+			"@astrojs/react": "2026-12-31",
+			"@astrojs/react-renderer": "2026-12-31",
 			"@astrojs/renderer-lit": "2022-02-18",
 			"@astrojs/renderer-preact": "2022-02-18",
 			"@astrojs/renderer-react": "2022-02-18",
@@ -1026576,7 +1026616,7 @@
 			"@astrojs/renderer-svelte": "2022-03-16",
 			"@astrojs/renderer-vue": "2022-02-18",
 			"@astrojs/rss": "2026-12-01",
-			"@astrojs/runtime": "2026-12-29",
+			"@astrojs/runtime": "2026-12-31",
 			"@astrojs/sitemap": "2026-12-11",
 			"@astrojs/solid-js": "2026-12-10",
 			"@astrojs/solid-js-renderer": "2026-12-15",
@@ -1026596,23 +1026636,23 @@
 			"@astrojs/underscore-redirects": "2026-12-28",
 			"@astrojs/upgrade": "2026-10-21",
 			"@astrojs/vercel": "2026-12-21",
-			"@astrojs/vite-plugin-astro": "2026-12-28",
+			"@astrojs/vite-plugin-astro": "2026-12-31",
 			"@astrojs/vue": "2026-12-10",
 			"@astrojs/vue-language-integration": "2022-05-27",
 			"@astrojs/vue-renderer": "2026-12-10",
 			"@astrojs/yaml2ts": "2026-05-18",
-			"astro": "2026-12-29",
+			"astro": "2026-12-31",
 			"create-astro": "2026-12-01"
 		}
 	},
 	{
 		"date": "2026-12-31",
-		"collectedAt": "2026-12-31T00:42:10.473Z",
+		"collectedAt": "2026-12-31T16:25:02.453Z",
 		"framework": "gatsby",
 		"packageCount": 133,
 		"core": {
 			"name": "gatsby",
-			"version": "5.16.3",
+			"version": "5.16.4",
 			"dependencies": 1242,
 			"thirdPartyDependencies": 1221,
 			"vulnerabilities": {
@@ -1026630,6 +1026670,10 @@
 				"high": 15,
 				"critical": 0,
 				"total": 32
+			},
+			"dependencyDetails": {
+				"installScripts": 11,
+				"deprecated": 18
 			}
 		},
 		"peers": {
@@ -1033260,6 +1033304,10 @@
 				]
 			}
 		],
+		"dependencyDetails": {
+			"installScripts": 21,
+			"deprecated": 90
+		},
 		"packages": {
 			"@gatsbyjs/devcert": "1.2.3",
 			"@gatsbyjs/gatsby-source-datocms": "2.2.2",
@@ -1033276,7 +1033324,7 @@
 			"babel-preset-gatsby": "3.16.1",
 			"babel-preset-gatsby-package": "3.16.1",
 			"create-gatsby": "3.16.1",
-			"gatsby": "5.16.3",
+			"gatsby": "5.16.4",
 			"gatsby-adapter-netlify": "1.4.2",
 			"gatsby-cli": "5.16.1",
 			"gatsby-codemods": "4.16.1",
@@ -1033411,7 +1033459,7 @@
 			"babel-preset-gatsby": "2026-12-22",
 			"babel-preset-gatsby-package": "2026-12-22",
 			"create-gatsby": "2026-12-22",
-			"gatsby": "2026-12-30",
+			"gatsby": "2026-12-31",
 			"gatsby-adapter-netlify": "2026-12-24",
 			"gatsby-cli": "2026-12-22",
 			"gatsby-codemods": "2026-12-22",
@@ -1033533,7 +1033581,7 @@
 	},
 	{
 		"date": "2026-12-31",
-		"collectedAt": "2026-12-31T00:49:32.981Z",
+		"collectedAt": "2026-12-31T16:30:37.863Z",
 		"framework": "lit",
 		"packageCount": 39,
 		"core": {
@@ -1033556,6 +1033604,10 @@
 				"high": 0,
 				"critical": 0,
 				"total": 0
+			},
+			"dependencyDetails": {
+				"installScripts": 0,
+				"deprecated": 0
 			}
 		},
 		"bundlers": {
@@ -1033575,12 +1033627,13 @@
 			"info": 0,
 			"low": 16,
 			"moderate": 36,
-			"high": 56,
+			"high": 58,
 			"critical": 3,
-			"total": 111
+			"total": 113
 		},
 		"advisorySeverities": {
 			"GHSA-23hp-3jrh-7fpw": "critical",
+			"GHSA-25qv-j4h4-x525": "high",
 			"GHSA-28wg-ghj8-5hjv": "high",
 			"GHSA-2h56-6pjq-xv8m": "low",
 			"GHSA-2p57-rm9w-gvfp": "high",
@@ -1033618,6 +1033671,7 @@
 			"GHSA-83g3-92jg-28cx": "high",
 			"GHSA-844h-fxvq-x544": "moderate",
 			"GHSA-848j-6mx2-7j84": "low",
+			"GHSA-8862-65x6-997w": "high",
 			"GHSA-8fgc-7cc6-rx7x": "low",
 			"GHSA-8hjf-fpv2-qp3w": "high",
 			"GHSA-8qm3-746x-r74r": "low",
@@ -1034662,9 +1034716,11 @@
 					"total": 1
 				},
 				"advisories": [
+					"GHSA-25qv-j4h4-x525",
 					"GHSA-37g9-w4hg-h9qr",
 					"GHSA-3h5v-q93c-6h6q",
 					"GHSA-58qx-3vcg-4xpx",
+					"GHSA-8862-65x6-997w",
 					"GHSA-96hv-2xvq-fx4p",
 					"GHSA-rx28-c24h-x234",
 					"GHSA-w7p6-25gg-jppr"
@@ -1034845,6 +1034901,10 @@
 				"vendoredBy": "next"
 			}
 		],
+		"dependencyDetails": {
+			"installScripts": 1,
+			"deprecated": 16
+		},
 		"nonVendoredVulnerabilities": {
 			"info": 0,
 			"low": 2,
@@ -1035132,7 +1035192,7 @@
 	},
 	{
 		"date": "2026-12-31",
-		"collectedAt": "2026-12-31T00:39:53.320Z",
+		"collectedAt": "2026-12-31T16:23:10.886Z",
 		"framework": "next",
 		"packageCount": 28,
 		"core": {
@@ -1035150,11 +1035210,15 @@
 			},
 			"advisories": {
 				"info": 0,
-				"low": 15,
+				"low": 16,
 				"moderate": 34,
-				"high": 60,
+				"high": 62,
 				"critical": 3,
-				"total": 112
+				"total": 115
+			},
+			"dependencyDetails": {
+				"installScripts": 0,
+				"deprecated": 0
 			},
 			"nonVendoredVulnerabilities": {
 				"info": 0,
@@ -1035362,16 +1035426,17 @@
 		},
 		"advisories": {
 			"info": 0,
-			"low": 15,
+			"low": 16,
 			"moderate": 35,
-			"high": 64,
+			"high": 66,
 			"critical": 3,
-			"total": 117
+			"total": 120
 		},
 		"advisorySeverities": {
 			"GHSA-23c5-xmqv-rm74": "high",
 			"GHSA-23hp-3jrh-7fpw": "critical",
 			"GHSA-25mm-r35j-6hgm": "high",
+			"GHSA-25qv-j4h4-x525": "high",
 			"GHSA-2883-xcg3-v3hh": "high",
 			"GHSA-28wg-ghj8-5hjv": "high",
 			"GHSA-2h56-6pjq-xv8m": "low",
@@ -1035418,6 +1035483,7 @@
 			"GHSA-8282-h5g3-523j": "moderate",
 			"GHSA-844h-fxvq-x544": "moderate",
 			"GHSA-848j-6mx2-7j84": "low",
+			"GHSA-8862-65x6-997w": "high",
 			"GHSA-8fgc-7cc6-rx7x": "low",
 			"GHSA-8qm3-746x-r74r": "low",
 			"GHSA-8r9q-7v3j-jr4g": "high",
@@ -1035477,6 +1035543,7 @@
 			"GHSA-w3gc-668g-rf8f": "high",
 			"GHSA-w3rx-r6r6-pgpr": "high",
 			"GHSA-w48q-cv73-mx4w": "high",
+			"GHSA-w4g8-mp59-hhc3": "low",
 			"GHSA-w7jw-789q-3m8p": "critical",
 			"GHSA-w7p6-25gg-jppr": "high",
 			"GHSA-w8wr-v893-vjvp": "moderate",
@@ -1035561,7 +1035628,8 @@
 			],
 			"glob": [
 				"high",
-				"moderate"
+				"moderate",
+				"low"
 			],
 			"htmlparser2": [
 				"high"
@@ -1035801,6 +1035869,7 @@
 					"GHSA-rfgr-cjwv-66j6",
 					"GHSA-rgjp-p5j7-w36x",
 					"GHSA-vmf3-w455-68vh",
+					"GHSA-w4g8-mp59-hhc3",
 					"GHSA-w8wr-v893-vjvp",
 					"GHSA-wpwg-r92p-fjjh",
 					"GHSA-xm6h-2993-3ch9"
@@ -1036179,9 +1036248,11 @@
 					"total": 1
 				},
 				"advisories": [
+					"GHSA-25qv-j4h4-x525",
 					"GHSA-37g9-w4hg-h9qr",
 					"GHSA-3h5v-q93c-6h6q",
 					"GHSA-58qx-3vcg-4xpx",
+					"GHSA-8862-65x6-997w",
 					"GHSA-96hv-2xvq-fx4p",
 					"GHSA-rx28-c24h-x234",
 					"GHSA-w7p6-25gg-jppr"
@@ -1036392,6 +1036463,10 @@
 				"vendoredBy": "next"
 			}
 		],
+		"dependencyDetails": {
+			"installScripts": 0,
+			"deprecated": 5
+		},
 		"nonVendoredVulnerabilities": {
 			"info": 0,
 			"low": 2,
@@ -1036665,7 +1036740,7 @@
 	},
 	{
 		"date": "2026-12-31",
-		"collectedAt": "2026-12-31T00:37:58.318Z",
+		"collectedAt": "2026-12-31T16:21:43.658Z",
 		"framework": "nuxt",
 		"packageCount": 61,
 		"core": {
@@ -1036683,11 +1036758,15 @@
 			},
 			"advisories": {
 				"info": 0,
-				"low": 4,
+				"low": 5,
 				"moderate": 12,
 				"high": 21,
 				"critical": 0,
-				"total": 37
+				"total": 38
+			},
+			"dependencyDetails": {
+				"installScripts": 2,
+				"deprecated": 0
 			},
 			"nonVendoredVulnerabilities": {
 				"info": 0,
@@ -1036825,16 +1036904,17 @@
 		},
 		"advisories": {
 			"info": 0,
-			"low": 13,
+			"low": 14,
 			"moderate": 63,
-			"high": 81,
+			"high": 83,
 			"critical": 7,
-			"total": 164
+			"total": 167
 		},
 		"advisorySeverities": {
 			"GHSA-23c5-xmqv-rm74": "high",
 			"GHSA-23hp-3jrh-7fpw": "critical",
 			"GHSA-25mm-r35j-6hgm": "high",
+			"GHSA-25qv-j4h4-x525": "high",
 			"GHSA-2883-xcg3-v3hh": "high",
 			"GHSA-2h56-6pjq-xv8m": "low",
 			"GHSA-2xp8-p559-r942": "moderate",
@@ -1036891,6 +1036971,7 @@
 			"GHSA-83g3-92jg-28cx": "high",
 			"GHSA-83rm-6c8r-g728": "high",
 			"GHSA-844h-fxvq-x544": "moderate",
+			"GHSA-8862-65x6-997w": "high",
 			"GHSA-8qm3-746x-r74r": "low",
 			"GHSA-8qq5-rm4j-mr97": "high",
 			"GHSA-8x88-c5mf-7j5w": "high",
@@ -1036983,6 +1037064,7 @@
 			"GHSA-vj54-72f3-p5jv": "high",
 			"GHSA-vmf3-w455-68vh": "moderate",
 			"GHSA-w3gc-668g-rf8f": "high",
+			"GHSA-w4g8-mp59-hhc3": "low",
 			"GHSA-w5hq-g745-h8pq": "moderate",
 			"GHSA-w5p7-h5w8-2hfq": "high",
 			"GHSA-w7jw-789q-3m8p": "critical",
@@ -1037102,7 +1037184,8 @@
 				"high"
 			],
 			"glob": [
-				"moderate"
+				"moderate",
+				"low"
 			],
 			"globby": [
 				"high"
@@ -1037398,6 +1037481,7 @@
 					"GHSA-v2wj-q39q-566r",
 					"GHSA-v6wh-96g9-6wx3",
 					"GHSA-vmf3-w455-68vh",
+					"GHSA-w4g8-mp59-hhc3",
 					"GHSA-w8wr-v893-vjvp",
 					"GHSA-wpwg-r92p-fjjh",
 					"GHSA-xm6h-2993-3ch9"
@@ -1037466,6 +1037550,7 @@
 					"GHSA-r6q2-hw4h-h46w",
 					"GHSA-rgjp-p5j7-w36x",
 					"GHSA-vmf3-w455-68vh",
+					"GHSA-w4g8-mp59-hhc3",
 					"GHSA-w8wr-v893-vjvp",
 					"GHSA-wpwg-r92p-fjjh",
 					"GHSA-xm6h-2993-3ch9"
@@ -1037534,6 +1037619,7 @@
 					"GHSA-r6q2-hw4h-h46w",
 					"GHSA-rgjp-p5j7-w36x",
 					"GHSA-vmf3-w455-68vh",
+					"GHSA-w4g8-mp59-hhc3",
 					"GHSA-w8wr-v893-vjvp",
 					"GHSA-wpwg-r92p-fjjh",
 					"GHSA-xm6h-2993-3ch9"
@@ -1037602,6 +1037688,7 @@
 					"GHSA-r6q2-hw4h-h46w",
 					"GHSA-rgjp-p5j7-w36x",
 					"GHSA-vmf3-w455-68vh",
+					"GHSA-w4g8-mp59-hhc3",
 					"GHSA-w8wr-v893-vjvp",
 					"GHSA-wpwg-r92p-fjjh",
 					"GHSA-xm6h-2993-3ch9"
@@ -1037778,6 +1037865,7 @@
 					"GHSA-r6q2-hw4h-h46w",
 					"GHSA-rgjp-p5j7-w36x",
 					"GHSA-vmf3-w455-68vh",
+					"GHSA-w4g8-mp59-hhc3",
 					"GHSA-w8wr-v893-vjvp",
 					"GHSA-wpwg-r92p-fjjh",
 					"GHSA-xm6h-2993-3ch9"
@@ -1037855,6 +1037943,7 @@
 					"GHSA-r6q2-hw4h-h46w",
 					"GHSA-rgjp-p5j7-w36x",
 					"GHSA-vmf3-w455-68vh",
+					"GHSA-w4g8-mp59-hhc3",
 					"GHSA-w8wr-v893-vjvp",
 					"GHSA-wpwg-r92p-fjjh",
 					"GHSA-xm6h-2993-3ch9"
@@ -1037923,6 +1038012,7 @@
 					"GHSA-r6q2-hw4h-h46w",
 					"GHSA-rgjp-p5j7-w36x",
 					"GHSA-vmf3-w455-68vh",
+					"GHSA-w4g8-mp59-hhc3",
 					"GHSA-w8wr-v893-vjvp",
 					"GHSA-wpwg-r92p-fjjh",
 					"GHSA-xm6h-2993-3ch9"
@@ -1037991,6 +1038081,7 @@
 					"GHSA-r6q2-hw4h-h46w",
 					"GHSA-rgjp-p5j7-w36x",
 					"GHSA-vmf3-w455-68vh",
+					"GHSA-w4g8-mp59-hhc3",
 					"GHSA-w8wr-v893-vjvp",
 					"GHSA-wpwg-r92p-fjjh",
 					"GHSA-xm6h-2993-3ch9"
@@ -1038059,6 +1038150,7 @@
 					"GHSA-r6q2-hw4h-h46w",
 					"GHSA-rgjp-p5j7-w36x",
 					"GHSA-vmf3-w455-68vh",
+					"GHSA-w4g8-mp59-hhc3",
 					"GHSA-w8wr-v893-vjvp",
 					"GHSA-wpwg-r92p-fjjh",
 					"GHSA-xm6h-2993-3ch9"
@@ -1038136,6 +1038228,7 @@
 					"GHSA-r6q2-hw4h-h46w",
 					"GHSA-rgjp-p5j7-w36x",
 					"GHSA-vmf3-w455-68vh",
+					"GHSA-w4g8-mp59-hhc3",
 					"GHSA-w8wr-v893-vjvp",
 					"GHSA-wpwg-r92p-fjjh",
 					"GHSA-xm6h-2993-3ch9"
@@ -1038223,6 +1038316,7 @@
 					"GHSA-r6q2-hw4h-h46w",
 					"GHSA-rgjp-p5j7-w36x",
 					"GHSA-vmf3-w455-68vh",
+					"GHSA-w4g8-mp59-hhc3",
 					"GHSA-w8wr-v893-vjvp",
 					"GHSA-wpwg-r92p-fjjh",
 					"GHSA-xm6h-2993-3ch9"
@@ -1038567,8 +1038661,10 @@
 					"total": 1
 				},
 				"advisories": [
+					"GHSA-25qv-j4h4-x525",
 					"GHSA-37g9-w4hg-h9qr",
 					"GHSA-58qx-3vcg-4xpx",
+					"GHSA-8862-65x6-997w",
 					"GHSA-96hv-2xvq-fx4p",
 					"GHSA-rx28-c24h-x234",
 					"GHSA-w7p6-25gg-jppr"
@@ -1038610,6 +1038706,10 @@
 				"vendoredBy": "vite"
 			}
 		],
+		"dependencyDetails": {
+			"installScripts": 8,
+			"deprecated": 42
+		},
 		"nonVendoredVulnerabilities": {
 			"info": 0,
 			"low": 3,
@@ -1039132,7 +1039232,7 @@
 	},
 	{
 		"date": "2026-12-31",
-		"collectedAt": "2026-12-31T00:48:32.709Z",
+		"collectedAt": "2026-12-31T16:29:40.337Z",
 		"framework": "preact",
 		"packageCount": 47,
 		"core": {
@@ -1039155,6 +1039255,10 @@
 				"high": 0,
 				"critical": 0,
 				"total": 0
+			},
+			"dependencyDetails": {
+				"installScripts": 0,
+				"deprecated": 0
 			}
 		},
 		"bundlers": {
@@ -1039174,14 +1039278,15 @@
 			"info": 0,
 			"low": 26,
 			"moderate": 101,
-			"high": 114,
+			"high": 116,
 			"critical": 7,
-			"total": 248
+			"total": 250
 		},
 		"advisorySeverities": {
 			"GHSA-2328-f5f3-gj25": "high",
 			"GHSA-23c5-xmqv-rm74": "high",
 			"GHSA-23hp-3jrh-7fpw": "critical",
+			"GHSA-25qv-j4h4-x525": "high",
 			"GHSA-26pv-57r2-4g6r": "moderate",
 			"GHSA-2c5r-wgj8-9fr5": "low",
 			"GHSA-2g46-22mc-6gwp": "high",
@@ -1039271,6 +1039376,7 @@
 			"GHSA-844h-fxvq-x544": "moderate",
 			"GHSA-848j-6mx2-7j84": "low",
 			"GHSA-859w-5945-r5v3": "moderate",
+			"GHSA-8862-65x6-997w": "high",
 			"GHSA-898c-q2cr-xwhg": "moderate",
 			"GHSA-8fr3-hfg3-gpgp": "moderate",
 			"GHSA-8hjf-fpv2-qp3w": "high",
@@ -1040776,9 +1040882,11 @@
 					"total": 1
 				},
 				"advisories": [
+					"GHSA-25qv-j4h4-x525",
 					"GHSA-37g9-w4hg-h9qr",
 					"GHSA-3h5v-q93c-6h6q",
 					"GHSA-58qx-3vcg-4xpx",
+					"GHSA-8862-65x6-997w",
 					"GHSA-96hv-2xvq-fx4p",
 					"GHSA-rx28-c24h-x234",
 					"GHSA-w7p6-25gg-jppr"
@@ -1040838,6 +1040946,10 @@
 				"vendoredBy": "vite"
 			}
 		],
+		"dependencyDetails": {
+			"installScripts": 6,
+			"deprecated": 61
+		},
 		"nonVendoredVulnerabilities": {
 			"info": 0,
 			"low": 5,
@@ -1041220,7 +1041332,7 @@
 	},
 	{
 		"date": "2026-12-31",
-		"collectedAt": "2026-12-31T00:47:12.426Z",
+		"collectedAt": "2026-12-31T16:28:46.763Z",
 		"framework": "remix",
 		"packageCount": 96,
 		"core": {
@@ -1041243,6 +1041355,10 @@
 				"high": 0,
 				"critical": 0,
 				"total": 1
+			},
+			"dependencyDetails": {
+				"installScripts": 1,
+				"deprecated": 0
 			}
 		},
 		"bundlers": {
@@ -1041260,15 +1041376,16 @@
 		},
 		"advisories": {
 			"info": 0,
-			"low": 9,
+			"low": 10,
 			"moderate": 38,
-			"high": 50,
+			"high": 52,
 			"critical": 5,
-			"total": 102
+			"total": 105
 		},
 		"advisorySeverities": {
 			"GHSA-23c5-xmqv-rm74": "high",
 			"GHSA-23hp-3jrh-7fpw": "critical",
+			"GHSA-25qv-j4h4-x525": "high",
 			"GHSA-2h56-6pjq-xv8m": "low",
 			"GHSA-2j2x-hqr9-3h42": "moderate",
 			"GHSA-2w69-qvjg-hvjx": "high",
@@ -1041303,6 +1041420,7 @@
 			"GHSA-82x6-q7mm-w9cf": "high",
 			"GHSA-83g3-92jg-28cx": "high",
 			"GHSA-844h-fxvq-x544": "moderate",
+			"GHSA-8862-65x6-997w": "high",
 			"GHSA-8qq5-rm4j-mr97": "high",
 			"GHSA-8x88-c5mf-7j5w": "high",
 			"GHSA-9239-v992-p74f": "high",
@@ -1041360,6 +1041478,7 @@
 			"GHSA-v6wh-96g9-6wx3": "moderate",
 			"GHSA-vmf3-w455-68vh": "moderate",
 			"GHSA-w3gc-668g-rf8f": "high",
+			"GHSA-w4g8-mp59-hhc3": "low",
 			"GHSA-w7jw-789q-3m8p": "critical",
 			"GHSA-w7p6-25gg-jppr": "high",
 			"GHSA-w8wr-v893-vjvp": "moderate",
@@ -1041413,7 +1041532,8 @@
 			],
 			"glob": [
 				"high",
-				"moderate"
+				"moderate",
+				"low"
 			],
 			"launch-editor": [
 				"high",
@@ -1041568,6 +1041688,7 @@
 					"GHSA-v5mp-jgw5-2x6j",
 					"GHSA-v6wh-96g9-6wx3",
 					"GHSA-vmf3-w455-68vh",
+					"GHSA-w4g8-mp59-hhc3",
 					"GHSA-w8wr-v893-vjvp",
 					"GHSA-wpwg-r92p-fjjh",
 					"GHSA-wrjc-x8rr-h8h6",
@@ -1041671,6 +1041792,7 @@
 					"GHSA-v5mp-jgw5-2x6j",
 					"GHSA-v6wh-96g9-6wx3",
 					"GHSA-vmf3-w455-68vh",
+					"GHSA-w4g8-mp59-hhc3",
 					"GHSA-w8wr-v893-vjvp",
 					"GHSA-wpwg-r92p-fjjh",
 					"GHSA-wrjc-x8rr-h8h6",
@@ -1041793,6 +1041915,7 @@
 					"GHSA-v5mp-jgw5-2x6j",
 					"GHSA-v6wh-96g9-6wx3",
 					"GHSA-vmf3-w455-68vh",
+					"GHSA-w4g8-mp59-hhc3",
 					"GHSA-w8wr-v893-vjvp",
 					"GHSA-wpwg-r92p-fjjh",
 					"GHSA-wrjc-x8rr-h8h6",
@@ -1041879,6 +1042002,7 @@
 					"GHSA-v5mp-jgw5-2x6j",
 					"GHSA-v6wh-96g9-6wx3",
 					"GHSA-vmf3-w455-68vh",
+					"GHSA-w4g8-mp59-hhc3",
 					"GHSA-w8wr-v893-vjvp",
 					"GHSA-wpwg-r92p-fjjh",
 					"GHSA-wrjc-x8rr-h8h6",
@@ -1042004,6 +1042128,7 @@
 					"GHSA-v5mp-jgw5-2x6j",
 					"GHSA-v6wh-96g9-6wx3",
 					"GHSA-vmf3-w455-68vh",
+					"GHSA-w4g8-mp59-hhc3",
 					"GHSA-w8wr-v893-vjvp",
 					"GHSA-wpwg-r92p-fjjh",
 					"GHSA-wrjc-x8rr-h8h6",
@@ -1042226,7 +1042351,8 @@
 					"GHSA-7r86-cg39-jmmj",
 					"GHSA-c859-jr93-m5j4",
 					"GHSA-g3hv-75wg-m249",
-					"GHSA-ph72-6qx5-m2gq"
+					"GHSA-ph72-6qx5-m2gq",
+					"GHSA-w4g8-mp59-hhc3"
 				],
 				"vendoredBy": "vite"
 			},
@@ -1042272,7 +1042398,8 @@
 					"GHSA-7r86-cg39-jmmj",
 					"GHSA-c859-jr93-m5j4",
 					"GHSA-g3hv-75wg-m249",
-					"GHSA-ph72-6qx5-m2gq"
+					"GHSA-ph72-6qx5-m2gq",
+					"GHSA-w4g8-mp59-hhc3"
 				],
 				"vendoredBy": "vite"
 			},
@@ -1042360,8 +1042487,10 @@
 					"total": 1
 				},
 				"advisories": [
+					"GHSA-25qv-j4h4-x525",
 					"GHSA-37g9-w4hg-h9qr",
 					"GHSA-58qx-3vcg-4xpx",
+					"GHSA-8862-65x6-997w",
 					"GHSA-96hv-2xvq-fx4p",
 					"GHSA-rx28-c24h-x234",
 					"GHSA-w7p6-25gg-jppr"
@@ -1042467,6 +1042596,10 @@
 				"vendoredBy": "vite"
 			}
 		],
+		"dependencyDetails": {
+			"installScripts": 5,
+			"deprecated": 2
+		},
 		"nonVendoredVulnerabilities": {
 			"info": 0,
 			"low": 2,
@@ -1043053,7 +1043186,7 @@
 	},
 	{
 		"date": "2026-12-31",
-		"collectedAt": "2026-12-31T00:46:37.875Z",
+		"collectedAt": "2026-12-31T16:28:23.840Z",
 		"framework": "solid",
 		"packageCount": 27,
 		"core": {
@@ -1043076,6 +1043209,10 @@
 				"high": 1,
 				"critical": 0,
 				"total": 2
+			},
+			"dependencyDetails": {
+				"installScripts": 1,
+				"deprecated": 0
 			},
 			"nonVendoredVulnerabilities": {
 				"info": 0,
@@ -1043210,11 +1043347,11 @@
 		},
 		"advisories": {
 			"info": 0,
-			"low": 4,
+			"low": 5,
 			"moderate": 12,
 			"high": 22,
 			"critical": 0,
-			"total": 38
+			"total": 39
 		},
 		"advisorySeverities": {
 			"GHSA-25mm-r35j-6hgm": "high",
@@ -1043252,6 +1043389,7 @@
 			"GHSA-qm2x-gh7j-rqqf": "moderate",
 			"GHSA-qv2w-fc3h-pm27": "high",
 			"GHSA-rgjp-p5j7-w36x": "high",
+			"GHSA-w4g8-mp59-hhc3": "low",
 			"GHSA-wp8c-jm64-5g84": "high",
 			"GHSA-wpwg-r92p-fjjh": "high",
 			"GHSA-xm6h-2993-3ch9": "high"
@@ -1043264,7 +1043402,8 @@
 				"moderate"
 			],
 			"glob": [
-				"moderate"
+				"moderate",
+				"low"
 			],
 			"minimatch": [
 				"moderate"
@@ -1043380,6 +1043519,7 @@
 					"GHSA-qm2x-gh7j-rqqf",
 					"GHSA-qv2w-fc3h-pm27",
 					"GHSA-rgjp-p5j7-w36x",
+					"GHSA-w4g8-mp59-hhc3",
 					"GHSA-wpwg-r92p-fjjh",
 					"GHSA-xm6h-2993-3ch9"
 				]
@@ -1043472,6 +1043612,10 @@
 				"advisories": []
 			}
 		],
+		"dependencyDetails": {
+			"installScripts": 2,
+			"deprecated": 0
+		},
 		"nonVendoredVulnerabilities": {
 			"info": 0,
 			"low": 0,
@@ -1043666,12 +1043810,12 @@
 	},
 	{
 		"date": "2026-12-31",
-		"collectedAt": "2026-12-31T00:37:16.612Z",
+		"collectedAt": "2026-12-31T16:21:17.365Z",
 		"framework": "svelte",
 		"packageCount": 48,
 		"core": {
 			"name": "@sveltejs/kit",
-			"version": "3.7.0",
+			"version": "3.7.1",
 			"dependencies": 158,
 			"thirdPartyDependencies": 154,
 			"vulnerabilities": {
@@ -1043689,6 +1043833,10 @@
 				"high": 0,
 				"critical": 0,
 				"total": 1
+			},
+			"dependencyDetails": {
+				"installScripts": 1,
+				"deprecated": 0
 			},
 			"nonVendoredVulnerabilities": {
 				"info": 0,
@@ -1043823,14 +1043971,15 @@
 		},
 		"advisories": {
 			"info": 0,
-			"low": 5,
+			"low": 6,
 			"moderate": 14,
-			"high": 28,
+			"high": 30,
 			"critical": 1,
-			"total": 48
+			"total": 51
 		},
 		"advisorySeverities": {
 			"GHSA-25mm-r35j-6hgm": "high",
+			"GHSA-25qv-j4h4-x525": "high",
 			"GHSA-2h56-6pjq-xv8m": "low",
 			"GHSA-343g-5v7x-x325": "high",
 			"GHSA-3g3m-2fjr-6pw4": "moderate",
@@ -1043847,6 +1043996,7 @@
 			"GHSA-7rv5-mrxv-xcr9": "high",
 			"GHSA-8282-h5g3-523j": "moderate",
 			"GHSA-844h-fxvq-x544": "moderate",
+			"GHSA-8862-65x6-997w": "high",
 			"GHSA-9239-v992-p74f": "high",
 			"GHSA-97r2-qh9m-474h": "high",
 			"GHSA-98v3-7xjr-fg83": "high",
@@ -1043873,6 +1044023,7 @@
 			"GHSA-qv2w-fc3h-pm27": "high",
 			"GHSA-rgjp-p5j7-w36x": "high",
 			"GHSA-rx28-c24h-x234": "high",
+			"GHSA-w4g8-mp59-hhc3": "low",
 			"GHSA-w7p6-25gg-jppr": "high",
 			"GHSA-wp8c-jm64-5g84": "high",
 			"GHSA-wp97-x4hv-qvhp": "high",
@@ -1043908,7 +1044059,8 @@
 				"high"
 			],
 			"glob": [
-				"moderate"
+				"moderate",
+				"low"
 			],
 			"miniflare": [
 				"high"
@@ -1043971,6 +1044123,7 @@
 					"GHSA-jp82-f5mq-hwhp",
 					"GHSA-p6vx-979v-rg4c",
 					"GHSA-ph72-6qx5-m2gq",
+					"GHSA-w4g8-mp59-hhc3",
 					"GHSA-wp8c-jm64-5g84",
 					"GHSA-wp97-x4hv-qvhp"
 				]
@@ -1043987,6 +1044140,8 @@
 					"total": 9
 				},
 				"advisories": [
+					"GHSA-25qv-j4h4-x525",
+					"GHSA-8862-65x6-997w",
 					"GHSA-rx28-c24h-x234",
 					"GHSA-w7p6-25gg-jppr"
 				]
@@ -1044036,6 +1044191,7 @@
 					"GHSA-qm2x-gh7j-rqqf",
 					"GHSA-qv2w-fc3h-pm27",
 					"GHSA-rgjp-p5j7-w36x",
+					"GHSA-w4g8-mp59-hhc3",
 					"GHSA-wpwg-r92p-fjjh",
 					"GHSA-xm6h-2993-3ch9"
 				]
@@ -1044200,6 +1044356,10 @@
 				"advisories": []
 			}
 		],
+		"dependencyDetails": {
+			"installScripts": 5,
+			"deprecated": 7
+		},
 		"nonVendoredVulnerabilities": {
 			"info": 0,
 			"low": 1,
@@ -1044342,13 +1044502,13 @@
 		"packages": {
 			"@sveltejs/acorn-typescript": "1.0.13",
 			"@sveltejs/adapter-auto": "10.0.0",
-			"@sveltejs/adapter-bun": "1.0.4",
+			"@sveltejs/adapter-bun": "1.1.0",
 			"@sveltejs/adapter-cloudflare": "10.1.0",
 			"@sveltejs/adapter-netlify": "7.1.2",
-			"@sveltejs/adapter-node": "6.0.8",
-			"@sveltejs/adapter-server": "0.2.1",
-			"@sveltejs/adapter-static": "4.0.2",
-			"@sveltejs/adapter-vercel": "7.0.5",
+			"@sveltejs/adapter-node": "6.0.9",
+			"@sveltejs/adapter-server": "0.3.0",
+			"@sveltejs/adapter-static": "4.0.3",
+			"@sveltejs/adapter-vercel": "7.0.6",
 			"@sveltejs/app-utils": "1.0.0-next.0",
 			"@sveltejs/aria-query": "1.0.0",
 			"@sveltejs/enhanced-img": "1.0.2",
@@ -1044356,7 +1044516,7 @@
 			"@sveltejs/gateau": "0.0.2",
 			"@sveltejs/gestures": "0.0.1",
 			"@sveltejs/gl": "0.0.37",
-			"@sveltejs/kit": "3.7.0",
+			"@sveltejs/kit": "3.7.1",
 			"@sveltejs/load-config": "0.2.4",
 			"@sveltejs/mcp": "0.1.31",
 			"@sveltejs/message-box": "1.1.5",
@@ -1044366,7 +1044526,7 @@
 			"@sveltejs/pi": "0.1.0",
 			"@sveltejs/repl": "0.6.0",
 			"@sveltejs/snowpack-config": "1.0.0-next.0",
-			"@sveltejs/sv-utils": "1.3.0",
+			"@sveltejs/sv-utils": "1.3.1",
 			"@sveltejs/svelte-json-tree": "2.2.1",
 			"@sveltejs/svelte-preview-install": "0.0.1",
 			"@sveltejs/svelte-repl": "0.4.1",
@@ -1044377,9 +1044537,9 @@
 			"@sveltejs/vite-devtools-svelte": "0.11.1",
 			"@sveltejs/vite-plugin-svelte": "7.4.0",
 			"@sveltejs/vite-plugin-svelte-inspector": "5.0.2",
-			"eslint-plugin-svelte": "3.24.1",
+			"eslint-plugin-svelte": "3.25.0",
 			"prettier-plugin-svelte": "4.2.0",
-			"sv": "1.12.1",
+			"sv": "1.13.0",
 			"svelte": "5.64.0",
 			"svelte-check": "4.8.2",
 			"svelte-eslint-parser": "1.13.0",
@@ -1044392,13 +1044552,13 @@
 		"published": {
 			"@sveltejs/acorn-typescript": "2026-08-13",
 			"@sveltejs/adapter-auto": "2026-12-08",
-			"@sveltejs/adapter-bun": "2026-12-22",
+			"@sveltejs/adapter-bun": "2026-12-31",
 			"@sveltejs/adapter-cloudflare": "2026-12-22",
 			"@sveltejs/adapter-netlify": "2026-12-22",
-			"@sveltejs/adapter-node": "2026-12-22",
-			"@sveltejs/adapter-server": "2026-12-22",
-			"@sveltejs/adapter-static": "2026-12-22",
-			"@sveltejs/adapter-vercel": "2026-11-18",
+			"@sveltejs/adapter-node": "2026-12-31",
+			"@sveltejs/adapter-server": "2026-12-31",
+			"@sveltejs/adapter-static": "2026-12-31",
+			"@sveltejs/adapter-vercel": "2026-12-31",
 			"@sveltejs/app-utils": "2020-12-02",
 			"@sveltejs/aria-query": "2026-12-18",
 			"@sveltejs/enhanced-img": "2026-12-22",
@@ -1044406,7 +1044566,7 @@
 			"@sveltejs/gateau": "2019-09-24",
 			"@sveltejs/gestures": "2019-03-05",
 			"@sveltejs/gl": "2020-02-18",
-			"@sveltejs/kit": "2026-12-22",
+			"@sveltejs/kit": "2026-12-31",
 			"@sveltejs/load-config": "2026-12-11",
 			"@sveltejs/mcp": "2026-11-17",
 			"@sveltejs/message-box": "2026-12-17",
@@ -1044416,7 +1044576,7 @@
 			"@sveltejs/pi": "2026-11-03",
 			"@sveltejs/repl": "2023-08-22",
 			"@sveltejs/snowpack-config": "2020-12-02",
-			"@sveltejs/sv-utils": "2026-12-17",
+			"@sveltejs/sv-utils": "2026-12-31",
 			"@sveltejs/svelte-json-tree": "2024-12-10",
 			"@sveltejs/svelte-preview-install": "2026-05-20",
 			"@sveltejs/svelte-repl": "2021-12-02",
@@ -1044427,9 +1044587,9 @@
 			"@sveltejs/vite-devtools-svelte": "2026-11-24",
 			"@sveltejs/vite-plugin-svelte": "2026-12-21",
 			"@sveltejs/vite-plugin-svelte-inspector": "2026-01-06",
-			"eslint-plugin-svelte": "2026-11-07",
+			"eslint-plugin-svelte": "2026-12-31",
 			"prettier-plugin-svelte": "2026-11-17",
-			"sv": "2026-12-21",
+			"sv": "2026-12-31",
 			"svelte": "2026-12-30",
 			"svelte-check": "2026-12-21",
 			"svelte-eslint-parser": "2026-11-28",
@@ -1044442,7 +1044602,7 @@
 	},
 	{
 		"date": "2026-12-31",
-		"collectedAt": "2026-12-31T00:45:38.725Z",
+		"collectedAt": "2026-12-31T16:27:29.107Z",
 		"framework": "tanstack-start",
 		"packageCount": 81,
 		"core": {
@@ -1044465,6 +1044625,10 @@
 				"high": 0,
 				"critical": 0,
 				"total": 0
+			},
+			"dependencyDetails": {
+				"installScripts": 0,
+				"deprecated": 0
 			}
 		},
 		"peers": {
@@ -1044486,17 +1044650,18 @@
 		},
 		"advisories": {
 			"info": 0,
-			"low": 15,
+			"low": 16,
 			"moderate": 68,
-			"high": 73,
+			"high": 75,
 			"critical": 4,
-			"total": 160
+			"total": 163
 		},
 		"advisorySeverities": {
 			"GHSA-22cc-p3c6-wpvm": "high",
 			"GHSA-23c5-xmqv-rm74": "high",
 			"GHSA-23hp-3jrh-7fpw": "critical",
 			"GHSA-25mm-r35j-6hgm": "high",
+			"GHSA-25qv-j4h4-x525": "high",
 			"GHSA-2883-xcg3-v3hh": "high",
 			"GHSA-2h56-6pjq-xv8m": "low",
 			"GHSA-2m5v-pch6-74hx": "high",
@@ -1044551,6 +1044716,7 @@
 			"GHSA-83g3-92jg-28cx": "high",
 			"GHSA-844h-fxvq-x544": "moderate",
 			"GHSA-859w-5945-r5v3": "moderate",
+			"GHSA-8862-65x6-997w": "high",
 			"GHSA-8jhw-289h-jh2g": "moderate",
 			"GHSA-8qq5-rm4j-mr97": "high",
 			"GHSA-8x88-c5mf-7j5w": "high",
@@ -1044642,6 +1044808,7 @@
 			"GHSA-vrm6-8vpv-qv8q": "high",
 			"GHSA-vxpw-j846-p89q": "high",
 			"GHSA-w3gc-668g-rf8f": "high",
+			"GHSA-w4g8-mp59-hhc3": "low",
 			"GHSA-w7jw-789q-3m8p": "critical",
 			"GHSA-w7p6-25gg-jppr": "high",
 			"GHSA-w8wr-v893-vjvp": "moderate",
@@ -1044739,7 +1044906,8 @@
 				"critical"
 			],
 			"glob": [
-				"moderate"
+				"moderate",
+				"low"
 			],
 			"h3": [
 				"high",
@@ -1044910,6 +1045078,7 @@
 					"GHSA-r6q2-hw4h-h46w",
 					"GHSA-rgjp-p5j7-w36x",
 					"GHSA-vmf3-w455-68vh",
+					"GHSA-w4g8-mp59-hhc3",
 					"GHSA-w8wr-v893-vjvp",
 					"GHSA-wpwg-r92p-fjjh",
 					"GHSA-xm6h-2993-3ch9"
@@ -1045107,6 +1045276,7 @@
 					"GHSA-r6q2-hw4h-h46w",
 					"GHSA-rgjp-p5j7-w36x",
 					"GHSA-vmf3-w455-68vh",
+					"GHSA-w4g8-mp59-hhc3",
 					"GHSA-w8wr-v893-vjvp",
 					"GHSA-wpwg-r92p-fjjh",
 					"GHSA-wr4h-v87w-p3r7",
@@ -1045197,6 +1045367,7 @@
 					"GHSA-r6q2-hw4h-h46w",
 					"GHSA-rgjp-p5j7-w36x",
 					"GHSA-vmf3-w455-68vh",
+					"GHSA-w4g8-mp59-hhc3",
 					"GHSA-w8wr-v893-vjvp",
 					"GHSA-wp8c-jm64-5g84",
 					"GHSA-wpwg-r92p-fjjh",
@@ -1045287,6 +1045458,7 @@
 					"GHSA-r6q2-hw4h-h46w",
 					"GHSA-rgjp-p5j7-w36x",
 					"GHSA-vmf3-w455-68vh",
+					"GHSA-w4g8-mp59-hhc3",
 					"GHSA-w8wr-v893-vjvp",
 					"GHSA-wp8c-jm64-5g84",
 					"GHSA-wpwg-r92p-fjjh",
@@ -1045362,6 +1045534,7 @@
 					"GHSA-r6q2-hw4h-h46w",
 					"GHSA-rgjp-p5j7-w36x",
 					"GHSA-vmf3-w455-68vh",
+					"GHSA-w4g8-mp59-hhc3",
 					"GHSA-w8wr-v893-vjvp",
 					"GHSA-wpwg-r92p-fjjh",
 					"GHSA-wr4h-v87w-p3r7",
@@ -1045452,6 +1045625,7 @@
 					"GHSA-r6q2-hw4h-h46w",
 					"GHSA-rgjp-p5j7-w36x",
 					"GHSA-vmf3-w455-68vh",
+					"GHSA-w4g8-mp59-hhc3",
 					"GHSA-w8wr-v893-vjvp",
 					"GHSA-wp8c-jm64-5g84",
 					"GHSA-wpwg-r92p-fjjh",
@@ -1045542,6 +1045716,7 @@
 					"GHSA-r6q2-hw4h-h46w",
 					"GHSA-rgjp-p5j7-w36x",
 					"GHSA-vmf3-w455-68vh",
+					"GHSA-w4g8-mp59-hhc3",
 					"GHSA-w8wr-v893-vjvp",
 					"GHSA-wp8c-jm64-5g84",
 					"GHSA-wpwg-r92p-fjjh",
@@ -1045617,6 +1045792,7 @@
 					"GHSA-r6q2-hw4h-h46w",
 					"GHSA-rgjp-p5j7-w36x",
 					"GHSA-vmf3-w455-68vh",
+					"GHSA-w4g8-mp59-hhc3",
 					"GHSA-w8wr-v893-vjvp",
 					"GHSA-wpwg-r92p-fjjh",
 					"GHSA-wr4h-v87w-p3r7",
@@ -1045707,6 +1045883,7 @@
 					"GHSA-r6q2-hw4h-h46w",
 					"GHSA-rgjp-p5j7-w36x",
 					"GHSA-vmf3-w455-68vh",
+					"GHSA-w4g8-mp59-hhc3",
 					"GHSA-w8wr-v893-vjvp",
 					"GHSA-wp8c-jm64-5g84",
 					"GHSA-wpwg-r92p-fjjh",
@@ -1045782,6 +1045959,7 @@
 					"GHSA-r6q2-hw4h-h46w",
 					"GHSA-rgjp-p5j7-w36x",
 					"GHSA-vmf3-w455-68vh",
+					"GHSA-w4g8-mp59-hhc3",
 					"GHSA-w8wr-v893-vjvp",
 					"GHSA-wpwg-r92p-fjjh",
 					"GHSA-wr4h-v87w-p3r7",
@@ -1045854,6 +1046032,7 @@
 					"GHSA-r6q2-hw4h-h46w",
 					"GHSA-rgjp-p5j7-w36x",
 					"GHSA-vmf3-w455-68vh",
+					"GHSA-w4g8-mp59-hhc3",
 					"GHSA-w8wr-v893-vjvp",
 					"GHSA-wpwg-r92p-fjjh",
 					"GHSA-wr4h-v87w-p3r7",
@@ -1045944,6 +1046123,7 @@
 					"GHSA-r6q2-hw4h-h46w",
 					"GHSA-rgjp-p5j7-w36x",
 					"GHSA-vmf3-w455-68vh",
+					"GHSA-w4g8-mp59-hhc3",
 					"GHSA-w8wr-v893-vjvp",
 					"GHSA-wp8c-jm64-5g84",
 					"GHSA-wpwg-r92p-fjjh",
@@ -1046059,6 +1046239,7 @@
 					"GHSA-r6q2-hw4h-h46w",
 					"GHSA-rgjp-p5j7-w36x",
 					"GHSA-vmf3-w455-68vh",
+					"GHSA-w4g8-mp59-hhc3",
 					"GHSA-w8wr-v893-vjvp",
 					"GHSA-wpwg-r92p-fjjh",
 					"GHSA-wr4h-v87w-p3r7",
@@ -1046131,6 +1046312,7 @@
 					"GHSA-r6q2-hw4h-h46w",
 					"GHSA-rgjp-p5j7-w36x",
 					"GHSA-vmf3-w455-68vh",
+					"GHSA-w4g8-mp59-hhc3",
 					"GHSA-w8wr-v893-vjvp",
 					"GHSA-wpwg-r92p-fjjh",
 					"GHSA-wr4h-v87w-p3r7",
@@ -1046425,9 +1046607,11 @@
 					"total": 1
 				},
 				"advisories": [
+					"GHSA-25qv-j4h4-x525",
 					"GHSA-37g9-w4hg-h9qr",
 					"GHSA-3h5v-q93c-6h6q",
 					"GHSA-58qx-3vcg-4xpx",
+					"GHSA-8862-65x6-997w",
 					"GHSA-96hv-2xvq-fx4p",
 					"GHSA-rx28-c24h-x234",
 					"GHSA-w7p6-25gg-jppr"
@@ -1046504,6 +1046688,10 @@
 				"vendoredBy": "vite"
 			}
 		],
+		"dependencyDetails": {
+			"installScripts": 9,
+			"deprecated": 12
+		},
 		"nonVendoredVulnerabilities": {
 			"info": 0,
 			"low": 1,
@@ -1047242,7 +1047430,7 @@
 	},
 	{
 		"date": "2026-12-31",
-		"collectedAt": "2026-12-31T00:50:23.230Z",
+		"collectedAt": "2026-12-31T16:31:21.381Z",
 		"framework": "vite",
 		"packageCount": 24,
 		"core": {
@@ -1047265,6 +1047453,10 @@
 				"high": 0,
 				"critical": 0,
 				"total": 1
+			},
+			"dependencyDetails": {
+				"installScripts": 1,
+				"deprecated": 0
 			},
 			"nonVendoredVulnerabilities": {
 				"info": 0,
@@ -1047649,6 +1047841,10 @@
 				"advisories": []
 			}
 		],
+		"dependencyDetails": {
+			"installScripts": 3,
+			"deprecated": 0
+		},
 		"nonVendoredVulnerabilities": {
 			"info": 0,
 			"low": 0,

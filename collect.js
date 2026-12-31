@@ -456,10 +456,13 @@ async function audit(packages, date, { peers = false, force = false } = {}) {
 				}
 			}
 		}
-		report.installed = new Map(entries.map(p => {
+		let installedKey = p => {
 			let parent = (p.os || p.cpu) && platformParent.get(p.name);
-			return [parent ? `platform builds of ${parent}` : `${p.name}@${p.version}`, p.name];
-		}));
+			return parent ? `platform builds of ${parent}` : `${p.name}@${p.version}`;
+		};
+		report.installed = new Map(entries.map(p => [installedKey(p), p.name]));
+		report.installScripts = new Set(entries.filter(p => p.hasInstallScript).map(installedKey)).size;
+		report.deprecated = new Set(entries.filter(p => p.deprecated).map(installedKey)).size;
 
 		// Reverse dependency edges, for linking vendored vulnerabilities up to direct dependencies; required peers count when satisfied.
 		report.lock = lock.packages;
@@ -507,6 +510,9 @@ async function save() {
 	await writeFile(DATA_FILE, JSON.stringify(snapshots, null, "\t") + "\n");
 	await writeFile(ADVISORIES_FILE, JSON.stringify(Object.fromEntries(Object.entries(published).sort()), null, "\t") + "\n");
 }
+
+// Counts only what npm installs, since bundled copies never run install scripts or show deprecation notices.
+const getDependencyDetails = ({ installScripts, deprecated }) => ({ installScripts, deprecated });
 
 const advisoryId = url => url?.match(/GHSA(-[a-z0-9]{4}){3}$/)?.[0];
 
@@ -653,7 +659,7 @@ for (let framework of selected) {
 				}
 				await fetchPublishedDates(coreReport);
 				let { dependencies, thirdPartyDependencies, vulnerabilities, advisories, vulnerablePackages } = summarize(coreReport, date, owned, bundled.vendoredUnder);
-				snapshot.core = { name: core[0], version: core[1], dependencies, thirdPartyDependencies, vulnerabilities, advisories, ...(peersSkipped && { peersSkipped }) };
+				snapshot.core = { name: core[0], version: core[1], dependencies, thirdPartyDependencies, vulnerabilities, advisories, dependencyDetails: getDependencyDetails(plainCore), ...(peersSkipped && { peersSkipped }) };
 				if (bundled.aliases.length) {
 					await fetchPublishedDates(plainCore);
 					snapshot.core.nonVendoredVulnerabilities = summarize(plainCore, date, owned).vulnerabilities;
@@ -690,6 +696,7 @@ for (let framework of selected) {
 			linkBundledPeers(report, vendored, aliasOf);
 			await fetchPublishedDates(report);
 			Object.assign(snapshot, summarize(report, date, owned, vendoredUnder));
+			snapshot.dependencyDetails = getDependencyDetails(plain);
 			for (let p of snapshot.vulnerablePackages) {
 				if (vendoredBy.has(p.name)) {
 					p.vendoredBy = vendoredBy.get(p.name);
