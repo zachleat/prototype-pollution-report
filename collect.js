@@ -535,6 +535,9 @@ async function fetchPublishedDates(report) {
 	});
 }
 
+// Vulnerable packages the plain audit doesn't list at all, with the bundlers they come from where known.
+const getMissing = (flagged, plainFlagged) => [...flagged.values()].filter(({ name }) => !plainFlagged.has(name)).sort((a, b) => a.name.localeCompare(b.name));
+
 // Rebuilds `npm audit`'s counts using only advisories public before the date, propagating through `via` dependency chains.
 function summarize(report, date, owned, vendoredUnder = new Map()) {
 	let cutoff = date === today ? Infinity : new Date(date).getTime();
@@ -553,11 +556,28 @@ function summarize(report, date, owned, vendoredUnder = new Map()) {
 			}
 		}
 	};
+	let flaggedUnder = new Map();
 	for (let [parent, copies] of vendoredUnder) {
 		// Only a flagged bundled copy counts, since the same name can be vulnerable at another version elsewhere in the tree.
 		let via = [...new Set([...copies].filter(([alias, name]) => vulns[name]?.nodes?.includes(`node_modules/${alias}`)).map(([, name]) => name))];
 		if (via.length) {
 			link(parent, via);
+			flaggedUnder.set(parent, via);
+		}
+	}
+	// Each bundler accounts for its flagged copies, itself, and everything flagged through it.
+	let bundlersOf = new Map();
+	for (let [parent, copies] of flaggedUnder) {
+		let affected = new Set([parent]);
+		for (let name of affected) {
+			for (let vuln of Object.values(vulns)) {
+				if (vuln.via.includes(name)) {
+					affected.add(vuln.name);
+				}
+			}
+		}
+		for (let name of new Set([...affected, ...copies])) {
+			bundlersOf.set(name, [...(bundlersOf.get(name) || []), parent]);
 		}
 	}
 	let rank = new Map();
@@ -612,6 +632,7 @@ function summarize(report, date, owned, vendoredUnder = new Map()) {
 	}
 
 	return {
+		flagged: new Map([...rank.keys()].map(name => [name, { name, severity: severityOf(name), ...(bundlersOf.has(name) && { bundlers: bundlersOf.get(name) }) }])),
 		dependencies: report.installed.size,
 		thirdPartyDependencies: [...report.installed.values()].filter(name => !owned.has(name)).length,
 		vulnerabilities: count([...rank.keys()].map(severityOf)),
@@ -658,11 +679,13 @@ for (let framework of selected) {
 					linkBundledPeers(coreReport, bundled.vendored, bundled.aliasOf);
 				}
 				await fetchPublishedDates(coreReport);
-				let { dependencies, thirdPartyDependencies, vulnerabilities, advisories, vulnerablePackages } = summarize(coreReport, date, owned, bundled.vendoredUnder);
+				let { flagged, dependencies, thirdPartyDependencies, vulnerabilities, advisories, vulnerablePackages } = summarize(coreReport, date, owned, bundled.vendoredUnder);
 				snapshot.core = { name: core[0], version: core[1], dependencies, thirdPartyDependencies, vulnerabilities, advisories, dependencyDetails: getDependencyDetails(plainCore), ...(peersSkipped && { peersSkipped }) };
 				if (bundled.aliases.length) {
 					await fetchPublishedDates(plainCore);
-					snapshot.core.nonVendoredVulnerabilities = summarize(plainCore, date, owned).vulnerabilities;
+					let plainSummary = summarize(plainCore, date, owned);
+					snapshot.core.nonVendoredVulnerabilities = plainSummary.vulnerabilities;
+					snapshot.core.missingFromAudit = getMissing(flagged, plainSummary.flagged);
 					snapshot.core.vendored = bundled.vendored;
 					snapshot.core.vendoredAffected = flaggedCopies(coreReport, vulnerablePackages, bundled.vendored, bundled.aliasOf);
 				}
@@ -695,7 +718,8 @@ for (let framework of selected) {
 			let report = aliases.length ? await audit([...packages, ...peers, ...bundlers, ...aliases], date) : plain;
 			linkBundledPeers(report, vendored, aliasOf);
 			await fetchPublishedDates(report);
-			Object.assign(snapshot, summarize(report, date, owned, vendoredUnder));
+			let { flagged, ...summary } = summarize(report, date, owned, vendoredUnder);
+			Object.assign(snapshot, summary);
 			snapshot.dependencyDetails = getDependencyDetails(plain);
 			for (let p of snapshot.vulnerablePackages) {
 				if (vendoredBy.has(p.name)) {
@@ -704,7 +728,9 @@ for (let framework of selected) {
 			}
 			if (aliases.length) {
 				await fetchPublishedDates(plain);
-				snapshot.nonVendoredVulnerabilities = summarize(plain, date, owned).vulnerabilities;
+				let plainSummary = summarize(plain, date, owned);
+				snapshot.nonVendoredVulnerabilities = plainSummary.vulnerabilities;
+				snapshot.missingFromAudit = getMissing(flagged, plainSummary.flagged);
 				snapshot.vendored = vendored;
 				snapshot.vendoredUsers = users;
 				snapshot.vendoredAffected = flaggedCopies(report, snapshot.vulnerablePackages, vendored, aliasOf);

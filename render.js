@@ -595,6 +595,8 @@ header, hgroup, figcaption { display: flex; flex-direction: column; gap: 0.5em; 
 header { margin-block-end: 2em; }
 hgroup { margin: 0; }
 section { margin: 0 0 2em; }
+/* The sticky nav stays above hovered charts. */
+header.demo-nav { z-index: 3; }
 /* Anchor targets clear the sticky nav. */
 [id] { scroll-margin-block-start: 4em; }
 .toc { font-size: 0.875em; margin-block-end: 2em; }
