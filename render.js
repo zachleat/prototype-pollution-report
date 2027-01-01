@@ -583,14 +583,28 @@ for (let { f, s } of latest) {
 	}
 }
 let totalAffected = uses => uses.reduce((sum, { affected }) => sum + affected, 0);
+let unknownPill = `<span class="badge unknown" role="img" aria-label="Not collected yet" title="Not collected yet">?</span>`;
+let frameworkHeadings = `<tr>${latest.map(({ f }) => `<th class="cause" title="${esc(f.name)}"><svg class="icon" role="img" aria-label="${esc(f.name)}" style="fill:var(--series-${f.slot})"><use href="#icon-${f.id}"/></svg></th>`).join("")}</tr>`;
+let installedNames = new Map(Object.entries(dependencies).map(([id, { dependencies, others }]) => [id, new Set([...Object.keys(dependencies), ...others])]));
+let uncounted = (f, name) => {
+	let names = installedNames.get(f.id);
+	return !names ? unknownPill : names.has(name) ? `<span class="badge zero" title="${esc(f.name)}: installed, not a cause">0</span>` : `<span class="absent" title="${esc(f.name)}: not installed">–</span>`;
+};
 // Snapshots from before root causes were collected don't have any, so the section waits for data.
 let rootCauseRows = [...causes]
 	.sort(([a, x], [b, y]) => y.length - x.length || totalAffected(y) - totalAffected(x) || a.localeCompare(b))
 	.slice(0, TOP_CAUSES)
 	.map(([name, uses]) => `<tr>
 		<th scope="row"><a href="https://www.npmjs.com/package/${esc(name)}">${esc(name)}</a></th>
-		<td class="n strong">${num(totalAffected(uses))}</td>
-		<td><ul class="causes">${uses.sort((a, b) => b.affected - a.affected).map(({ f, severity, affected }) => `<li>${icon(f)}${esc(f.name)} <span class="badge ${severity}" role="img" aria-label="${num(affected)} affected, ${severity}" title="${num(affected)} affected, ${severity}">${num(affected)}</span></li>`).join("")}</ul></td>
+		<td class="n strong">${num(uses.length)}</td>
+		<td class="n">${num(totalAffected(uses))}</td>
+		${latest.map(({ f: framework, s }) => {
+			if (!s.rootCauses) {
+				return `<td class="cause">${unknownPill}</td>`;
+			}
+			let use = uses.find(({ f }) => f === framework);
+			return `<td class="cause">${use ? `<span class="badge ${use.severity}" role="img" aria-label="${num(use.affected)} affected, ${use.severity}" title="${esc(framework.name)}: ${num(use.affected)} affected, ${use.severity}">${num(use.affected)}</span>` : uncounted(framework, name)}</td>`;
+		}).join("")}
 	</tr>`).join("");
 let rootCauses = rootCauseRows && `<section class="card" id="causes">
 	<hgroup>
@@ -599,66 +613,75 @@ let rootCauses = rootCauseRows && `<section class="card" id="causes">
 	</hgroup>
 	<div class="stack">
 		<div class="scroll"><table class="scoreboard compact">
-			<thead><tr>
-				<th>${kindIcon("dependency")}Dependency</th>
-				<th class="n">${kindIcon("vulnerability")}Vulnerabilities</th>
-				<th>Frameworks affected<br>${SEVERITIES.map(sev => `<span class="badge ${sev} key">${sev}</span>`).join(" ")}</th>
-			</tr></thead>
+			<thead>
+				<tr>
+					<th rowspan="2">${kindIcon("dependency")}Dependency</th>
+					<th rowspan="2" class="n">Frameworks<br>affected</th>
+					<th rowspan="2" class="n">Total<br>Vulnerabilities</th>
+					<th colspan="${latest.length}" class="cause">${kindIcon("vulnerability")}Vulnerabilities in each framework ${SEVERITIES.map(sev => `<span class="badge ${sev} key">${sev}</span>`).join(" ")}</th>
+				</tr>
+				${frameworkHeadings}
+			</thead>
 			<tbody>${rootCauseRows}</tbody>
 		</table></div>
-		<p class="footnote">Root causes are packages with their own advisories. Each count is the vulnerable packages it’s behind in that ecosystem, including itself, colored by its worst advisory there. One vulnerable package can have several causes, so counts overlap.</p>
+		<p class="footnote">Root causes are packages with their own advisories. Each count is the vulnerable packages it’s behind in that ecosystem, including itself, colored by its worst advisory there. One vulnerable package can have several causes, so counts overlap. A 0 means the dependency is installed without being a cause, and a – means it isn’t installed.</p>
 	</div>
 </section>
 
 `;
 
-const TOP_SHARED = 10;
-// A framework with more packages than this shows a count, with the names in its tooltip.
-const MAX_LISTED = 2;
-let installedIn = latest.filter(({ f }) => dependencies[f.id]).sort((a, b) => a.f.slot - b.f.slot);
-// Only counts official packages that depend on it directly, since nearly every tree installs the same transitive helpers.
+const TOP_SHARED = 20;
+// The nearest official packages above a dependency, following its users up the tree by name.
+let installedBy = ({ f, s }, name) => {
+	let tree = dependencies[f.id].dependencies;
+	let official = new Set();
+	let seen = new Set([name]);
+	for (let current of seen) {
+		for (let user of tree[current]?.users || []) {
+			if (s.packages[user]) {
+				official.add(user);
+			} else {
+				seen.add(user);
+			}
+		}
+	}
+	return [...official].sort();
+};
 let shared = new Map();
-for (let { f, s } of installedIn) {
-	let { dependencies: tree, severities, vulnerable } = dependencies[f.id];
-	for (let [name, { versions, users }] of Object.entries(tree)) {
-		let entry = shared.get(name) || { uses: [], versions: new Set() };
-		entry.uses.push({ f, packages: users.map(name => ({ name, counts: s.vulnerablePackages.find(p => p.name === name && !p.vendoredBy)?.vulnerabilities, names: vulnerable && (vulnerable[name] || []).map(dep => [dep, severities[dep]]) })) });
-		versions.forEach(v => entry.versions.add(v));
+for (let { f, s } of latest) {
+	for (let name of Object.keys(dependencies[f.id]?.dependencies || {})) {
+		let entry = shared.get(name) || { frameworks: 0, uses: new Map(), official: new Set() };
+		let official = installedBy({ f, s }, name);
+		entry.frameworks += official.length ? 1 : 0;
+		entry.uses.set(f.id, official);
+		official.forEach(user => entry.official.add(user));
 		shared.set(name, entry);
 	}
 }
-let packageTotal = ({ uses }) => uses.reduce((sum, { packages }) => sum + packages.length, 0);
-// Each vulnerable package name counts once, at its worst severity; older data has no names to combine.
-let uniqueCounts = packages => {
-	if (packages.some(p => !p.names)) {
-		return null;
+let unknownText = `<span class="muted" title="Not collected yet">?</span>`;
+const MAX_NAMES = 10;
+let usedBy = ({ uses }) => latest.map(({ f }) => {
+	if (!dependencies[f.id]) {
+		return `<td class="cause">${unknownText}</td>`;
 	}
-	let worst = new Map();
-	for (let [name, severity] of packages.flatMap(p => p.names)) {
-		if (!worst.has(name) || SEVERITIES.indexOf(severity) < SEVERITIES.indexOf(worst.get(name))) {
-			worst.set(name, severity);
-		}
+	let official = uses.get(f.id);
+	if (!official) {
+		return `<td class="cause"><span class="absent" title="${esc(f.name)}: not installed">–</span></td>`;
 	}
-	return { ...Object.fromEntries(SEVERITIES.map(sev => [sev, [...worst.values()].filter(severity => severity === sev).length])), total: worst.size };
-};
-let unknownPill = `<span class="badge unknown" role="img" aria-label="Not collected yet" title="Not collected yet">?</span>`;
-let auditPills = counts => counts ? ` ${severityCounts(counts)}` : "";
-let usedBy = ({ f, packages }) => {
-	if (packages.length <= MAX_LISTED) {
-		return packages.map(({ name, counts }) => `<li>${icon(f)}<code>${esc(name)}</code>${auditPills(counts)}</li>`).join("");
+	if (!official.length) {
+		return `<td class="cause"><span class="muted" title="${esc(f.name)}: installed, but not through an official package">0</span></td>`;
 	}
-	return `<li title="${esc(packages.map(({ name, counts }) => `${name} (${num(counts?.total ?? 0)})`).join(", "))}">${icon(f)}${esc(f.name)} <code class="muted">×${num(packages.length)}</code>${packages.some(p => !p.names) ? ` ${unknownPill}` : auditPills(uniqueCounts(packages))}</li>`;
-};
+	let more = official.length - MAX_NAMES;
+	return `<td class="cause"><span title="${esc(`${f.name}: ${official.slice(0, MAX_NAMES).join(", ")}${more > 0 ? `, and ${num(more)} more` : ""}`)}">${num(official.length)}</span></td>`;
+}).join("");
 let sharedRows = [...shared]
-	.sort(([a, x], [b, y]) => y.uses.length - x.uses.length || packageTotal(y) - packageTotal(x) || a.localeCompare(b))
+	.sort(([a, x], [b, y]) => y.frameworks - x.frameworks || y.official.size - x.official.size || a.localeCompare(b))
 	.slice(0, TOP_SHARED)
-	.map(([name, entry]) => ({ name, entry, unique: uniqueCounts(entry.uses.flatMap(({ packages }) => packages)) }))
-	.map(({ name, entry, unique }) => `<tr>
-		<th scope="row"><a href="https://www.npmjs.com/package/${esc(name)}"><code>${esc(name)}</code></a></th>
-		<td class="n strong">${num(packageTotal(entry))}</td>
-		<td class="n">${num(entry.versions.size)}</td>
-		<td class="n strong">${unique ? `<span class="total">${num(unique.total)}</span><br>${severityCounts(unique)}` : unknownPill}</td>
-		<td><ul class="causes users">${entry.uses.map(usedBy).join("")}</ul></td>
+	.map(([name, entry]) => `<tr>
+		<th scope="row"><a href="https://www.npmjs.com/package/${esc(name)}">${esc(name)}</a></th>
+		<td class="n strong">${num(entry.frameworks)}</td>
+		<td class="n">${num(entry.official.size)}</td>
+		${usedBy(entry)}
 	</tr>`).join("");
 
 let failures = snapshots.filter(s => s.error);
@@ -887,8 +910,10 @@ tbody tr.outdated > :is(th, td) { background: light-dark(rgb(227 184 94 / 0.08),
 .sub { display: block; line-height: 1.1; margin-block-start: 0.25em; }
 summary { cursor: pointer; color: var(--text-2); font-size: 0.875em; }
 .ecosystem summary { color: var(--text); font-size: 0.9375em; }
-.causes { display: flex; flex-wrap: wrap; gap: 0.25em 1em; list-style: none; margin: 0; padding: 0; }
-.users { font-size: 0.8125em; }
+.cause { text-align: center; padding-inline: 0.3em; }
+.cause .icon { margin: 0; }
+.badge.zero { color: var(--muted); box-shadow: inset 0 0 0 1px var(--grid); opacity: 0.6; }
+.absent { color: var(--muted); opacity: 0.6; }
 .packages { columns: 18em; list-style: disc; padding: 0; margin: 0.75em 0 0; font-size: 0.8125em; }
 /* Each item gets its own margin, not padding on the list, so markers stay inside every column. */
 .packages li { break-inside: avoid; padding-block: 0.1em; margin-inline-start: 1.25em; }
@@ -1030,20 +1055,22 @@ ${rootCauses && `		<li><a href="#causes">Root Causes</a></li>
 ${rootCauses}<section class="card" id="shared">
 	<hgroup>
 		<h2>Shared Dependencies</h2>
-		<p class="note">The ${TOP_SHARED} dependencies listed in the <code>package.json</code> of official packages from the most frameworks.</p>
+		<p class="note">The ${TOP_SHARED} dependencies that official packages in the most frameworks install, directly or through other packages.</p>
 	</hgroup>
 	<div class="stack">
 		<div class="scroll"><table class="scoreboard compact">
-			<thead><tr>
-				<th>${kindIcon("dependency")}Dependency</th>
-				<th class="n">${kindIcon("package")}Packages</th>
-				<th class="n">Unique<br>Versions</th>
-				<th class="n">${kindIcon("vulnerability")}Unique Vulnerabilities<br>${SEVERITIES.map(sev => `<span class="badge ${sev} key">${sev}</span>`).join(" ")}</th>
-				<th>Used by</th>
-			</tr></thead>
+			<thead>
+				<tr>
+					<th rowspan="2">${kindIcon("dependency")}Dependency</th>
+					<th rowspan="2" class="n">Frameworks<br>used</th>
+					<th rowspan="2" class="n">Total<br>Packages</th>
+					<th colspan="${latest.length}" class="cause">${kindIcon("package")}Official packages in each framework</th>
+				</tr>
+				${frameworkHeadings}
+			</thead>
 			<tbody>${sharedRows}</tbody>
 		</table></div>
-		<p class="footnote">Covers ${installedIn.length === series.length ? "every framework" : `${num(installedIn.length)} of ${num(series.length)} frameworks`}. Colored pills are each package’s own vulnerability counts from Full Package Lists, caused by any of its dependencies. Groups and the unique column count each vulnerable package name once, at its worst severity, however many packages share it. Includes required peer dependencies. Platform-specific builds and bundled dependencies aren’t included.</p>
+		<p class="footnote">Each count is the official packages that install the dependency, either directly or through third-party packages. An official package that only gets it through another official package isn’t counted. A 0 means the dependency is installed but not through an official package, and a – means it isn’t installed. Platform-specific builds and bundled dependencies aren’t included.</p>
 	</div>
 </section>
 

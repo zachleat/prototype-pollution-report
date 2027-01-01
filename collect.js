@@ -543,8 +543,8 @@ async function getMalware(owned) {
 		.sort((a, b) => a.published.localeCompare(b.published) || a.name.localeCompare(b.name));
 }
 
-// Dependencies that official packages use directly, with every installed version and the official packages using them, for comparing frameworks.
-function getInstalled({ lock }, official) {
+// Every installed dependency with its versions and the packages that use it, without platform-specific builds, for comparing frameworks.
+function getInstalled({ lock, dependents }) {
 	let versions = new Map();
 	for (let [path, { version, os, cpu }] of Object.entries(lock)) {
 		if (path && version && !os && !cpu) {
@@ -552,17 +552,7 @@ function getInstalled({ lock }, official) {
 			versions.set(name, (versions.get(name) || new Set()).add(version));
 		}
 	}
-	let users = new Map();
-	for (let name of official.toSorted()) {
-		let path = `node_modules/${name}`;
-		for (let child of lock[path] ? resolveEdges(lock, path) : []) {
-			let dep = lockName(lock, child);
-			if (versions.has(dep)) {
-				users.set(dep, (users.get(dep) || new Set()).add(name));
-			}
-		}
-	}
-	return Object.fromEntries([...users].sort(([a], [b]) => a.localeCompare(b)).map(([name, used]) => [name, { versions: [...versions.get(name)].sort(compareVersions), users: [...used] }]));
+	return Object.fromEntries([...versions].sort(([a], [b]) => a.localeCompare(b)).map(([name, found]) => [name, { versions: [...found].sort(compareVersions), users: [...(dependents.get(name) || [])].sort() }]));
 }
 
 // Lists only what npm installs, since bundled copies never run install scripts or show deprecation notices.
@@ -703,7 +693,6 @@ function summarize(report, date, owned, vendoredUnder = new Map()) {
 	}
 
 	return {
-		reached,
 		flagged: new Map([...rank.keys()].map(name => [name, { name, severity: severityOf(name), ...(bundlersOf.has(name) && { bundlers: bundlersOf.get(name) }) }])),
 		dependencies: report.installed.size,
 		thirdPartyDependencies: [...report.installed.values()].filter(name => !owned.has(name)).length,
@@ -792,15 +781,15 @@ for (let framework of flags.malware ? [] : selected) {
 			let report = aliases.length ? await audit([...packages, ...peers, ...bundlers, ...aliases], date) : plain;
 			linkBundledPeers(report, vendored, aliasOf);
 			await fetchPublishedDates(report);
-			let { flagged, reached, ...summary } = summarize(report, date, owned, vendoredUnder);
+			let { flagged, ...summary } = summarize(report, date, owned, vendoredUnder);
 			Object.assign(snapshot, summary);
 			snapshot.dependencyDetails = getDependencyDetails(plain);
 			if (date === today) {
+				let tree = getInstalled(plain);
 				installed[framework.id] = {
-					dependencies: getInstalled(plain, packages.map(([name]) => name)),
-					// Names behind each package's vulnerability count, so counts can combine across packages without duplicates.
-					severities: Object.fromEntries([...flagged.values()].map(({ name, severity }) => [name, severity])),
-					vulnerable: Object.fromEntries([...reached].map(([name, names]) => [name, [...names].sort()])),
+					dependencies: tree,
+					// Names missing above, like bundled copies, to tell an unaffected dependency from an absent one.
+					others: [...new Set(Object.keys(report.lock).filter(Boolean).map(path => lockName(report.lock, path)))].filter(name => !tree[name]).sort(),
 				};
 			}
 			for (let p of snapshot.vulnerablePackages) {
