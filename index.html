@@ -278,6 +278,7 @@ summary { cursor: pointer; color: var(--text-2); font-size: 0.875em; }
 .badge.none { background: rgb(255 214 10 / 0.12); color: var(--text); box-shadow: inset 0 0 0 1px var(--sun); }
 /* The width is reserved before script fills in the text. */
 .badge.since { min-width: 4.5em; justify-content: center; }
+h1 .badge { font-size: 0.5em; vertical-align: middle; }
 .badge.age, .badge.bundling { color: var(--text-2); font-weight: 500; box-shadow: inset 0 0 0 1px var(--axis); }
 /* A translucent purple stays subtle in both modes. */
 /* Header pills are a key, not data, so they sit back. */
@@ -347,7 +348,7 @@ summary { cursor: pointer; color: var(--text-2); font-size: 0.875em; }
 <!-- /zachleat nav -->
 <main id="main">
 <header>
-	<h1>Prototype Pollution Report</h1>
+	<h1>Prototype Pollution Report <time class="badge age since" title="Last updated" datetime="2027-01-01T00:53:37.433Z">&nbsp;</time></h1>
 	<p class="note summary"><svg class="kind" aria-hidden="true"><use href="#kind-vulnerability"/></svg><strong>1,039</strong> total vulnerabilities from <svg class="kind" aria-hidden="true"><use href="#kind-advisory"/></svg><strong>518</strong> unique advisories affecting <svg class="kind" aria-hidden="true"><use href="#kind-dependency"/></svg><strong>402</strong> dependencies</p>
 	<div class="overview">
 	<div class="note affected">
@@ -431,7 +432,7 @@ summary { cursor: pointer; color: var(--text-2); font-size: 0.875em; }
 		<p class="note"><svg class="kind" aria-hidden="true"><use href="#kind-dependency"/></svg>Total Dependencies Used</p>
 	</div>
 	</div>
-	<p class="note">Every non-deprecated package published by each framework’s npm organization, installed fresh and checked with <code>npm audit</code> every day. Last updated <time class="badge age since" datetime="2027-01-01T00:53:37.433Z">&nbsp;</time> <time datetime="2027-01-01T00:53:37.433Z">Jan 1, 2027, 12:53 AM UTC</time>.</p>
+	<p class="note">Every non-deprecated package published by each framework’s npm organization, installed fresh and checked with <code>npm audit</code> every day. Last updated <time class="badge age since" title="Last updated" datetime="2027-01-01T00:53:37.433Z">&nbsp;</time> <time datetime="2027-01-01T00:53:37.433Z">Jan 1, 2027, 12:53 AM UTC</time>.</p>
 </header>
 
 <nav class="toc" aria-label="Table of contents">
@@ -1225,6 +1226,7 @@ summary { cursor: pointer; color: var(--text-2); font-size: 0.875em; }
 	
 </details>
 	</div>
+	
 </section>
 
 <section class="card" id="core">

@@ -4,6 +4,7 @@ import { faArrowDown, faArrowUp, faArrowUpRightFromSquare, faBook, faBoxOpen, fa
 import frameworks from "./frameworks.js";
 
 const snapshots = JSON.parse(await readFile(new URL("./data/snapshots.json", import.meta.url), "utf8"));
+const malware = JSON.parse(await readFile(new URL("./data/malware.json", import.meta.url), "utf8"));
 const OUTPUT = new URL("./index.html", import.meta.url);
 
 const SEVERITIES = ["critical", "high", "moderate", "low"];
@@ -109,7 +110,7 @@ const lastUpdated = collectedAt
 	? `<time datetime="${collectedAt}">${new Intl.DateTimeFormat("en-US", { timeZone: "UTC", dateStyle: "medium", timeStyle: "short" }).format(new Date(collectedAt))} UTC</time>`
 	: formatDate(latestDate);
 // The fixed-width badge is filled in by script, relative to the viewer's clock.
-const sinceBadge = collectedAt ? ` <time class="badge age since" datetime="${collectedAt}">&nbsp;</time>` : "";
+const sinceBadge = collectedAt ? ` <time class="badge age since" title="Last updated" datetime="${collectedAt}">&nbsp;</time>` : "";
 const byKey = new Map(snapshots.map(s => [`${s.date}|${s.framework}`, s]));
 const get = (date, id) => byKey.get(`${date}|${id}`);
 const series = frameworks.map((f, i) => ({ ...f, slot: i + 1 }));
@@ -537,6 +538,39 @@ let details = latest.map(({ f, s, date }) => `<details class="ecosystem">
 	${Object.values(s.unresolvedVendored || {}).map(unresolved => `<!-- <p class="note">Not published to npm, so not checked: ${unresolved.map(esc).join(", ")}.</p> -->`).join("")}
 </details>`).join("");
 
+// Records have no incident field, so a framework's records within a week of each other count as one incident.
+let incidents = series.flatMap(f => {
+	let groups = [];
+	for (let record of malware[f.id] || []) {
+		let previous = groups.at(-1)?.records.at(-1);
+		if (previous && time(record.published) - time(previous.published) <= 7 * 864e5) {
+			groups.at(-1).records.push(record);
+		} else {
+			groups.push({ f, records: [record] });
+		}
+	}
+	return groups;
+}).sort((a, b) => b.records[0].published.localeCompare(a.records[0].published));
+
+let malwareDates = records => new Intl.DateTimeFormat("en-US", { timeZone: "UTC", month: "short", day: "numeric", year: "numeric" }).formatRange(time(records[0].published), time(records.at(-1).published));
+let malwareUrl = ({ id, ghsa }) => ghsa ? `https://github.com/advisories/${ghsa}` : `https://osv.dev/vulnerability/${id}`;
+let malwareList = incidents.map(({ f, records }) => {
+	let packages = new Set(records.map(r => r.name)).size;
+	return `<details class="ecosystem">
+	<summary>${icon(f)}${esc(f.name)}: ${num(packages)} ${packages === 1 ? "package" : "packages"} compromised, reported ${malwareDates(records)}</summary>
+	<ul class="packages">${records.map(r => `<li><a href="${esc(malwareUrl(r))}">${esc(r.name)}</a> <span class="muted">${r.versions.length ? r.versions.map(esc).join(", ") : "all versions"}</span></li>`).join("")}</ul>
+</details>`;
+}).join("");
+// Hidden until more than one ecosystem has past malware.
+let malwareSection = new Set(incidents.map(({ f }) => f.id)).size > 1 ? `<hgroup id="malware">
+		<h3>Past Malware</h3>
+		<p class="note">Malicious versions published under each framework’s own package names. Dependencies aren’t included, and these don’t count toward the vulnerability totals.</p>
+	</hgroup>
+	<div class="stack">
+		${malwareList}
+		<p class="footnote">Only includes malware reported to <a href="https://osv.dev/">OSV.dev</a>, under package names each framework owns today. Dates are when each report was published.</p>
+	</div>` : "";
+
 let failures = snapshots.filter(s => s.error);
 
 let html = `<!doctype html>
@@ -783,6 +817,7 @@ summary { cursor: pointer; color: var(--text-2); font-size: 0.875em; }
 .badge.none { background: rgb(255 214 10 / 0.12); color: var(--text); box-shadow: inset 0 0 0 1px var(--sun); }
 /* The width is reserved before script fills in the text. */
 .badge.since { min-width: 4.5em; justify-content: center; }
+h1 .badge { font-size: 0.5em; vertical-align: middle; }
 .badge.age, .badge.bundling { color: var(--text-2); font-weight: 500; box-shadow: inset 0 0 0 1px var(--axis); }
 /* A translucent purple stays subtle in both modes. */
 /* Header pills are a key, not data, so they sit back. */
@@ -852,7 +887,7 @@ ${sprite}
 <!-- /zachleat nav -->
 <main id="main">
 <header>
-	<h1>Prototype Pollution Report</h1>
+	<h1>Prototype Pollution Report${sinceBadge}</h1>
 	${affectedSummary}
 	<div class="overview">
 	${affectedChart}
@@ -903,6 +938,7 @@ ${sprite}
 	<div class="stack">
 		${details}
 	</div>
+	${malwareSection}
 </section>
 
 <section class="card" id="core">

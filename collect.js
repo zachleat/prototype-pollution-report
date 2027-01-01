@@ -8,21 +8,24 @@ import frameworks from "./frameworks.js";
 
 const REGISTRY = "https://registry.npmjs.org";
 const OSV = "https://api.osv.dev/v1/vulns";
+const OSV_BATCH = "https://api.osv.dev/v1/querybatch";
 const JSDELIVR = "https://data.jsdelivr.com/v1/packages/npm";
 const CDN = "https://cdn.jsdelivr.net/npm";
 const GITHUB = "https://raw.githubusercontent.com";
 const DATA_FILE = new URL("./data/snapshots.json", import.meta.url);
 const ADVISORIES_FILE = new URL("./data/advisories.json", import.meta.url);
+const MALWARE_FILE = new URL("./data/malware.json", import.meta.url);
 const SEVERITIES = ["info", "low", "moderate", "high", "critical"];
 
 const run = promisify(execFile);
 
-// Usage: `node collect.js` (today), `node collect.js 2025-06-01 2026-01-01`, or `node collect.js --months 12`.
+// Usage: `node collect.js` (today), `node collect.js 2025-06-01 2026-01-01`, `node collect.js --months 12`, or `node collect.js --malware` (only refreshes malware records).
 const { values: flags, positionals } = parseArgs({
 	allowPositionals: true,
 	options: {
 		months: { type: "string" },
 		only: { type: "string" },
+		malware: { type: "boolean" },
 	},
 });
 
@@ -40,9 +43,9 @@ dates = [...new Set(dates)].sort();
 
 let selected = flags.only ? frameworks.filter(f => flags.only.split(",").includes(f.id)) : frameworks;
 
-async function request(url) {
+async function request(url, options) {
 	for (let attempt = 1; ; attempt++) {
-		let res = await fetch(url);
+		let res = await fetch(url, options);
 		if (res.ok) {
 			return res;
 		}
@@ -512,6 +515,28 @@ async function save() {
 	await writeFile(ADVISORIES_FILE, JSON.stringify(Object.fromEntries(Object.entries(published).sort()), null, "\t") + "\n");
 }
 
+// Past malware published under a framework's own package names, including packages the audits skip.
+async function getMalware(owned) {
+	let ids = new Set();
+	for (let queries = [...owned].map(name => ({ package: { name, ecosystem: "npm" } })); queries.length;) {
+		let batch = queries.splice(0, 500);
+		let { results } = await (await request(OSV_BATCH, { method: "POST", body: JSON.stringify({ queries: batch }) })).json();
+		results.forEach(({ vulns = [], next_page_token }, i) => {
+			vulns.filter(v => v.id.startsWith("MAL-")).forEach(v => ids.add(v.id));
+			if (next_page_token) {
+				queries.push({ ...batch[i], page_token: next_page_token });
+			}
+		});
+	}
+	let records = await mapLimit([...ids], 8, id => getJson(`${OSV}/${id}`));
+	return records
+		.filter(r => !r.withdrawn)
+		.flatMap(r => r.affected
+			.filter(a => a.package.ecosystem === "npm" && owned.has(a.package.name))
+			.map(a => ({ id: r.id, ghsa: r.aliases?.find(alias => alias.startsWith("GHSA-")), name: a.package.name, versions: (a.versions || []).sort(compareVersions), published: r.published.slice(0, 10) })))
+		.sort((a, b) => a.published.localeCompare(b.published) || a.name.localeCompare(b.name));
+}
+
 // Lists only what npm installs, since bundled copies never run install scripts or show deprecation notices.
 const getDependencyDetails = ({ installScripts, deprecated }) => ({ installScripts, deprecated });
 
@@ -654,7 +679,7 @@ for (let framework of selected) {
 	ecosystems.set(framework, await getEcosystem(framework));
 }
 
-for (let framework of selected) {
+for (let framework of flags.malware ? [] : selected) {
 	console.log(`${framework.name}: collecting`);
 	let { owned, packuments: ecosystem } = ecosystems.get(framework);
 
@@ -752,4 +777,19 @@ for (let framework of selected) {
 		snapshots.push(snapshot);
 		await save();
 	}
+}
+
+// Runs last and never throws, so an OSV outage keeps the previous records and the new snapshots.
+try {
+	let malware = {};
+	try {
+		malware = JSON.parse(await readFile(MALWARE_FILE, "utf8"));
+	} catch {}
+	for (let framework of selected) {
+		malware[framework.id] = await getMalware(ecosystems.get(framework).owned);
+		console.log(`${framework.name}: ${malware[framework.id].length} malware records`);
+	}
+	await writeFile(MALWARE_FILE, JSON.stringify(malware, null, "\t") + "\n");
+} catch (e) {
+	console.log(`Could not update malware records (${e.message})`);
 }
