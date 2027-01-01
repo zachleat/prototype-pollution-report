@@ -20,10 +20,6 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 24
-      # The runner has no SSH key, and npm can use SSH for dependencies hosted on GitHub.
-      - run: |
-          git config --global --add url."https://github.com/".insteadOf "ssh://git@github.com/"
-          git config --global --add url."https://github.com/".insteadOf "git@github.com:"
       - run: npm ci
       - run: node collect.js
       - run: node render.js
