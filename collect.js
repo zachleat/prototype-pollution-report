@@ -466,7 +466,8 @@ async function audit(packages, date, { peers = false, force = false } = {}) {
 			return parent ? `platform builds of ${parent}` : `${p.name}@${p.version}`;
 		};
 		report.installed = new Map(entries.map(p => [installedKey(p), p.name]));
-		let uniqueKeys = filter => [...new Set(entries.filter(filter).map(installedKey))].sort((a, b) => a.localeCompare(b));
+		// Real names, since a flag belongs to the platform build itself and not the package that lists it.
+		let uniqueKeys = filter => [...new Set(entries.filter(filter).map(p => `${p.name}@${p.version}`))].sort((a, b) => a.localeCompare(b));
 		report.installScripts = uniqueKeys(p => p.hasInstallScript);
 		report.deprecated = uniqueKeys(p => p.deprecated);
 
