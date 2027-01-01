@@ -429,15 +429,36 @@ let renderingTable = `<div class="scroll"><table class="scoreboard compact">
 	</tr>`).join("")}</tbody>
 </table></div>`;
 
-let dependencyDetails = ({ dependencyDetails: w }) => {
+// Older snapshots store only a count, without the names.
+let flagCount = value => Array.isArray(value) ? value.length : value;
+let flagId = (f, flag) => `${f.id}-${flag}`;
+
+// Passing a framework links each count to its list of names.
+let dependencyDetails = ({ dependencyDetails: w }, f) => {
 	if (!w) {
 		return `<span class="muted">—</span>`;
 	}
-	let line = (count, label) => `<strong>${num(count)}</strong> ${label}`;
+	let line = (value, label, flag) => {
+		let text = `<strong>${num(flagCount(value))}</strong> ${label}`;
+		return f && value.length ? `<a href="#${flagId(f, flag)}">${text}</a>` : text;
+	};
 	return `<div class="third-party">
-		<div>${line(w.installScripts, w.installScripts === 1 ? "install script" : "install scripts")}</div>
-		<div>${line(w.deprecated, "deprecated")}</div>
+		<div>${line(w.installScripts, flagCount(w.installScripts) === 1 ? "install script" : "install scripts", "install-scripts")}</div>
+		<div>${line(w.deprecated, "deprecated", "deprecated")}</div>
 	</div>`;
+};
+
+let flagList = (f, value, label, flag) => {
+	if (!value?.length) {
+		return "";
+	}
+	return `<li class="bundled-heading" id="${flagId(f, flag)}">${label}</li>${value.map(key => {
+		let [, prefix, spec] = key.match(/^(platform builds of )?(.+)$/);
+		let at = spec.lastIndexOf("@");
+		let name = spec.slice(0, at);
+		let version = spec.slice(at + 1);
+		return `<li class="bundled">${prefix ?? ""}<a href="https://www.npmjs.com/package/${esc(name)}/v/${esc(version)}">${esc(name)}</a> <span class="muted">${esc(version)}</span></li>`;
+	}).join("")}`;
 };
 
 let scoreboard = `<div class="scroll"><table class="scoreboard">
@@ -461,7 +482,7 @@ let scoreboard = `<div class="scroll"><table class="scoreboard">
 		<td class="n">${num(s.advisories.total)}</td>
 		<td class="n">${num(s.packageCount)}<br><span class="third-party">(${num(officialAffected(s))})</span></td>
 		<td class="n">${num(s.dependencies)}</td>
-		<td class="n">${dependencyDetails(s)}</td>
+		<td class="n">${dependencyDetails(s, f)}</td>
 	</tr>`).join("")}</tbody>
 </table></div>`;
 
@@ -512,7 +533,7 @@ let details = latest.map(({ f, s, date }) => `<details class="ecosystem">
 			let p = s.vulnerablePackages.find(p => p.name === name);
 			return `<li class="bundled">${p ? `${packagePills(p).trim()} ` : ""}<a href="https://www.npmjs.com/package/${esc(name)}/v/${esc(spec.slice(name.length + 1))}">${esc(name)}</a> <span class="muted">${esc(spec.slice(name.length + 1))}</span></li>`;
 		}).join("") + (clean ? `<li class="bundled"><em><code>${esc(parent)}</code> bundled ${num(clean)} more deps without vulnerabilities, not shown here.</em></li>` : "");
-	}).join("")}${f.exclude?.length ? `<li class="bundled-heading">Excluded</li>${f.exclude.map(name => `<li class="bundled"><a href="https://www.npmjs.com/package/${esc(name)}">${esc(name)}</a></li>`).join("")}` : ""}</ul>
+	}).join("")}${flagList(f, s.dependencyDetails?.installScripts, "Dependencies with install scripts", "install-scripts")}${flagList(f, s.dependencyDetails?.deprecated, "Deprecated dependencies", "deprecated")}${f.exclude?.length ? `<li class="bundled-heading">Excluded</li>${f.exclude.map(name => `<li class="bundled"><a href="https://www.npmjs.com/package/${esc(name)}">${esc(name)}</a></li>`).join("")}` : ""}</ul>
 	${Object.values(s.unresolvedVendored || {}).map(unresolved => `<!-- <p class="note">Not published to npm, so not checked: ${unresolved.map(esc).join(", ")}.</p> -->`).join("")}
 </details>`).join("");
 

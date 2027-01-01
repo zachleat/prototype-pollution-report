@@ -461,8 +461,9 @@ async function audit(packages, date, { peers = false, force = false } = {}) {
 			return parent ? `platform builds of ${parent}` : `${p.name}@${p.version}`;
 		};
 		report.installed = new Map(entries.map(p => [installedKey(p), p.name]));
-		report.installScripts = new Set(entries.filter(p => p.hasInstallScript).map(installedKey)).size;
-		report.deprecated = new Set(entries.filter(p => p.deprecated).map(installedKey)).size;
+		let uniqueKeys = filter => [...new Set(entries.filter(filter).map(installedKey))].sort((a, b) => a.localeCompare(b));
+		report.installScripts = uniqueKeys(p => p.hasInstallScript);
+		report.deprecated = uniqueKeys(p => p.deprecated);
 
 		// Reverse dependency edges, for linking vendored vulnerabilities up to direct dependencies; required peers count when satisfied.
 		report.lock = lock.packages;
@@ -511,7 +512,7 @@ async function save() {
 	await writeFile(ADVISORIES_FILE, JSON.stringify(Object.fromEntries(Object.entries(published).sort()), null, "\t") + "\n");
 }
 
-// Counts only what npm installs, since bundled copies never run install scripts or show deprecation notices.
+// Lists only what npm installs, since bundled copies never run install scripts or show deprecation notices.
 const getDependencyDetails = ({ installScripts, deprecated }) => ({ installScripts, deprecated });
 
 const advisoryId = url => url?.match(/GHSA(-[a-z0-9]{4}){3}$/)?.[0];
