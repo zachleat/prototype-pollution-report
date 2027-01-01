@@ -2,7 +2,7 @@
 
 Compares `npm audit` results over time for each framework's official packages. Requires Node 24+ and npm 11+; run `npm install` once for the Font Awesome icons.
 
-- `node collect.js` adds today's snapshot to `data/snapshots.json`.
+- `node collect.js` adds today's snapshot to `data/snapshots/`, with one file per date.
 - `node collect.js --months 12` backfills the first of each month for a year; dates can also be passed directly (`node collect.js 2025-06-01`), and `--only 11ty,astro` limits frameworks.
 - `node collect.js --malware` only refreshes `data/malware.json`, the past malware OSV.dev lists for each framework's own packages (every collection updates it too).
 - `node render.js` writes `index.html` and a JSON API of each framework's latest per-package audit results at `https://ppr.zachleat.dev/api/<framework>.json`, listed in `/api/index.json`.

@@ -12,7 +12,8 @@ const OSV_BATCH = "https://api.osv.dev/v1/querybatch";
 const JSDELIVR = "https://data.jsdelivr.com/v1/packages/npm";
 const CDN = "https://cdn.jsdelivr.net/npm";
 const GITHUB = "https://raw.githubusercontent.com";
-const DATA_FILE = new URL("./data/snapshots.json", import.meta.url);
+// One file per date, so the data never outgrows GitHub's 100 MB file limit.
+const SNAPSHOTS = new URL("./data/snapshots/", import.meta.url);
 const ADVISORIES_FILE = new URL("./data/advisories.json", import.meta.url);
 const MALWARE_FILE = new URL("./data/malware.json", import.meta.url);
 const SEVERITIES = ["info", "low", "moderate", "high", "critical"];
@@ -498,20 +499,24 @@ async function auditCore(packages, date) {
 	return { report: await audit(packages, date), peersSkipped: true };
 }
 
-let snapshots = [];
-try {
-	snapshots = JSON.parse(await readFile(DATA_FILE, "utf8"));
-} catch {}
-
 let published = {};
 try {
 	published = JSON.parse(await readFile(ADVISORIES_FILE, "utf8"));
 } catch {}
 
-async function save() {
-	snapshots.sort((a, b) => a.date.localeCompare(b.date) || a.framework.localeCompare(b.framework));
-	await mkdir(new URL("./", DATA_FILE), { recursive: true });
-	await writeFile(DATA_FILE, JSON.stringify(snapshots, null, "\t") + "\n");
+async function save(snapshot) {
+	let file = new URL(`${snapshot.date}.json`, SNAPSHOTS);
+	let snapshots = [];
+	try {
+		snapshots = JSON.parse(await readFile(file, "utf8"));
+	} catch (e) {
+		if (e.code !== "ENOENT") {
+			throw e;
+		}
+	}
+	snapshots = [...snapshots.filter(s => s.framework !== snapshot.framework), snapshot].sort((a, b) => a.framework.localeCompare(b.framework));
+	await mkdir(SNAPSHOTS, { recursive: true });
+	await writeFile(file, JSON.stringify(snapshots, null, "\t") + "\n");
 	await writeFile(ADVISORIES_FILE, JSON.stringify(Object.fromEntries(Object.entries(published).sort()), null, "\t") + "\n");
 }
 
@@ -773,9 +778,7 @@ for (let framework of flags.malware ? [] : selected) {
 		snapshot.packages = Object.fromEntries(packages);
 		snapshot.published = Object.fromEntries(packages.map(([name, version]) => [name, ecosystem.find(p => p.name === name).time[version]?.slice(0, 10)]));
 
-		snapshots = snapshots.filter(s => !(s.date === date && s.framework === framework.id));
-		snapshots.push(snapshot);
-		await save();
+		await save(snapshot);
 	}
 }
 

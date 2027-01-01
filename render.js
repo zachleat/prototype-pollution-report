@@ -1,9 +1,11 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { faCircleCheck as faCircleCheckRegular, faCircleXmark } from "@fortawesome/free-regular-svg-icons";
 import { faArrowDown, faArrowUp, faArrowUpRightFromSquare, faBook, faBoxOpen, faBug, faCircleCheck, faCircleInfo, faCircleXmark as faCircleXmarkSolid, faCloud, faCloudBolt, faCloudRain, faCloudShowersHeavy, faCloudSun, faCube, faDiagramProject, faShieldHalved, faSun } from "@fortawesome/free-solid-svg-icons";
 import frameworks from "./frameworks.js";
 
-const snapshots = JSON.parse(await readFile(new URL("./data/snapshots.json", import.meta.url), "utf8"));
+const SNAPSHOTS = new URL("./data/snapshots/", import.meta.url);
+const snapshotFiles = (await readdir(SNAPSHOTS)).filter(name => name.endsWith(".json")).sort();
+const snapshots = (await Promise.all(snapshotFiles.map(async name => JSON.parse(await readFile(new URL(name, SNAPSHOTS), "utf8"))))).flat();
 const malware = JSON.parse(await readFile(new URL("./data/malware.json", import.meta.url), "utf8"));
 const OUTPUT = new URL("./index.html", import.meta.url);
 
