@@ -1,7 +1,7 @@
 [
 	{
 		"date": "2027-01-01",
-		"collectedAt": "2027-01-01T20:22:33.344Z",
+		"collectedAt": "2027-01-01T21:58:11.643Z",
 		"framework": "11ty",
 		"packageCount": 47,
 		"core": {
@@ -27,7 +27,7 @@
 			},
 			"dependencyDetails": {
 				"installScripts": [
-					"platform builds of chokidar@3.6.0"
+					"fsevents@2.3.3"
 				],
 				"deprecated": []
 			}
@@ -177,7 +177,7 @@
 		],
 		"dependencyDetails": {
 			"installScripts": [
-				"platform builds of rollup@4.71.1"
+				"fsevents@2.3.3"
 			],
 			"deprecated": []
 		},
@@ -429,7 +429,7 @@
 	},
 	{
 		"date": "2027-01-01",
-		"collectedAt": "2027-01-01T20:29:23.371Z",
+		"collectedAt": "2027-01-01T22:06:36.830Z",
 		"framework": "angular",
 		"packageCount": 50,
 		"core": {
@@ -697,9 +697,9 @@
 			"installScripts": [
 				"@parcel/watcher@2.6.0",
 				"esbuild@0.28.2",
+				"fsevents@2.3.3",
 				"lmdb@3.5.9",
-				"msgpackr-extract@3.0.7",
-				"platform builds of vite@8.3.8"
+				"msgpackr-extract@3.0.7"
 			],
 			"deprecated": [
 				"dts-resolver@3.0.0",
@@ -1081,7 +1081,7 @@
 	},
 	{
 		"date": "2027-01-01",
-		"collectedAt": "2027-01-01T20:25:42.015Z",
+		"collectedAt": "2027-01-01T22:01:52.265Z",
 		"framework": "astro",
 		"packageCount": 65,
 		"core": {
@@ -1107,7 +1107,7 @@
 			},
 			"dependencyDetails": {
 				"installScripts": [
-					"platform builds of vite@8.4.6"
+					"fsevents@2.3.3"
 				],
 				"deprecated": []
 			},
@@ -2778,7 +2778,7 @@
 				"esbuild@0.14.54",
 				"esbuild@0.19.12",
 				"esbuild@0.28.1",
-				"platform builds of rollup@2.77.3",
+				"fsevents@2.3.3",
 				"svelte-preprocess@4.10.7",
 				"workerd@1.20261217.1"
 			],
@@ -3335,7 +3335,7 @@
 	},
 	{
 		"date": "2027-01-01",
-		"collectedAt": "2027-01-01T20:26:42.209Z",
+		"collectedAt": "2027-01-01T22:03:03.056Z",
 		"framework": "gatsby",
 		"packageCount": 133,
 		"core": {
@@ -3365,12 +3365,12 @@
 					"core-js-pure@3.52.0",
 					"core-js@3.52.0",
 					"es5-ext@0.10.64",
+					"fsevents@2.3.3",
 					"gatsby-cli@5.16.1",
 					"gatsby@5.16.5",
 					"lmdb@2.5.2",
 					"lmdb@2.5.3",
 					"msgpackr-extract@3.0.7",
-					"platform builds of chokidar@3.6.0",
 					"sharp@0.32.6"
 				],
 				"deprecated": [
@@ -10390,6 +10390,7 @@
 				"core-js@3.37.1",
 				"core-js@3.52.0",
 				"es5-ext@0.10.64",
+				"fsevents@2.3.3",
 				"gatsby-cli@5.16.1",
 				"gatsby-telemetry@1.10.2",
 				"gatsby@5.16.5",
@@ -10397,7 +10398,6 @@
 				"lmdb@2.5.3",
 				"mozjpeg@7.1.1",
 				"msgpackr-extract@3.0.7",
-				"platform builds of chokidar@3.6.0",
 				"pngquant-bin@6.0.1",
 				"puppeteer@3.3.0",
 				"sharp@0.27.2",
@@ -10599,7 +10599,7 @@
 			"gatsby-source-npm-package-search": "5.16.1",
 			"gatsby-source-shopify": "10.1.1",
 			"gatsby-source-wikipedia": "5.16.1",
-			"gatsby-source-wordpress": "7.17.1",
+			"gatsby-source-wordpress": "7.17.2",
 			"gatsby-telemetry": "4.14.0",
 			"gatsby-theme-blog": "4.0.0",
 			"gatsby-theme-blog-core": "4.0.0",
@@ -10734,7 +10734,7 @@
 			"gatsby-source-npm-package-search": "2026-12-22",
 			"gatsby-source-shopify": "2026-12-22",
 			"gatsby-source-wikipedia": "2026-12-22",
-			"gatsby-source-wordpress": "2026-12-22",
+			"gatsby-source-wordpress": "2027-01-01",
 			"gatsby-telemetry": "2024-11-06",
 			"gatsby-theme-blog": "2021-12-03",
 			"gatsby-theme-blog-core": "2021-12-03",
@@ -10770,7 +10770,7 @@
 	},
 	{
 		"date": "2027-01-01",
-		"collectedAt": "2027-01-01T20:32:21.881Z",
+		"collectedAt": "2027-01-01T22:10:49.540Z",
 		"framework": "lit",
 		"packageCount": 39,
 		"core": {
@@ -12249,7 +12249,7 @@
 		],
 		"dependencyDetails": {
 			"installScripts": [
-				"platform builds of chokidar@3.6.0"
+				"fsevents@2.3.3"
 			],
 			"deprecated": [
 				"@material/mwc-base@0.27.0",
@@ -12797,7 +12797,7 @@
 	},
 	{
 		"date": "2027-01-01",
-		"collectedAt": "2027-01-01T20:24:51.331Z",
+		"collectedAt": "2027-01-01T22:00:59.228Z",
 		"framework": "next",
 		"packageCount": 28,
 		"core": {
@@ -15036,7 +15036,7 @@
 	},
 	{
 		"date": "2027-01-01",
-		"collectedAt": "2027-01-01T20:23:26.528Z",
+		"collectedAt": "2027-01-01T21:59:15.126Z",
 		"framework": "nuxt",
 		"packageCount": 61,
 		"core": {
@@ -15063,7 +15063,7 @@
 			"dependencyDetails": {
 				"installScripts": [
 					"esbuild@0.28.2",
-					"platform builds of rollup@4.71.1"
+					"fsevents@2.3.3"
 				],
 				"deprecated": []
 			},
@@ -17292,8 +17292,9 @@
 				"core-js@3.52.0",
 				"esbuild@0.25.12",
 				"esbuild@0.28.2",
+				"fsevents@1.2.13",
+				"fsevents@2.3.3",
 				"node-sass@4.14.1",
-				"platform builds of chokidar@1.7.0",
 				"swiper@4.5.1",
 				"vue-demi@0.14.10"
 			],
@@ -17310,6 +17311,7 @@
 				"@vueuse/head@0.6.0",
 				"are-we-there-yet@1.1.7",
 				"browserslist@1.7.7",
+				"fsevents@1.2.13",
 				"fstream@1.0.12",
 				"gauge@2.7.4",
 				"glob@6.0.4",
@@ -17327,7 +17329,6 @@
 				"ohmyfetch@0.2.0",
 				"osenv@0.1.5",
 				"path-dirname@1.0.2",
-				"platform builds of chokidar@1.7.0",
 				"request@2.88.2",
 				"resolve-url@0.2.1",
 				"rimraf@2.7.1",
@@ -17901,7 +17902,7 @@
 	},
 	{
 		"date": "2027-01-01",
-		"collectedAt": "2027-01-01T20:31:35.361Z",
+		"collectedAt": "2027-01-01T22:09:53.173Z",
 		"framework": "preact",
 		"packageCount": 47,
 		"core": {
@@ -19857,9 +19858,10 @@
 				"core-js@2.6.12",
 				"ejs@2.7.4",
 				"esbuild@0.15.18",
+				"fsevents@1.2.13",
+				"fsevents@2.3.3",
 				"node-sass@4.14.1",
-				"nodent-runtime@3.2.1",
-				"platform builds of chokidar@2.1.8"
+				"nodent-runtime@3.2.1"
 			],
 			"deprecated": [
 				"@babel/plugin-proposal-class-properties@7.18.6",
@@ -19881,6 +19883,7 @@
 				"eslint-loader@3.0.4",
 				"figgy-pudding@3.5.2",
 				"fs-write-stream-atomic@1.0.10",
+				"fsevents@1.2.13",
 				"fstream@1.0.12",
 				"gauge@2.7.4",
 				"glob@7.1.7",
@@ -19895,7 +19898,6 @@
 				"npmlog@4.1.2",
 				"osenv@0.1.5",
 				"path-dirname@1.0.2",
-				"platform builds of chokidar@2.1.8",
 				"q@1.5.1",
 				"querystring@0.2.1",
 				"request-promise-native@1.0.9",
@@ -20358,7 +20360,7 @@
 	},
 	{
 		"date": "2027-01-01",
-		"collectedAt": "2027-01-01T20:31:08.297Z",
+		"collectedAt": "2027-01-01T22:08:41.683Z",
 		"framework": "remix",
 		"packageCount": 96,
 		"core": {
@@ -20392,7 +20394,1844 @@
 		"bundlers": {
 			"vite": "8.4.6"
 		},
-		"error": "npm error fatal: Could not read from remote repository.\nnpm error\nnpm error Please make sure you have the correct access rights\nnpm error and the repository exists.\nnpm error A complete log of this run can be found in: /home/runner/.npm/_logs/2027-01-01T20_31_13_701Z-debug-0.log",
+		"dependencies": 1134,
+		"thirdPartyDependencies": 1030,
+		"vulnerabilities": {
+			"info": 0,
+			"low": 2,
+			"moderate": 7,
+			"high": 22,
+			"critical": 18,
+			"total": 49
+		},
+		"advisories": {
+			"info": 0,
+			"low": 10,
+			"moderate": 38,
+			"high": 52,
+			"critical": 5,
+			"total": 105
+		},
+		"rootCauses": [
+			{
+				"name": "cookie",
+				"severity": "low",
+				"affected": 19
+			},
+			{
+				"name": "@remix-run/router",
+				"severity": "high",
+				"affected": 18
+			},
+			{
+				"name": "turbo-stream",
+				"severity": "high",
+				"affected": 18
+			},
+			{
+				"name": "@remix-run/server-runtime",
+				"severity": "moderate",
+				"affected": 17
+			},
+			{
+				"name": "minimatch",
+				"severity": "high",
+				"affected": 12
+			},
+			{
+				"name": "@remix-run/node",
+				"severity": "critical",
+				"affected": 11
+			},
+			{
+				"name": "glob",
+				"severity": "high",
+				"affected": 9
+			},
+			{
+				"name": "brace-expansion",
+				"severity": "high",
+				"affected": 8
+			},
+			{
+				"name": "cross-spawn",
+				"severity": "critical",
+				"affected": 8
+			},
+			{
+				"name": "esbuild",
+				"severity": "moderate",
+				"affected": 8
+			},
+			{
+				"name": "follow-redirects",
+				"severity": "moderate",
+				"affected": 8
+			},
+			{
+				"name": "launch-editor",
+				"severity": "high",
+				"affected": 8
+			},
+			{
+				"name": "parse5",
+				"severity": "high",
+				"affected": 8
+			},
+			{
+				"name": "picomatch",
+				"severity": "high",
+				"affected": 8
+			},
+			{
+				"name": "postcss-selector-parser",
+				"severity": "moderate",
+				"affected": 8
+			},
+			{
+				"name": "react-router",
+				"severity": "high",
+				"affected": 8
+			},
+			{
+				"name": "shell-quote",
+				"severity": "critical",
+				"affected": 8
+			},
+			{
+				"name": "ws",
+				"severity": "high",
+				"affected": 8
+			},
+			{
+				"name": "yaml",
+				"severity": "moderate",
+				"affected": 8
+			},
+			{
+				"name": "css-what",
+				"severity": "moderate",
+				"affected": 7
+			},
+			{
+				"name": "react-router-dom",
+				"severity": "moderate",
+				"affected": 7
+			},
+			{
+				"name": "vite",
+				"severity": "critical",
+				"affected": 7
+			},
+			{
+				"name": "estree-util-value-to-estree",
+				"severity": "moderate",
+				"affected": 6
+			},
+			{
+				"name": "tar",
+				"severity": "critical",
+				"affected": 6
+			},
+			{
+				"name": "toml",
+				"severity": "high",
+				"affected": 6
+			}
+		],
+		"advisorySeverities": {
+			"GHSA-23c5-xmqv-rm74": "high",
+			"GHSA-23hp-3jrh-7fpw": "critical",
+			"GHSA-25qv-j4h4-x525": "high",
+			"GHSA-2h56-6pjq-xv8m": "low",
+			"GHSA-2j2x-hqr9-3h42": "moderate",
+			"GHSA-2w69-qvjg-hvjx": "high",
+			"GHSA-2xp8-p559-r942": "moderate",
+			"GHSA-337j-9hxr-rhxg": "moderate",
+			"GHSA-343g-5v7x-x325": "high",
+			"GHSA-34x7-hfp2-rc4v": "high",
+			"GHSA-37g9-w4hg-h9qr": "high",
+			"GHSA-395f-4hp3-45gv": "high",
+			"GHSA-3g3m-2fjr-6pw4": "moderate",
+			"GHSA-3jxr-9vmj-r5cp": "high",
+			"GHSA-3ppc-4f35-3m26": "high",
+			"GHSA-3v7f-55p6-f55p": "moderate",
+			"GHSA-3xgq-45jj-v275": "high",
+			"GHSA-48c2-rrv3-qjmp": "moderate",
+			"GHSA-4qx8-w7c3-pj3p": "high",
+			"GHSA-4w7w-66w2-5vf9": "moderate",
+			"GHSA-4x64-245j-54h4": "moderate",
+			"GHSA-587h-7wmj-h5pm": "high",
+			"GHSA-58qx-3vcg-4xpx": "moderate",
+			"GHSA-5j98-mcp5-4vw2": "high",
+			"GHSA-5mp5-f8vr-fwgg": "moderate",
+			"GHSA-5qxq-cgm8-6j7r": "high",
+			"GHSA-67mh-4wv8-2f99": "moderate",
+			"GHSA-67xj-gfww-g738": "moderate",
+			"GHSA-698v-4r3x-3vcv": "moderate",
+			"GHSA-6j4f-fj2g-mc7p": "high",
+			"GHSA-7c32-79xj-j3jp": "high",
+			"GHSA-7m2v-44vx-v55w": "moderate",
+			"GHSA-7r86-cg39-jmmj": "high",
+			"GHSA-8282-h5g3-523j": "moderate",
+			"GHSA-82x6-q7mm-w9cf": "high",
+			"GHSA-83g3-92jg-28cx": "high",
+			"GHSA-844h-fxvq-x544": "moderate",
+			"GHSA-8862-65x6-997w": "high",
+			"GHSA-8qq5-rm4j-mr97": "high",
+			"GHSA-8x88-c5mf-7j5w": "high",
+			"GHSA-9239-v992-p74f": "high",
+			"GHSA-9583-h5hc-x8cw": "critical",
+			"GHSA-96hv-2xvq-fx4p": "high",
+			"GHSA-9hmx-4f52-v64x": "high",
+			"GHSA-9j36-46c5-8qff": "moderate",
+			"GHSA-9j65-hcg3-gc64": "high",
+			"GHSA-9jrq-w75r-8gcw": "low",
+			"GHSA-9pfw-68pj-348w": "low",
+			"GHSA-9ppj-qmqm-q256": "high",
+			"GHSA-9qmh-m7c6-f92p": "high",
+			"GHSA-c2c7-rcm5-vvqj": "high",
+			"GHSA-c859-jr93-m5j4": "moderate",
+			"GHSA-f7f6-9jq7-3rqj": "moderate",
+			"GHSA-f886-m6hf-6m8v": "moderate",
+			"GHSA-ffhw-4r4q-5cwv": "high",
+			"GHSA-fv35-hr65-fh5c": "moderate",
+			"GHSA-fx2h-pf6j-xcff": "moderate",
+			"GHSA-g3hv-75wg-m249": "moderate",
+			"GHSA-g7r4-m6w7-qqqr": "low",
+			"GHSA-ghv9-86vm-4v8m": "critical",
+			"GHSA-gvrf-jx37-rjv5": "high",
+			"GHSA-gvwx-54wh-qm9j": "moderate",
+			"GHSA-h5cw-625j-3rxh": "moderate",
+			"GHSA-h895-cgqg-jf52": "high",
+			"GHSA-hjrx-998g-jwmr": "low",
+			"GHSA-hqgx-p3r3-2cfg": "high",
+			"GHSA-jjmj-jmhj-qwj2": "moderate",
+			"GHSA-m6qr-m48x-3xhh": "high",
+			"GHSA-mh99-v99m-4gvg": "high",
+			"GHSA-mhqm-9wj8-w7r4": "high",
+			"GHSA-mpg7-vg3p-wc3m": "high",
+			"GHSA-p4f5-76q4-ffq7": "critical",
+			"GHSA-p4w4-63wp-74wq": "moderate",
+			"GHSA-ph72-6qx5-m2gq": "moderate",
+			"GHSA-pxg6-pf52-xh8x": "low",
+			"GHSA-q2hr-2g5m-vwhr": "moderate",
+			"GHSA-q375-c72j-q2hj": "low",
+			"GHSA-qffp-2rhf-9h96": "high",
+			"GHSA-qhr7-859c-m2p7": "high",
+			"GHSA-qm2x-gh7j-rqqf": "moderate",
+			"GHSA-qv2w-fc3h-pm27": "high",
+			"GHSA-r292-9mhp-454m": "high",
+			"GHSA-r4q5-vmmm-2653": "moderate",
+			"GHSA-r6q2-hw4h-h46w": "high",
+			"GHSA-r825-w8mm-5pxw": "moderate",
+			"GHSA-rgw5-rvv9-x895": "high",
+			"GHSA-rj75-hqrm-r3gf": "moderate",
+			"GHSA-rq7h-c2jc-7f22": "moderate",
+			"GHSA-rx28-c24h-x234": "high",
+			"GHSA-rxv8-25v2-qmq8": "high",
+			"GHSA-v5mp-jgw5-2x6j": "high",
+			"GHSA-v6h2-p8h4-qcjw": "low",
+			"GHSA-v6wh-96g9-6wx3": "moderate",
+			"GHSA-vmf3-w455-68vh": "moderate",
+			"GHSA-w3gc-668g-rf8f": "high",
+			"GHSA-w4g8-mp59-hhc3": "low",
+			"GHSA-w7jw-789q-3m8p": "critical",
+			"GHSA-w7p6-25gg-jppr": "high",
+			"GHSA-w8wr-v893-vjvp": "moderate",
+			"GHSA-w9m9-85wc-3x92": "low",
+			"GHSA-wp8c-jm64-5g84": "high",
+			"GHSA-wpwg-r92p-fjjh": "high",
+			"GHSA-wrjc-x8rr-h8h6": "moderate",
+			"GHSA-x8j4-g9rr-8j87": "high",
+			"GHSA-xm6h-2993-3ch9": "high"
+		},
+		"vulnerableDependencies": {
+			"@architect/functions": [
+				"low"
+			],
+			"@rollup/plugin-commonjs": [
+				"high"
+			],
+			"@vanilla-extract/css": [
+				"moderate"
+			],
+			"@vanilla-extract/integration": [
+				"critical"
+			],
+			"brace-expansion": [
+				"high",
+				"low",
+				"moderate"
+			],
+			"cacache": [
+				"critical"
+			],
+			"cookie": [
+				"low"
+			],
+			"cross-spawn": [
+				"critical",
+				"high"
+			],
+			"css-what": [
+				"moderate"
+			],
+			"esbuild": [
+				"moderate",
+				"low"
+			],
+			"estree-util-value-to-estree": [
+				"moderate"
+			],
+			"follow-redirects": [
+				"moderate"
+			],
+			"glob": [
+				"high",
+				"moderate",
+				"low"
+			],
+			"launch-editor": [
+				"high",
+				"moderate"
+			],
+			"minimatch": [
+				"high",
+				"moderate"
+			],
+			"parse5": [
+				"high"
+			],
+			"picomatch": [
+				"high",
+				"moderate"
+			],
+			"postcss-selector-parser": [
+				"moderate",
+				"low"
+			],
+			"remark-mdx-frontmatter": [
+				"high"
+			],
+			"shell-quote": [
+				"critical",
+				"high"
+			],
+			"tar": [
+				"critical",
+				"high",
+				"moderate",
+				"low"
+			],
+			"toml": [
+				"high"
+			],
+			"turbo-stream": [
+				"high"
+			],
+			"vite": [
+				"critical",
+				"moderate",
+				"high",
+				"low"
+			],
+			"vite-node": [
+				"critical"
+			],
+			"ws": [
+				"high",
+				"moderate"
+			],
+			"yaml": [
+				"moderate"
+			]
+		},
+		"vulnerablePackages": [
+			{
+				"name": "@remix-run/architect",
+				"severity": "critical",
+				"vulnerabilities": {
+					"info": 0,
+					"low": 2,
+					"moderate": 0,
+					"high": 2,
+					"critical": 2,
+					"total": 6
+				},
+				"advisories": [
+					"GHSA-9583-h5hc-x8cw",
+					"GHSA-h5cw-625j-3rxh",
+					"GHSA-pxg6-pf52-xh8x",
+					"GHSA-rxv8-25v2-qmq8"
+				]
+			},
+			{
+				"name": "@remix-run/dev",
+				"severity": "critical",
+				"vulnerabilities": {
+					"info": 0,
+					"low": 0,
+					"moderate": 4,
+					"high": 9,
+					"critical": 7,
+					"total": 20
+				},
+				"advisories": [
+					"GHSA-23c5-xmqv-rm74",
+					"GHSA-23hp-3jrh-7fpw",
+					"GHSA-2h56-6pjq-xv8m",
+					"GHSA-2xp8-p559-r942",
+					"GHSA-337j-9hxr-rhxg",
+					"GHSA-343g-5v7x-x325",
+					"GHSA-34x7-hfp2-rc4v",
+					"GHSA-3g3m-2fjr-6pw4",
+					"GHSA-3ppc-4f35-3m26",
+					"GHSA-4qx8-w7c3-pj3p",
+					"GHSA-4w7w-66w2-5vf9",
+					"GHSA-4x64-245j-54h4",
+					"GHSA-587h-7wmj-h5pm",
+					"GHSA-5j98-mcp5-4vw2",
+					"GHSA-5mp5-f8vr-fwgg",
+					"GHSA-5qxq-cgm8-6j7r",
+					"GHSA-67mh-4wv8-2f99",
+					"GHSA-698v-4r3x-3vcv",
+					"GHSA-7c32-79xj-j3jp",
+					"GHSA-7m2v-44vx-v55w",
+					"GHSA-7r86-cg39-jmmj",
+					"GHSA-8282-h5g3-523j",
+					"GHSA-82x6-q7mm-w9cf",
+					"GHSA-83g3-92jg-28cx",
+					"GHSA-844h-fxvq-x544",
+					"GHSA-8qq5-rm4j-mr97",
+					"GHSA-8x88-c5mf-7j5w",
+					"GHSA-9239-v992-p74f",
+					"GHSA-9583-h5hc-x8cw",
+					"GHSA-9hmx-4f52-v64x",
+					"GHSA-9j36-46c5-8qff",
+					"GHSA-9j65-hcg3-gc64",
+					"GHSA-9jrq-w75r-8gcw",
+					"GHSA-9pfw-68pj-348w",
+					"GHSA-9ppj-qmqm-q256",
+					"GHSA-9qmh-m7c6-f92p",
+					"GHSA-c859-jr93-m5j4",
+					"GHSA-f7f6-9jq7-3rqj",
+					"GHSA-ffhw-4r4q-5cwv",
+					"GHSA-fv35-hr65-fh5c",
+					"GHSA-fx2h-pf6j-xcff",
+					"GHSA-g3hv-75wg-m249",
+					"GHSA-g7r4-m6w7-qqqr",
+					"GHSA-gvrf-jx37-rjv5",
+					"GHSA-gvwx-54wh-qm9j",
+					"GHSA-h5cw-625j-3rxh",
+					"GHSA-h895-cgqg-jf52",
+					"GHSA-hjrx-998g-jwmr",
+					"GHSA-hqgx-p3r3-2cfg",
+					"GHSA-jjmj-jmhj-qwj2",
+					"GHSA-mhqm-9wj8-w7r4",
+					"GHSA-mpg7-vg3p-wc3m",
+					"GHSA-p4f5-76q4-ffq7",
+					"GHSA-p4w4-63wp-74wq",
+					"GHSA-ph72-6qx5-m2gq",
+					"GHSA-q375-c72j-q2hj",
+					"GHSA-qffp-2rhf-9h96",
+					"GHSA-qm2x-gh7j-rqqf",
+					"GHSA-qv2w-fc3h-pm27",
+					"GHSA-r292-9mhp-454m",
+					"GHSA-r6q2-hw4h-h46w",
+					"GHSA-r825-w8mm-5pxw",
+					"GHSA-rq7h-c2jc-7f22",
+					"GHSA-rxv8-25v2-qmq8",
+					"GHSA-v5mp-jgw5-2x6j",
+					"GHSA-v6wh-96g9-6wx3",
+					"GHSA-vmf3-w455-68vh",
+					"GHSA-w4g8-mp59-hhc3",
+					"GHSA-w8wr-v893-vjvp",
+					"GHSA-wpwg-r92p-fjjh",
+					"GHSA-wrjc-x8rr-h8h6",
+					"GHSA-x8j4-g9rr-8j87",
+					"GHSA-xm6h-2993-3ch9"
+				]
+			},
+			{
+				"name": "@remix-run/express",
+				"severity": "critical",
+				"vulnerabilities": {
+					"info": 0,
+					"low": 0,
+					"moderate": 0,
+					"high": 2,
+					"critical": 2,
+					"total": 4
+				},
+				"advisories": [
+					"GHSA-9583-h5hc-x8cw",
+					"GHSA-h5cw-625j-3rxh",
+					"GHSA-rxv8-25v2-qmq8"
+				]
+			},
+			{
+				"name": "@remix-run/fs-routes",
+				"severity": "critical",
+				"vulnerabilities": {
+					"info": 0,
+					"low": 0,
+					"moderate": 4,
+					"high": 9,
+					"critical": 9,
+					"total": 22
+				},
+				"advisories": [
+					"GHSA-23c5-xmqv-rm74",
+					"GHSA-23hp-3jrh-7fpw",
+					"GHSA-2h56-6pjq-xv8m",
+					"GHSA-2xp8-p559-r942",
+					"GHSA-337j-9hxr-rhxg",
+					"GHSA-343g-5v7x-x325",
+					"GHSA-34x7-hfp2-rc4v",
+					"GHSA-3g3m-2fjr-6pw4",
+					"GHSA-3ppc-4f35-3m26",
+					"GHSA-4qx8-w7c3-pj3p",
+					"GHSA-4w7w-66w2-5vf9",
+					"GHSA-4x64-245j-54h4",
+					"GHSA-587h-7wmj-h5pm",
+					"GHSA-5j98-mcp5-4vw2",
+					"GHSA-5mp5-f8vr-fwgg",
+					"GHSA-5qxq-cgm8-6j7r",
+					"GHSA-67mh-4wv8-2f99",
+					"GHSA-698v-4r3x-3vcv",
+					"GHSA-7c32-79xj-j3jp",
+					"GHSA-7m2v-44vx-v55w",
+					"GHSA-7r86-cg39-jmmj",
+					"GHSA-8282-h5g3-523j",
+					"GHSA-82x6-q7mm-w9cf",
+					"GHSA-83g3-92jg-28cx",
+					"GHSA-844h-fxvq-x544",
+					"GHSA-8qq5-rm4j-mr97",
+					"GHSA-8x88-c5mf-7j5w",
+					"GHSA-9239-v992-p74f",
+					"GHSA-9583-h5hc-x8cw",
+					"GHSA-9hmx-4f52-v64x",
+					"GHSA-9j36-46c5-8qff",
+					"GHSA-9j65-hcg3-gc64",
+					"GHSA-9jrq-w75r-8gcw",
+					"GHSA-9pfw-68pj-348w",
+					"GHSA-9ppj-qmqm-q256",
+					"GHSA-9qmh-m7c6-f92p",
+					"GHSA-c859-jr93-m5j4",
+					"GHSA-f7f6-9jq7-3rqj",
+					"GHSA-ffhw-4r4q-5cwv",
+					"GHSA-fv35-hr65-fh5c",
+					"GHSA-fx2h-pf6j-xcff",
+					"GHSA-g3hv-75wg-m249",
+					"GHSA-g7r4-m6w7-qqqr",
+					"GHSA-gvrf-jx37-rjv5",
+					"GHSA-gvwx-54wh-qm9j",
+					"GHSA-h5cw-625j-3rxh",
+					"GHSA-h895-cgqg-jf52",
+					"GHSA-hjrx-998g-jwmr",
+					"GHSA-hqgx-p3r3-2cfg",
+					"GHSA-jjmj-jmhj-qwj2",
+					"GHSA-mhqm-9wj8-w7r4",
+					"GHSA-mpg7-vg3p-wc3m",
+					"GHSA-p4f5-76q4-ffq7",
+					"GHSA-p4w4-63wp-74wq",
+					"GHSA-ph72-6qx5-m2gq",
+					"GHSA-q375-c72j-q2hj",
+					"GHSA-qffp-2rhf-9h96",
+					"GHSA-qm2x-gh7j-rqqf",
+					"GHSA-qv2w-fc3h-pm27",
+					"GHSA-r292-9mhp-454m",
+					"GHSA-r6q2-hw4h-h46w",
+					"GHSA-r825-w8mm-5pxw",
+					"GHSA-rq7h-c2jc-7f22",
+					"GHSA-rxv8-25v2-qmq8",
+					"GHSA-v5mp-jgw5-2x6j",
+					"GHSA-v6wh-96g9-6wx3",
+					"GHSA-vmf3-w455-68vh",
+					"GHSA-w4g8-mp59-hhc3",
+					"GHSA-w8wr-v893-vjvp",
+					"GHSA-wpwg-r92p-fjjh",
+					"GHSA-wrjc-x8rr-h8h6",
+					"GHSA-x8j4-g9rr-8j87",
+					"GHSA-xm6h-2993-3ch9"
+				]
+			},
+			{
+				"name": "@remix-run/netlify",
+				"severity": "critical",
+				"vulnerabilities": {
+					"info": 0,
+					"low": 1,
+					"moderate": 0,
+					"high": 2,
+					"critical": 2,
+					"total": 5
+				},
+				"advisories": [
+					"GHSA-2j2x-hqr9-3h42",
+					"GHSA-2w69-qvjg-hvjx",
+					"GHSA-9583-h5hc-x8cw",
+					"GHSA-h5cw-625j-3rxh",
+					"GHSA-pxg6-pf52-xh8x"
+				]
+			},
+			{
+				"name": "@remix-run/node",
+				"severity": "critical",
+				"vulnerabilities": {
+					"info": 0,
+					"low": 0,
+					"moderate": 0,
+					"high": 2,
+					"critical": 1,
+					"total": 3
+				},
+				"advisories": [
+					"GHSA-9583-h5hc-x8cw",
+					"GHSA-h5cw-625j-3rxh",
+					"GHSA-rxv8-25v2-qmq8"
+				]
+			},
+			{
+				"name": "@remix-run/route-config",
+				"severity": "critical",
+				"vulnerabilities": {
+					"info": 0,
+					"low": 0,
+					"moderate": 4,
+					"high": 9,
+					"critical": 8,
+					"total": 21
+				},
+				"advisories": [
+					"GHSA-23c5-xmqv-rm74",
+					"GHSA-23hp-3jrh-7fpw",
+					"GHSA-2h56-6pjq-xv8m",
+					"GHSA-2xp8-p559-r942",
+					"GHSA-337j-9hxr-rhxg",
+					"GHSA-343g-5v7x-x325",
+					"GHSA-34x7-hfp2-rc4v",
+					"GHSA-3g3m-2fjr-6pw4",
+					"GHSA-3ppc-4f35-3m26",
+					"GHSA-4qx8-w7c3-pj3p",
+					"GHSA-4w7w-66w2-5vf9",
+					"GHSA-4x64-245j-54h4",
+					"GHSA-587h-7wmj-h5pm",
+					"GHSA-5j98-mcp5-4vw2",
+					"GHSA-5mp5-f8vr-fwgg",
+					"GHSA-5qxq-cgm8-6j7r",
+					"GHSA-67mh-4wv8-2f99",
+					"GHSA-698v-4r3x-3vcv",
+					"GHSA-7c32-79xj-j3jp",
+					"GHSA-7m2v-44vx-v55w",
+					"GHSA-7r86-cg39-jmmj",
+					"GHSA-8282-h5g3-523j",
+					"GHSA-82x6-q7mm-w9cf",
+					"GHSA-83g3-92jg-28cx",
+					"GHSA-844h-fxvq-x544",
+					"GHSA-8qq5-rm4j-mr97",
+					"GHSA-8x88-c5mf-7j5w",
+					"GHSA-9239-v992-p74f",
+					"GHSA-9583-h5hc-x8cw",
+					"GHSA-9hmx-4f52-v64x",
+					"GHSA-9j36-46c5-8qff",
+					"GHSA-9j65-hcg3-gc64",
+					"GHSA-9jrq-w75r-8gcw",
+					"GHSA-9pfw-68pj-348w",
+					"GHSA-9ppj-qmqm-q256",
+					"GHSA-9qmh-m7c6-f92p",
+					"GHSA-c859-jr93-m5j4",
+					"GHSA-f7f6-9jq7-3rqj",
+					"GHSA-ffhw-4r4q-5cwv",
+					"GHSA-fv35-hr65-fh5c",
+					"GHSA-fx2h-pf6j-xcff",
+					"GHSA-g3hv-75wg-m249",
+					"GHSA-g7r4-m6w7-qqqr",
+					"GHSA-gvrf-jx37-rjv5",
+					"GHSA-gvwx-54wh-qm9j",
+					"GHSA-h5cw-625j-3rxh",
+					"GHSA-h895-cgqg-jf52",
+					"GHSA-hjrx-998g-jwmr",
+					"GHSA-hqgx-p3r3-2cfg",
+					"GHSA-jjmj-jmhj-qwj2",
+					"GHSA-mhqm-9wj8-w7r4",
+					"GHSA-mpg7-vg3p-wc3m",
+					"GHSA-p4f5-76q4-ffq7",
+					"GHSA-p4w4-63wp-74wq",
+					"GHSA-ph72-6qx5-m2gq",
+					"GHSA-q375-c72j-q2hj",
+					"GHSA-qffp-2rhf-9h96",
+					"GHSA-qm2x-gh7j-rqqf",
+					"GHSA-qv2w-fc3h-pm27",
+					"GHSA-r292-9mhp-454m",
+					"GHSA-r6q2-hw4h-h46w",
+					"GHSA-r825-w8mm-5pxw",
+					"GHSA-rq7h-c2jc-7f22",
+					"GHSA-rxv8-25v2-qmq8",
+					"GHSA-v5mp-jgw5-2x6j",
+					"GHSA-v6wh-96g9-6wx3",
+					"GHSA-vmf3-w455-68vh",
+					"GHSA-w4g8-mp59-hhc3",
+					"GHSA-w8wr-v893-vjvp",
+					"GHSA-wpwg-r92p-fjjh",
+					"GHSA-wrjc-x8rr-h8h6",
+					"GHSA-x8j4-g9rr-8j87",
+					"GHSA-xm6h-2993-3ch9"
+				]
+			},
+			{
+				"name": "@remix-run/routes-option-adapter",
+				"severity": "critical",
+				"vulnerabilities": {
+					"info": 0,
+					"low": 0,
+					"moderate": 4,
+					"high": 9,
+					"critical": 9,
+					"total": 22
+				},
+				"advisories": [
+					"GHSA-23c5-xmqv-rm74",
+					"GHSA-23hp-3jrh-7fpw",
+					"GHSA-2h56-6pjq-xv8m",
+					"GHSA-2xp8-p559-r942",
+					"GHSA-337j-9hxr-rhxg",
+					"GHSA-343g-5v7x-x325",
+					"GHSA-34x7-hfp2-rc4v",
+					"GHSA-3g3m-2fjr-6pw4",
+					"GHSA-3ppc-4f35-3m26",
+					"GHSA-4qx8-w7c3-pj3p",
+					"GHSA-4w7w-66w2-5vf9",
+					"GHSA-4x64-245j-54h4",
+					"GHSA-587h-7wmj-h5pm",
+					"GHSA-5j98-mcp5-4vw2",
+					"GHSA-5mp5-f8vr-fwgg",
+					"GHSA-5qxq-cgm8-6j7r",
+					"GHSA-67mh-4wv8-2f99",
+					"GHSA-698v-4r3x-3vcv",
+					"GHSA-7c32-79xj-j3jp",
+					"GHSA-7m2v-44vx-v55w",
+					"GHSA-7r86-cg39-jmmj",
+					"GHSA-8282-h5g3-523j",
+					"GHSA-82x6-q7mm-w9cf",
+					"GHSA-83g3-92jg-28cx",
+					"GHSA-844h-fxvq-x544",
+					"GHSA-8qq5-rm4j-mr97",
+					"GHSA-8x88-c5mf-7j5w",
+					"GHSA-9239-v992-p74f",
+					"GHSA-9583-h5hc-x8cw",
+					"GHSA-9hmx-4f52-v64x",
+					"GHSA-9j36-46c5-8qff",
+					"GHSA-9j65-hcg3-gc64",
+					"GHSA-9jrq-w75r-8gcw",
+					"GHSA-9pfw-68pj-348w",
+					"GHSA-9ppj-qmqm-q256",
+					"GHSA-9qmh-m7c6-f92p",
+					"GHSA-c859-jr93-m5j4",
+					"GHSA-f7f6-9jq7-3rqj",
+					"GHSA-ffhw-4r4q-5cwv",
+					"GHSA-fv35-hr65-fh5c",
+					"GHSA-fx2h-pf6j-xcff",
+					"GHSA-g3hv-75wg-m249",
+					"GHSA-g7r4-m6w7-qqqr",
+					"GHSA-gvrf-jx37-rjv5",
+					"GHSA-gvwx-54wh-qm9j",
+					"GHSA-h5cw-625j-3rxh",
+					"GHSA-h895-cgqg-jf52",
+					"GHSA-hjrx-998g-jwmr",
+					"GHSA-hqgx-p3r3-2cfg",
+					"GHSA-jjmj-jmhj-qwj2",
+					"GHSA-mhqm-9wj8-w7r4",
+					"GHSA-mpg7-vg3p-wc3m",
+					"GHSA-p4f5-76q4-ffq7",
+					"GHSA-p4w4-63wp-74wq",
+					"GHSA-ph72-6qx5-m2gq",
+					"GHSA-q375-c72j-q2hj",
+					"GHSA-qffp-2rhf-9h96",
+					"GHSA-qm2x-gh7j-rqqf",
+					"GHSA-qv2w-fc3h-pm27",
+					"GHSA-r292-9mhp-454m",
+					"GHSA-r6q2-hw4h-h46w",
+					"GHSA-r825-w8mm-5pxw",
+					"GHSA-rq7h-c2jc-7f22",
+					"GHSA-rxv8-25v2-qmq8",
+					"GHSA-v5mp-jgw5-2x6j",
+					"GHSA-v6wh-96g9-6wx3",
+					"GHSA-vmf3-w455-68vh",
+					"GHSA-w4g8-mp59-hhc3",
+					"GHSA-w8wr-v893-vjvp",
+					"GHSA-wpwg-r92p-fjjh",
+					"GHSA-wrjc-x8rr-h8h6",
+					"GHSA-x8j4-g9rr-8j87",
+					"GHSA-xm6h-2993-3ch9"
+				]
+			},
+			{
+				"name": "@remix-run/serve",
+				"severity": "critical",
+				"vulnerabilities": {
+					"info": 0,
+					"low": 0,
+					"moderate": 0,
+					"high": 2,
+					"critical": 3,
+					"total": 5
+				},
+				"advisories": [
+					"GHSA-9583-h5hc-x8cw",
+					"GHSA-h5cw-625j-3rxh",
+					"GHSA-rxv8-25v2-qmq8"
+				]
+			},
+			{
+				"name": "@remix-run/testing",
+				"severity": "critical",
+				"vulnerabilities": {
+					"info": 0,
+					"low": 0,
+					"moderate": 0,
+					"high": 5,
+					"critical": 2,
+					"total": 7
+				},
+				"advisories": [
+					"GHSA-337j-9hxr-rhxg",
+					"GHSA-7m2v-44vx-v55w",
+					"GHSA-9583-h5hc-x8cw",
+					"GHSA-h5cw-625j-3rxh",
+					"GHSA-jjmj-jmhj-qwj2",
+					"GHSA-rxv8-25v2-qmq8",
+					"GHSA-wrjc-x8rr-h8h6",
+					"GHSA-x8j4-g9rr-8j87"
+				]
+			},
+			{
+				"name": "@remix-run/v1-route-convention",
+				"severity": "critical",
+				"vulnerabilities": {
+					"info": 0,
+					"low": 0,
+					"moderate": 4,
+					"high": 10,
+					"critical": 7,
+					"total": 21
+				},
+				"advisories": [
+					"GHSA-23c5-xmqv-rm74",
+					"GHSA-23hp-3jrh-7fpw",
+					"GHSA-2h56-6pjq-xv8m",
+					"GHSA-2xp8-p559-r942",
+					"GHSA-337j-9hxr-rhxg",
+					"GHSA-343g-5v7x-x325",
+					"GHSA-34x7-hfp2-rc4v",
+					"GHSA-3g3m-2fjr-6pw4",
+					"GHSA-3ppc-4f35-3m26",
+					"GHSA-4qx8-w7c3-pj3p",
+					"GHSA-4w7w-66w2-5vf9",
+					"GHSA-4x64-245j-54h4",
+					"GHSA-587h-7wmj-h5pm",
+					"GHSA-5j98-mcp5-4vw2",
+					"GHSA-5mp5-f8vr-fwgg",
+					"GHSA-5qxq-cgm8-6j7r",
+					"GHSA-67mh-4wv8-2f99",
+					"GHSA-698v-4r3x-3vcv",
+					"GHSA-7c32-79xj-j3jp",
+					"GHSA-7m2v-44vx-v55w",
+					"GHSA-7r86-cg39-jmmj",
+					"GHSA-8282-h5g3-523j",
+					"GHSA-82x6-q7mm-w9cf",
+					"GHSA-83g3-92jg-28cx",
+					"GHSA-844h-fxvq-x544",
+					"GHSA-8qq5-rm4j-mr97",
+					"GHSA-8x88-c5mf-7j5w",
+					"GHSA-9239-v992-p74f",
+					"GHSA-9583-h5hc-x8cw",
+					"GHSA-9hmx-4f52-v64x",
+					"GHSA-9j36-46c5-8qff",
+					"GHSA-9j65-hcg3-gc64",
+					"GHSA-9jrq-w75r-8gcw",
+					"GHSA-9pfw-68pj-348w",
+					"GHSA-9ppj-qmqm-q256",
+					"GHSA-9qmh-m7c6-f92p",
+					"GHSA-c859-jr93-m5j4",
+					"GHSA-f7f6-9jq7-3rqj",
+					"GHSA-ffhw-4r4q-5cwv",
+					"GHSA-fv35-hr65-fh5c",
+					"GHSA-fx2h-pf6j-xcff",
+					"GHSA-g3hv-75wg-m249",
+					"GHSA-g7r4-m6w7-qqqr",
+					"GHSA-gvrf-jx37-rjv5",
+					"GHSA-gvwx-54wh-qm9j",
+					"GHSA-h5cw-625j-3rxh",
+					"GHSA-h895-cgqg-jf52",
+					"GHSA-hjrx-998g-jwmr",
+					"GHSA-hqgx-p3r3-2cfg",
+					"GHSA-jjmj-jmhj-qwj2",
+					"GHSA-mhqm-9wj8-w7r4",
+					"GHSA-mpg7-vg3p-wc3m",
+					"GHSA-p4f5-76q4-ffq7",
+					"GHSA-p4w4-63wp-74wq",
+					"GHSA-ph72-6qx5-m2gq",
+					"GHSA-q375-c72j-q2hj",
+					"GHSA-qffp-2rhf-9h96",
+					"GHSA-qm2x-gh7j-rqqf",
+					"GHSA-qv2w-fc3h-pm27",
+					"GHSA-r292-9mhp-454m",
+					"GHSA-r6q2-hw4h-h46w",
+					"GHSA-r825-w8mm-5pxw",
+					"GHSA-rq7h-c2jc-7f22",
+					"GHSA-rxv8-25v2-qmq8",
+					"GHSA-v5mp-jgw5-2x6j",
+					"GHSA-v6wh-96g9-6wx3",
+					"GHSA-vmf3-w455-68vh",
+					"GHSA-w4g8-mp59-hhc3",
+					"GHSA-w8wr-v893-vjvp",
+					"GHSA-wpwg-r92p-fjjh",
+					"GHSA-wrjc-x8rr-h8h6",
+					"GHSA-x8j4-g9rr-8j87",
+					"GHSA-xm6h-2993-3ch9"
+				]
+			},
+			{
+				"name": "@remix-run/vercel",
+				"severity": "critical",
+				"vulnerabilities": {
+					"info": 0,
+					"low": 1,
+					"moderate": 0,
+					"high": 2,
+					"critical": 2,
+					"total": 5
+				},
+				"advisories": [
+					"GHSA-2j2x-hqr9-3h42",
+					"GHSA-2w69-qvjg-hvjx",
+					"GHSA-9583-h5hc-x8cw",
+					"GHSA-h5cw-625j-3rxh",
+					"GHSA-pxg6-pf52-xh8x"
+				]
+			},
+			{
+				"name": "cross-spawn",
+				"severity": "critical",
+				"vulnerabilities": {
+					"info": 0,
+					"low": 0,
+					"moderate": 0,
+					"high": 0,
+					"critical": 1,
+					"total": 1
+				},
+				"advisories": [
+					"GHSA-3xgq-45jj-v275",
+					"GHSA-ghv9-86vm-4v8m",
+					"GHSA-m6qr-m48x-3xhh",
+					"GHSA-w3gc-668g-rf8f"
+				],
+				"vendoredBy": "vite"
+			},
+			{
+				"name": "shell-quote",
+				"severity": "critical",
+				"vulnerabilities": {
+					"info": 0,
+					"low": 0,
+					"moderate": 0,
+					"high": 0,
+					"critical": 1,
+					"total": 1
+				},
+				"advisories": [
+					"GHSA-395f-4hp3-45gv",
+					"GHSA-w7jw-789q-3m8p"
+				],
+				"vendoredBy": "vite"
+			},
+			{
+				"name": "@react-router/fs-routes",
+				"severity": "high",
+				"vulnerabilities": {
+					"info": 0,
+					"low": 0,
+					"moderate": 0,
+					"high": 2,
+					"critical": 0,
+					"total": 2
+				},
+				"advisories": [
+					"GHSA-23c5-xmqv-rm74",
+					"GHSA-3ppc-4f35-3m26",
+					"GHSA-7r86-cg39-jmmj",
+					"GHSA-c859-jr93-m5j4",
+					"GHSA-g3hv-75wg-m249"
+				]
+			},
+			{
+				"name": "@remix-run/cloudflare",
+				"severity": "high",
+				"vulnerabilities": {
+					"info": 0,
+					"low": 0,
+					"moderate": 0,
+					"high": 3,
+					"critical": 0,
+					"total": 3
+				},
+				"advisories": [
+					"GHSA-h5cw-625j-3rxh",
+					"GHSA-rxv8-25v2-qmq8"
+				]
+			},
+			{
+				"name": "@remix-run/cloudflare-pages",
+				"severity": "high",
+				"vulnerabilities": {
+					"info": 0,
+					"low": 0,
+					"moderate": 0,
+					"high": 4,
+					"critical": 0,
+					"total": 4
+				},
+				"advisories": [
+					"GHSA-h5cw-625j-3rxh",
+					"GHSA-rxv8-25v2-qmq8"
+				]
+			},
+			{
+				"name": "@remix-run/cloudflare-workers",
+				"severity": "high",
+				"vulnerabilities": {
+					"info": 0,
+					"low": 0,
+					"moderate": 0,
+					"high": 4,
+					"critical": 0,
+					"total": 4
+				},
+				"advisories": [
+					"GHSA-h5cw-625j-3rxh",
+					"GHSA-rxv8-25v2-qmq8"
+				]
+			},
+			{
+				"name": "@remix-run/deno",
+				"severity": "high",
+				"vulnerabilities": {
+					"info": 0,
+					"low": 0,
+					"moderate": 0,
+					"high": 3,
+					"critical": 0,
+					"total": 3
+				},
+				"advisories": [
+					"GHSA-h5cw-625j-3rxh",
+					"GHSA-rxv8-25v2-qmq8"
+				]
+			},
+			{
+				"name": "@remix-run/react",
+				"severity": "high",
+				"vulnerabilities": {
+					"info": 0,
+					"low": 0,
+					"moderate": 0,
+					"high": 5,
+					"critical": 0,
+					"total": 5
+				},
+				"advisories": [
+					"GHSA-337j-9hxr-rhxg",
+					"GHSA-7m2v-44vx-v55w",
+					"GHSA-h5cw-625j-3rxh",
+					"GHSA-jjmj-jmhj-qwj2",
+					"GHSA-rxv8-25v2-qmq8",
+					"GHSA-wrjc-x8rr-h8h6",
+					"GHSA-x8j4-g9rr-8j87"
+				]
+			},
+			{
+				"name": "@remix-run/server-runtime",
+				"severity": "high",
+				"vulnerabilities": {
+					"info": 0,
+					"low": 0,
+					"moderate": 0,
+					"high": 2,
+					"critical": 0,
+					"total": 2
+				},
+				"advisories": [
+					"GHSA-h5cw-625j-3rxh",
+					"GHSA-rxv8-25v2-qmq8"
+				]
+			},
+			{
+				"name": "@remix-run/v1-meta",
+				"severity": "high",
+				"vulnerabilities": {
+					"info": 0,
+					"low": 0,
+					"moderate": 0,
+					"high": 5,
+					"critical": 0,
+					"total": 5
+				},
+				"advisories": [
+					"GHSA-337j-9hxr-rhxg",
+					"GHSA-7m2v-44vx-v55w",
+					"GHSA-h5cw-625j-3rxh",
+					"GHSA-jjmj-jmhj-qwj2",
+					"GHSA-rxv8-25v2-qmq8",
+					"GHSA-wrjc-x8rr-h8h6",
+					"GHSA-x8j4-g9rr-8j87"
+				]
+			},
+			{
+				"name": "@rollup/plugin-commonjs",
+				"severity": "high",
+				"vulnerabilities": {
+					"info": 0,
+					"low": 0,
+					"moderate": 0,
+					"high": 3,
+					"critical": 0,
+					"total": 3
+				},
+				"advisories": [
+					"GHSA-23c5-xmqv-rm74",
+					"GHSA-3g3m-2fjr-6pw4",
+					"GHSA-3ppc-4f35-3m26",
+					"GHSA-5j98-mcp5-4vw2",
+					"GHSA-7r86-cg39-jmmj",
+					"GHSA-c859-jr93-m5j4",
+					"GHSA-g3hv-75wg-m249",
+					"GHSA-ph72-6qx5-m2gq",
+					"GHSA-w4g8-mp59-hhc3"
+				],
+				"vendoredBy": "vite"
+			},
+			{
+				"name": "brace-expansion",
+				"severity": "high",
+				"vulnerabilities": {
+					"info": 0,
+					"low": 0,
+					"moderate": 0,
+					"high": 1,
+					"critical": 0,
+					"total": 1
+				},
+				"advisories": [
+					"GHSA-3jxr-9vmj-r5cp",
+					"GHSA-6j4f-fj2g-mc7p",
+					"GHSA-f886-m6hf-6m8v",
+					"GHSA-mh99-v99m-4gvg",
+					"GHSA-q2hr-2g5m-vwhr",
+					"GHSA-qhr7-859c-m2p7",
+					"GHSA-rgw5-rvv9-x895",
+					"GHSA-v6h2-p8h4-qcjw"
+				],
+				"vendoredBy": "vite"
+			},
+			{
+				"name": "glob",
+				"severity": "high",
+				"vulnerabilities": {
+					"info": 0,
+					"low": 0,
+					"moderate": 0,
+					"high": 2,
+					"critical": 0,
+					"total": 2
+				},
+				"advisories": [
+					"GHSA-23c5-xmqv-rm74",
+					"GHSA-3g3m-2fjr-6pw4",
+					"GHSA-3ppc-4f35-3m26",
+					"GHSA-5j98-mcp5-4vw2",
+					"GHSA-7r86-cg39-jmmj",
+					"GHSA-c859-jr93-m5j4",
+					"GHSA-g3hv-75wg-m249",
+					"GHSA-ph72-6qx5-m2gq",
+					"GHSA-w4g8-mp59-hhc3"
+				],
+				"vendoredBy": "vite"
+			},
+			{
+				"name": "launch-editor",
+				"severity": "high",
+				"vulnerabilities": {
+					"info": 0,
+					"low": 0,
+					"moderate": 0,
+					"high": 1,
+					"critical": 0,
+					"total": 1
+				},
+				"advisories": [
+					"GHSA-587h-7wmj-h5pm",
+					"GHSA-698v-4r3x-3vcv",
+					"GHSA-r825-w8mm-5pxw",
+					"GHSA-v6wh-96g9-6wx3"
+				],
+				"vendoredBy": "vite"
+			},
+			{
+				"name": "minimatch",
+				"severity": "high",
+				"vulnerabilities": {
+					"info": 0,
+					"low": 0,
+					"moderate": 0,
+					"high": 1,
+					"critical": 0,
+					"total": 1
+				},
+				"advisories": [
+					"GHSA-23c5-xmqv-rm74",
+					"GHSA-3ppc-4f35-3m26",
+					"GHSA-7r86-cg39-jmmj",
+					"GHSA-c859-jr93-m5j4",
+					"GHSA-g3hv-75wg-m249"
+				],
+				"vendoredBy": "vite"
+			},
+			{
+				"name": "parse5",
+				"severity": "high",
+				"vulnerabilities": {
+					"info": 0,
+					"low": 0,
+					"moderate": 0,
+					"high": 1,
+					"critical": 0,
+					"total": 1
+				},
+				"advisories": [
+					"GHSA-wp8c-jm64-5g84"
+				],
+				"vendoredBy": "vite"
+			},
+			{
+				"name": "picomatch",
+				"severity": "high",
+				"vulnerabilities": {
+					"info": 0,
+					"low": 0,
+					"moderate": 0,
+					"high": 1,
+					"critical": 0,
+					"total": 1
+				},
+				"advisories": [
+					"GHSA-3v7f-55p6-f55p",
+					"GHSA-c2c7-rcm5-vvqj"
+				],
+				"vendoredBy": "vite"
+			},
+			{
+				"name": "ws",
+				"severity": "high",
+				"vulnerabilities": {
+					"info": 0,
+					"low": 0,
+					"moderate": 0,
+					"high": 1,
+					"critical": 0,
+					"total": 1
+				},
+				"advisories": [
+					"GHSA-25qv-j4h4-x525",
+					"GHSA-37g9-w4hg-h9qr",
+					"GHSA-58qx-3vcg-4xpx",
+					"GHSA-8862-65x6-997w",
+					"GHSA-96hv-2xvq-fx4p",
+					"GHSA-rx28-c24h-x234",
+					"GHSA-w7p6-25gg-jppr"
+				],
+				"vendoredBy": "vite"
+			},
+			{
+				"name": "@remix-run/cli",
+				"severity": "moderate",
+				"vulnerabilities": {
+					"info": 0,
+					"low": 0,
+					"moderate": 1,
+					"high": 0,
+					"critical": 0,
+					"total": 1
+				},
+				"advisories": [
+					"GHSA-67mh-4wv8-2f99",
+					"GHSA-g7r4-m6w7-qqqr"
+				]
+			},
+			{
+				"name": "@remix-run/test",
+				"severity": "moderate",
+				"vulnerabilities": {
+					"info": 0,
+					"low": 0,
+					"moderate": 1,
+					"high": 0,
+					"critical": 0,
+					"total": 1
+				},
+				"advisories": [
+					"GHSA-67mh-4wv8-2f99",
+					"GHSA-g7r4-m6w7-qqqr"
+				]
+			},
+			{
+				"name": "follow-redirects",
+				"severity": "moderate",
+				"vulnerabilities": {
+					"info": 0,
+					"low": 0,
+					"moderate": 1,
+					"high": 0,
+					"critical": 0,
+					"total": 1
+				},
+				"advisories": [
+					"GHSA-r4q5-vmmm-2653"
+				],
+				"vendoredBy": "vite"
+			},
+			{
+				"name": "postcss-selector-parser",
+				"severity": "moderate",
+				"vulnerabilities": {
+					"info": 0,
+					"low": 0,
+					"moderate": 1,
+					"high": 0,
+					"critical": 0,
+					"total": 1
+				},
+				"advisories": [
+					"GHSA-67xj-gfww-g738",
+					"GHSA-rj75-hqrm-r3gf",
+					"GHSA-w9m9-85wc-3x92"
+				],
+				"vendoredBy": "vite"
+			},
+			{
+				"name": "remix",
+				"severity": "moderate",
+				"vulnerabilities": {
+					"info": 0,
+					"low": 0,
+					"moderate": 1,
+					"high": 0,
+					"critical": 0,
+					"total": 1
+				},
+				"advisories": [
+					"GHSA-67mh-4wv8-2f99",
+					"GHSA-g7r4-m6w7-qqqr"
+				]
+			},
+			{
+				"name": "yaml",
+				"severity": "moderate",
+				"vulnerabilities": {
+					"info": 0,
+					"low": 0,
+					"moderate": 1,
+					"high": 0,
+					"critical": 0,
+					"total": 1
+				},
+				"advisories": [
+					"GHSA-48c2-rrv3-qjmp"
+				],
+				"vendoredBy": "vite"
+			}
+		],
+		"dependencyDetails": {
+			"installScripts": [
+				"esbuild@0.17.6",
+				"esbuild@0.21.5",
+				"esbuild@0.27.7",
+				"esbuild@0.28.2",
+				"fsevents@2.3.3"
+			],
+			"deprecated": [
+				"glob@10.5.0",
+				"tar@6.2.1"
+			]
+		},
+		"nonVendoredVulnerabilities": {
+			"info": 0,
+			"low": 2,
+			"moderate": 8,
+			"high": 12,
+			"critical": 16,
+			"total": 38
+		},
+		"missingFromAudit": [
+			{
+				"name": "@rollup/plugin-commonjs",
+				"severity": "high",
+				"bundlers": [
+					"vite"
+				]
+			},
+			{
+				"name": "brace-expansion",
+				"severity": "high",
+				"bundlers": [
+					"vite"
+				]
+			},
+			{
+				"name": "cross-spawn",
+				"severity": "critical",
+				"bundlers": [
+					"vite"
+				]
+			},
+			{
+				"name": "follow-redirects",
+				"severity": "moderate",
+				"bundlers": [
+					"vite"
+				]
+			},
+			{
+				"name": "launch-editor",
+				"severity": "high",
+				"bundlers": [
+					"vite"
+				]
+			},
+			{
+				"name": "parse5",
+				"severity": "high",
+				"bundlers": [
+					"vite"
+				]
+			},
+			{
+				"name": "picomatch",
+				"severity": "high",
+				"bundlers": [
+					"vite"
+				]
+			},
+			{
+				"name": "postcss-selector-parser",
+				"severity": "moderate",
+				"bundlers": [
+					"vite"
+				]
+			},
+			{
+				"name": "shell-quote",
+				"severity": "critical",
+				"bundlers": [
+					"vite"
+				]
+			},
+			{
+				"name": "ws",
+				"severity": "high",
+				"bundlers": [
+					"vite"
+				]
+			},
+			{
+				"name": "yaml",
+				"severity": "moderate",
+				"bundlers": [
+					"vite"
+				]
+			}
+		],
+		"vendored": {
+			"vite@5.4.21": {
+				"@ampproject/remapping@2.3.0": "@ampproject/remapping@2.3.0",
+				"@jridgewell/gen-mapping@0.3.5": "@jridgewell/gen-mapping@0.3.5",
+				"@jridgewell/resolve-uri@3.1.2": "@jridgewell/resolve-uri@3.1.2",
+				"@jridgewell/set-array@1.2.1": "@jridgewell/set-array@1.2.1",
+				"@jridgewell/sourcemap-codec@1.5.0": "@jridgewell/sourcemap-codec@1.5.0",
+				"@jridgewell/trace-mapping@0.3.25": "@jridgewell/trace-mapping@0.3.25",
+				"@nodelib/fs.scandir@2.1.5": "@nodelib/fs.scandir@2.1.5",
+				"@nodelib/fs.stat@2.0.5": "@nodelib/fs.stat@2.0.5",
+				"@nodelib/fs.walk@1.2.8": "@nodelib/fs.walk@1.2.8",
+				"@polka/compression@1.0.0-next.25": "@polka/compression@1.0.0-next.25",
+				"@polka/url@1.0.0-next.24": "@polka/url@1.0.0-next.24",
+				"@rollup/plugin-alias@5.1.0": "@rollup/plugin-alias@5.1.0",
+				"@rollup/plugin-commonjs@26.0.1": "@rollup/plugin-commonjs@26.0.1",
+				"@rollup/plugin-dynamic-import-vars@2.1.2": "@rollup/plugin-dynamic-import-vars@2.1.2",
+				"@rollup/pluginutils@5.1.0": "@rollup/pluginutils@5.1.0",
+				"ansi-regex@6.0.1": "ansi-regex@6.0.1",
+				"anymatch@3.1.2": "anymatch@3.1.2",
+				"artichokie@0.2.1": "artichokie@0.2.1",
+				"astring@1.8.6": "astring@1.8.6",
+				"balanced-match@1.0.2": "balanced-match@1.0.2",
+				"binary-extensions@2.2.0": "binary-extensions@2.2.0",
+				"brace-expansion@2.0.1": "brace-expansion@2.0.1",
+				"braces@3.0.3": "braces@3.0.3",
+				"cac@6.7.14": "cac@6.7.14",
+				"chokidar@3.6.0": "chokidar@3.6.0",
+				"commondir@1.0.1": "commondir@1.0.1",
+				"connect@3.7.0": "connect@3.7.0",
+				"convert-source-map@2.0.0": "convert-source-map@2.0.0",
+				"cors@2.8.5": "cors@2.8.5",
+				"cross-spawn@7.0.3": "cross-spawn@7.0.3",
+				"cssesc@3.0.0": "cssesc@3.0.0",
+				"debug@4.3.6": "debug@4.3.6",
+				"debug@2.6.9": "debug@2.6.9",
+				"define-lazy-prop@2.0.0": "define-lazy-prop@2.0.0",
+				"dotenv@16.4.5": "dotenv@16.4.5",
+				"dotenv-expand@11.0.6": "dotenv-expand@11.0.6",
+				"ee-first@1.1.1": "ee-first@1.1.1",
+				"encodeurl@1.0.2": "encodeurl@1.0.2",
+				"entities@4.5.0": "entities@4.5.0",
+				"es-module-lexer@1.5.4": "es-module-lexer@1.5.4",
+				"escape-html@1.0.3": "escape-html@1.0.3",
+				"estree-walker@3.0.3": "estree-walker@3.0.3",
+				"estree-walker@2.0.2": "estree-walker@2.0.2",
+				"etag@1.8.1": "etag@1.8.1",
+				"eventemitter3@4.0.7": "eventemitter3@4.0.7",
+				"fast-glob@3.3.2": "fast-glob@3.3.2",
+				"fastq@1.17.1": "fastq@1.17.1",
+				"fill-range@7.1.1": "fill-range@7.1.1",
+				"finalhandler@1.1.2": "finalhandler@1.1.2",
+				"follow-redirects@1.15.6": "follow-redirects@1.15.6",
+				"generic-names@4.0.0": "generic-names@4.0.0",
+				"glob@10.4.5": "glob@10.4.5",
+				"glob-parent@5.1.2": "glob-parent@5.1.2",
+				"http-proxy@1.18.1": "http-proxy@1.18.1",
+				"icss-utils@5.1.0": "icss-utils@5.1.0",
+				"is-binary-path@2.1.0": "is-binary-path@2.1.0",
+				"is-docker@2.2.1": "is-docker@2.2.1",
+				"is-extglob@2.1.1": "is-extglob@2.1.1",
+				"is-glob@4.0.3": "is-glob@4.0.3",
+				"is-number@7.0.0": "is-number@7.0.0",
+				"is-reference@3.0.2": "is-reference@3.0.2",
+				"is-reference@1.2.1": "is-reference@1.2.1",
+				"is-wsl@2.2.0": "is-wsl@2.2.0",
+				"isexe@2.0.0": "isexe@2.0.0",
+				"js-tokens@9.0.0": "js-tokens@9.0.0",
+				"launch-editor@2.9.1": "launch-editor@2.9.1",
+				"launch-editor-middleware@2.9.1": "launch-editor-middleware@2.9.1",
+				"lilconfig@3.1.2": "lilconfig@3.1.2",
+				"loader-utils@3.2.1": "loader-utils@3.2.1",
+				"lodash.camelcase@4.3.0": "lodash.camelcase@4.3.0",
+				"lru-cache@10.4.3": "lru-cache@10.4.3",
+				"magic-string@0.30.11": "magic-string@0.30.11",
+				"merge2@1.4.1": "merge2@1.4.1",
+				"micromatch@4.0.8": "micromatch@4.0.8",
+				"minimatch@9.0.5": "minimatch@9.0.5",
+				"minipass@7.1.2": "minipass@7.1.2",
+				"mlly@1.7.1": "mlly@1.7.1",
+				"mrmime@2.0.0": "mrmime@2.0.0",
+				"ms@2.1.2": "ms@2.1.2",
+				"ms@2.0.0": "ms@2.0.0",
+				"normalize-path@3.0.0": "normalize-path@3.0.0",
+				"object-assign@4.1.1": "object-assign@4.1.1",
+				"on-finished@2.3.0": "on-finished@2.3.0",
+				"open@8.4.2": "open@8.4.2",
+				"parse5@7.1.2": "parse5@7.1.2",
+				"parseurl@1.3.3": "parseurl@1.3.3",
+				"path-key@3.1.1": "path-key@3.1.1",
+				"path-scurry@1.11.1": "path-scurry@1.11.1",
+				"periscopic@4.0.2": "periscopic@4.0.2",
+				"picocolors@1.0.1": "picocolors@1.0.1",
+				"picomatch@2.3.1": "picomatch@2.3.1",
+				"pify@2.3.0": "pify@2.3.0",
+				"postcss-import@16.1.0": "postcss-import@16.1.0",
+				"postcss-load-config@4.0.2": "postcss-load-config@4.0.2",
+				"postcss-modules@6.0.0": "postcss-modules@6.0.0",
+				"postcss-modules-extract-imports@3.1.0": "postcss-modules-extract-imports@3.1.0",
+				"postcss-modules-local-by-default@4.0.5": "postcss-modules-local-by-default@4.0.5",
+				"postcss-modules-scope@3.2.0": "postcss-modules-scope@3.2.0",
+				"postcss-modules-values@4.0.0": "postcss-modules-values@4.0.0",
+				"postcss-selector-parser@6.1.1": "postcss-selector-parser@6.1.1",
+				"postcss-value-parser@4.2.0": "postcss-value-parser@4.2.0",
+				"queue-microtask@1.2.3": "queue-microtask@1.2.3",
+				"read-cache@1.0.0": "read-cache@1.0.0",
+				"readdirp@3.6.0": "readdirp@3.6.0",
+				"requires-port@1.0.0": "requires-port@1.0.0",
+				"resolve.exports@2.0.2": "resolve.exports@2.0.2",
+				"reusify@1.0.4": "reusify@1.0.4",
+				"run-parallel@1.2.0": "run-parallel@1.2.0",
+				"shebang-command@2.0.0": "shebang-command@2.0.0",
+				"shebang-regex@3.0.0": "shebang-regex@3.0.0",
+				"shell-quote@1.8.1": "shell-quote@1.8.1",
+				"sirv@2.0.4": "sirv@2.0.4",
+				"statuses@1.5.0": "statuses@1.5.0",
+				"string-hash@1.1.3": "string-hash@1.1.3",
+				"strip-ansi@7.1.0": "strip-ansi@7.1.0",
+				"strip-literal@2.1.0": "strip-literal@2.1.0",
+				"to-regex-range@5.0.1": "to-regex-range@5.0.1",
+				"totalist@3.0.0": "totalist@3.0.0",
+				"tsconfck@3.1.4": "tsconfck@3.1.4",
+				"ufo@1.5.4": "ufo@1.5.4",
+				"unpipe@1.0.0": "unpipe@1.0.0",
+				"util-deprecate@1.0.2": "util-deprecate@1.0.2",
+				"utils-merge@1.0.1": "utils-merge@1.0.1",
+				"vary@1.1.2": "vary@1.1.2",
+				"which@2.0.2": "which@2.0.2",
+				"ws@8.18.0": "ws@8.18.0",
+				"yaml@2.5.0": "yaml@2.5.0"
+			},
+			"vite@8.4.6": {
+				"@jridgewell/gen-mapping@0.3.13": "@jridgewell/gen-mapping@0.3.13",
+				"@jridgewell/remapping@2.3.5": "@jridgewell/remapping@2.3.5",
+				"@jridgewell/resolve-uri@3.1.2": "@jridgewell/resolve-uri@3.1.2",
+				"@jridgewell/sourcemap-codec@1.6.0": "@jridgewell/sourcemap-codec@1.6.0",
+				"@jridgewell/trace-mapping@0.3.31": "@jridgewell/trace-mapping@0.3.31",
+				"@polka/compression@1.0.0-next.28": "@polka/compression@1.0.0-next.28",
+				"@polka/url@1.0.0-next.29": "@polka/url@1.0.0-next.29",
+				"@rollup/plugin-alias@6.1.0": "@rollup/plugin-alias@6.1.0",
+				"@rollup/plugin-dynamic-import-vars@2.1.4": "@rollup/plugin-dynamic-import-vars@2.1.4",
+				"@rollup/pluginutils@5.6.1": "@rollup/pluginutils@5.6.1",
+				"@vitest/utils@4.1.12": "@vitest/utils@4.1.12",
+				"@voidzero-dev/vite-task-client@0.2.0": "@voidzero-dev/vite-task-client@0.2.0",
+				"anymatch@3.1.3": "anymatch@3.1.3",
+				"artichokie@0.4.6": "artichokie@0.4.6",
+				"binary-extensions@2.3.0": "binary-extensions@2.3.0",
+				"braces@3.0.3": "braces@3.0.3",
+				"bundle-name@4.1.1": "bundle-name@4.1.1",
+				"cac@7.1.1": "cac@7.1.1",
+				"chokidar@3.6.0": "chokidar@3.6.0",
+				"connect@3.7.0": "connect@3.7.0",
+				"convert-source-map@2.0.0": "convert-source-map@2.0.0",
+				"cors@2.8.6": "cors@2.8.6",
+				"cssesc@3.0.0": "cssesc@3.0.0",
+				"default-browser@5.5.1": "default-browser@5.5.1",
+				"default-browser-id@5.0.1": "default-browser-id@5.0.1",
+				"define-lazy-prop@3.0.0": "define-lazy-prop@3.0.0",
+				"dotenv-expand@13.0.0": "dotenv-expand@13.0.0",
+				"ee-first@1.1.1": "ee-first@1.1.1",
+				"encodeurl@1.0.2": "encodeurl@1.0.2",
+				"entities@9.0.0": "entities@9.0.0",
+				"es-module-lexer@3.0.6": "es-module-lexer@3.0.6",
+				"escape-html@1.0.3": "escape-html@1.0.3",
+				"estree-walker@3.0.3": "estree-walker@3.0.3",
+				"estree-walker@2.0.2": "estree-walker@2.0.2",
+				"fill-range@7.1.1": "fill-range@7.1.1",
+				"finalhandler@1.1.2": "finalhandler@1.1.2",
+				"follow-redirects@1.16.2": "follow-redirects@1.16.2",
+				"fresh-import@0.2.1": "fresh-import@0.2.1",
+				"generic-names@4.0.0": "generic-names@4.0.0",
+				"glob-parent@5.1.2": "glob-parent@5.1.2",
+				"host-validation-middleware@0.1.4": "host-validation-middleware@0.1.4",
+				"http-proxy-3@1.23.3": "http-proxy-3@1.23.3",
+				"icss-utils@5.1.0": "icss-utils@5.1.0",
+				"is-binary-path@2.1.0": "is-binary-path@2.1.0",
+				"is-docker@3.0.0": "is-docker@3.0.0",
+				"is-extglob@2.1.1": "is-extglob@2.1.1",
+				"is-glob@4.0.3": "is-glob@4.0.3",
+				"is-inside-container@1.0.0": "is-inside-container@1.0.0",
+				"is-number@7.0.0": "is-number@7.0.0",
+				"is-reference@3.0.3": "is-reference@3.0.3",
+				"is-wsl@3.1.1": "is-wsl@3.1.1",
+				"js-tokens@10.0.0": "js-tokens@10.0.0",
+				"launch-editor@2.14.2": "launch-editor@2.14.2",
+				"launch-editor-middleware@2.14.2": "launch-editor-middleware@2.14.2",
+				"lilconfig@3.1.4": "lilconfig@3.1.4",
+				"loader-utils@3.3.1": "loader-utils@3.3.1",
+				"lodash.camelcase@4.3.0": "lodash.camelcase@4.3.0",
+				"magic-string@1.5.1": "magic-string@1.5.1",
+				"magic-string@0.30.21": "magic-string@0.30.21",
+				"mlly@1.8.2": "mlly@1.8.2",
+				"mrmime@2.0.1": "mrmime@2.0.1",
+				"normalize-path@3.0.0": "normalize-path@3.0.0",
+				"object-assign@4.1.1": "object-assign@4.1.1",
+				"obug@1.0.2": "obug@1.0.2",
+				"on-finished@2.3.0": "on-finished@2.3.0",
+				"open@10.2.0": "open@10.2.0",
+				"parse5@8.1.1": "parse5@8.1.1",
+				"parseurl@1.3.3": "parseurl@1.3.3",
+				"periscopic@4.0.3": "periscopic@4.0.3",
+				"picocolors@1.1.1": "picocolors@1.1.1",
+				"postcss-import@16.2.0": "postcss-import@16.2.0",
+				"postcss-load-config@6.0.1": "postcss-load-config@6.0.1",
+				"postcss-modules@9.1.4": "postcss-modules@9.1.4",
+				"postcss-modules-extract-imports@3.1.0": "postcss-modules-extract-imports@3.1.0",
+				"postcss-modules-local-by-default@4.2.0": "postcss-modules-local-by-default@4.2.0",
+				"postcss-modules-scope@3.2.1": "postcss-modules-scope@3.2.1",
+				"postcss-modules-values@4.0.0": "postcss-modules-values@4.0.0",
+				"postcss-selector-parser@7.1.6": "postcss-selector-parser@7.1.6",
+				"postcss-value-parser@4.2.0": "postcss-value-parser@4.2.0",
+				"readdirp@3.6.0": "readdirp@3.6.0",
+				"resolve.exports@2.0.4": "resolve.exports@2.0.4",
+				"run-applescript@7.1.0": "run-applescript@7.1.0",
+				"shell-quote@1.12.0": "shell-quote@1.12.0",
+				"sirv@3.0.2": "sirv@3.0.2",
+				"statuses@1.5.0": "statuses@1.5.0",
+				"std-env@4.3.0": "std-env@4.3.0",
+				"string-hash@1.1.3": "string-hash@1.1.3",
+				"strip-literal@4.0.0": "strip-literal@4.0.0",
+				"tinyexec@1.6.0": "tinyexec@1.6.0",
+				"to-regex-range@5.0.1": "to-regex-range@5.0.1",
+				"totalist@3.0.1": "totalist@3.0.1",
+				"ufo@1.6.4": "ufo@1.6.4",
+				"unpipe@1.0.0": "unpipe@1.0.0",
+				"util-deprecate@1.0.2": "util-deprecate@1.0.2",
+				"utils-merge@1.0.1": "utils-merge@1.0.1",
+				"vary@1.1.2": "vary@1.1.2",
+				"wasm-feature-detect@1.10.1": "wasm-feature-detect@1.10.1",
+				"ws@8.23.4": "ws@8.23.4",
+				"wsl-utils@0.1.0": "wsl-utils@0.1.0",
+				"zimmerframe@1.1.5": "zimmerframe@1.1.5"
+			},
+			"vite@7.3.8": {
+				"@jridgewell/gen-mapping@0.3.12": "@jridgewell/gen-mapping@0.3.12",
+				"@jridgewell/remapping@2.3.5": "@jridgewell/remapping@2.3.5",
+				"@jridgewell/resolve-uri@3.1.2": "@jridgewell/resolve-uri@3.1.2",
+				"@jridgewell/sourcemap-codec@1.5.5": "@jridgewell/sourcemap-codec@1.5.5",
+				"@jridgewell/trace-mapping@0.3.31": "@jridgewell/trace-mapping@0.3.31",
+				"@polka/compression@1.0.0-next.25": "@polka/compression@1.0.0-next.25",
+				"@polka/url@1.0.0-next.28": "@polka/url@1.0.0-next.28",
+				"@rolldown/pluginutils@1.0.0-beta.52": "@rolldown/pluginutils@1.0.0-beta.52",
+				"@rollup/plugin-alias@5.1.1": "@rollup/plugin-alias@5.1.1",
+				"@rollup/plugin-commonjs@29.0.0": "@rollup/plugin-commonjs@29.0.0",
+				"@rollup/plugin-dynamic-import-vars@2.1.4": "@rollup/plugin-dynamic-import-vars@2.1.4",
+				"@rollup/pluginutils@5.3.0": "@rollup/pluginutils@5.3.0",
+				"anymatch@3.1.3": "anymatch@3.1.3",
+				"artichokie@0.4.2": "artichokie@0.4.2",
+				"binary-extensions@2.3.0": "binary-extensions@2.3.0",
+				"braces@3.0.3": "braces@3.0.3",
+				"bundle-name@4.1.0": "bundle-name@4.1.0",
+				"cac@6.7.14": "cac@6.7.14",
+				"chokidar@3.6.0": "chokidar@3.6.0",
+				"commondir@1.0.1": "commondir@1.0.1",
+				"connect@3.7.0": "connect@3.7.0",
+				"convert-source-map@2.0.0": "convert-source-map@2.0.0",
+				"cors@2.8.5": "cors@2.8.5",
+				"cross-spawn@7.0.6": "cross-spawn@7.0.6",
+				"cssesc@3.0.0": "cssesc@3.0.0",
+				"default-browser@5.2.1": "default-browser@5.2.1",
+				"default-browser-id@5.0.0": "default-browser-id@5.0.0",
+				"define-lazy-prop@3.0.0": "define-lazy-prop@3.0.0",
+				"dotenv@16.6.1": "dotenv@16.6.1",
+				"dotenv@17.2.3": "dotenv@17.2.3",
+				"dotenv-expand@12.0.3": "dotenv-expand@12.0.3",
+				"ee-first@1.1.1": "ee-first@1.1.1",
+				"encodeurl@1.0.2": "encodeurl@1.0.2",
+				"entities@6.0.0": "entities@6.0.0",
+				"es-module-lexer@1.7.0": "es-module-lexer@1.7.0",
+				"escape-html@1.0.3": "escape-html@1.0.3",
+				"estree-walker@3.0.3": "estree-walker@3.0.3",
+				"estree-walker@2.0.2": "estree-walker@2.0.2",
+				"etag@1.8.1": "etag@1.8.1",
+				"fill-range@7.1.1": "fill-range@7.1.1",
+				"finalhandler@1.1.2": "finalhandler@1.1.2",
+				"follow-redirects@1.15.11": "follow-redirects@1.15.11",
+				"generic-names@4.0.0": "generic-names@4.0.0",
+				"glob-parent@5.1.2": "glob-parent@5.1.2",
+				"host-validation-middleware@0.1.2": "host-validation-middleware@0.1.2",
+				"http-proxy-3@1.22.0": "http-proxy-3@1.22.0",
+				"icss-utils@5.1.0": "icss-utils@5.1.0",
+				"is-binary-path@2.1.0": "is-binary-path@2.1.0",
+				"is-docker@3.0.0": "is-docker@3.0.0",
+				"is-extglob@2.1.1": "is-extglob@2.1.1",
+				"is-glob@4.0.3": "is-glob@4.0.3",
+				"is-inside-container@1.0.0": "is-inside-container@1.0.0",
+				"is-number@7.0.0": "is-number@7.0.0",
+				"is-reference@3.0.3": "is-reference@3.0.3",
+				"is-reference@1.2.1": "is-reference@1.2.1",
+				"is-wsl@3.1.0": "is-wsl@3.1.0",
+				"isexe@2.0.0": "isexe@2.0.0",
+				"js-tokens@9.0.1": "js-tokens@9.0.1",
+				"launch-editor@2.14.2": "launch-editor@2.14.2",
+				"launch-editor-middleware@2.14.2": "launch-editor-middleware@2.14.2",
+				"lilconfig@3.1.3": "lilconfig@3.1.3",
+				"loader-utils@3.3.1": "loader-utils@3.3.1",
+				"lodash.camelcase@4.3.0": "lodash.camelcase@4.3.0",
+				"magic-string@0.30.21": "magic-string@0.30.21",
+				"mlly@1.8.0": "mlly@1.8.0",
+				"mrmime@2.0.1": "mrmime@2.0.1",
+				"normalize-path@3.0.0": "normalize-path@3.0.0",
+				"object-assign@4.1.1": "object-assign@4.1.1",
+				"obug@1.0.2": "obug@1.0.2",
+				"on-finished@2.3.0": "on-finished@2.3.0",
+				"open@10.2.0": "open@10.2.0",
+				"parse5@8.0.0": "parse5@8.0.0",
+				"parseurl@1.3.3": "parseurl@1.3.3",
+				"path-key@3.1.1": "path-key@3.1.1",
+				"periscopic@4.0.2": "periscopic@4.0.2",
+				"picocolors@1.1.1": "picocolors@1.1.1",
+				"postcss-import@16.1.1": "postcss-import@16.1.1",
+				"postcss-load-config@6.0.1": "postcss-load-config@6.0.1",
+				"postcss-modules@6.0.1": "postcss-modules@6.0.1",
+				"postcss-modules-extract-imports@3.1.0": "postcss-modules-extract-imports@3.1.0",
+				"postcss-modules-local-by-default@4.2.0": "postcss-modules-local-by-default@4.2.0",
+				"postcss-modules-scope@3.2.1": "postcss-modules-scope@3.2.1",
+				"postcss-modules-values@4.0.0": "postcss-modules-values@4.0.0",
+				"postcss-selector-parser@7.1.0": "postcss-selector-parser@7.1.0",
+				"postcss-value-parser@4.2.0": "postcss-value-parser@4.2.0",
+				"readdirp@3.6.0": "readdirp@3.6.0",
+				"resolve.exports@2.0.3": "resolve.exports@2.0.3",
+				"run-applescript@7.0.0": "run-applescript@7.0.0",
+				"shebang-command@2.0.0": "shebang-command@2.0.0",
+				"shebang-regex@3.0.0": "shebang-regex@3.0.0",
+				"shell-quote@1.12.0": "shell-quote@1.12.0",
+				"sirv@3.0.2": "sirv@3.0.2",
+				"statuses@1.5.0": "statuses@1.5.0",
+				"string-hash@1.1.3": "string-hash@1.1.3",
+				"strip-literal@3.1.0": "strip-literal@3.1.0",
+				"to-regex-range@5.0.1": "to-regex-range@5.0.1",
+				"totalist@3.0.1": "totalist@3.0.1",
+				"tsconfck@3.1.6": "tsconfck@3.1.6",
+				"ufo@1.6.1": "ufo@1.6.1",
+				"unpipe@1.0.0": "unpipe@1.0.0",
+				"util-deprecate@1.0.2": "util-deprecate@1.0.2",
+				"utils-merge@1.0.1": "utils-merge@1.0.1",
+				"vary@1.1.2": "vary@1.1.2",
+				"which@2.0.2": "which@2.0.2",
+				"ws@8.18.3": "ws@8.18.3",
+				"wsl-utils@0.1.0": "wsl-utils@0.1.0"
+			}
+		},
+		"vendoredUsers": {
+			"vite": {
+				"@react-router/dev": [
+					"8.4.6"
+				],
+				"@remix-run/dev": [
+					"5.4.21",
+					"7.3.8"
+				]
+			}
+		},
+		"vendoredAffected": {
+			"vite@5.4.21": [
+				"@rollup/plugin-commonjs@26.0.1",
+				"brace-expansion@2.0.1",
+				"cross-spawn@7.0.3",
+				"follow-redirects@1.15.6",
+				"glob@10.4.5",
+				"launch-editor@2.9.1",
+				"minimatch@9.0.5",
+				"parse5@7.1.2",
+				"picomatch@2.3.1",
+				"postcss-selector-parser@6.1.1",
+				"shell-quote@1.8.1",
+				"ws@8.18.0",
+				"yaml@2.5.0"
+			],
+			"vite@8.4.6": [
+				"postcss-selector-parser@7.1.6"
+			],
+			"vite@7.3.8": [
+				"cross-spawn@7.0.6",
+				"follow-redirects@1.15.11",
+				"parse5@8.0.0",
+				"postcss-selector-parser@7.1.0",
+				"ws@8.18.3"
+			]
+		},
 		"packages": {
 			"@react-router/architect": "8.5.5",
 			"@react-router/cloudflare": "8.5.5",
@@ -20592,7 +22431,7 @@
 	},
 	{
 		"date": "2027-01-01",
-		"collectedAt": "2027-01-01T20:30:41.862Z",
+		"collectedAt": "2027-01-01T22:08:10.839Z",
 		"framework": "solid",
 		"packageCount": 27,
 		"core": {
@@ -20618,7 +22457,7 @@
 			},
 			"dependencyDetails": {
 				"installScripts": [
-					"platform builds of vite@8.4.6"
+					"fsevents@2.3.3"
 				],
 				"deprecated": []
 			},
@@ -21080,7 +22919,7 @@
 		"dependencyDetails": {
 			"installScripts": [
 				"esbuild@0.28.2",
-				"platform builds of rollup@4.71.1"
+				"fsevents@2.3.3"
 			],
 			"deprecated": []
 		},
@@ -21315,7 +23154,7 @@
 	},
 	{
 		"date": "2027-01-01",
-		"collectedAt": "2027-01-01T20:22:55.337Z",
+		"collectedAt": "2027-01-01T21:58:38.014Z",
 		"framework": "svelte",
 		"packageCount": 48,
 		"core": {
@@ -21341,7 +23180,7 @@
 			},
 			"dependencyDetails": {
 				"installScripts": [
-					"platform builds of vite@8.4.6"
+					"fsevents@2.3.3"
 				],
 				"deprecated": []
 			},
@@ -21938,7 +23777,7 @@
 		"dependencyDetails": {
 			"installScripts": [
 				"esbuild@0.28.2",
-				"platform builds of vite@8.4.6",
+				"fsevents@2.3.3",
 				"svelte-preprocess@4.10.7",
 				"svelte-preprocess@6.0.6",
 				"workerd@1.20261217.1"
@@ -22288,7 +24127,7 @@
 	},
 	{
 		"date": "2027-01-01",
-		"collectedAt": "2027-01-01T20:29:52.634Z",
+		"collectedAt": "2027-01-01T22:07:12.231Z",
 		"framework": "tanstack-start",
 		"packageCount": 81,
 		"core": {
@@ -24535,7 +26374,7 @@
 				"esbuild@0.24.2",
 				"esbuild@0.25.12",
 				"esbuild@0.28.2",
-				"platform builds of chokidar@3.6.0",
+				"fsevents@2.3.3",
 				"vue-demi@0.14.10"
 			],
 			"deprecated": [
@@ -25377,7 +27216,7 @@
 	},
 	{
 		"date": "2027-01-01",
-		"collectedAt": "2027-01-01T20:33:01.153Z",
+		"collectedAt": "2027-01-01T22:11:39.458Z",
 		"framework": "vite",
 		"packageCount": 24,
 		"core": {
@@ -25403,7 +27242,7 @@
 			},
 			"dependencyDetails": {
 				"installScripts": [
-					"platform builds of vite@8.4.6"
+					"fsevents@2.3.3"
 				],
 				"deprecated": []
 			},
@@ -25817,7 +27656,7 @@
 			"installScripts": [
 				"@swc/core@1.16.32",
 				"core-js@3.52.0",
-				"platform builds of vite@8.4.6"
+				"fsevents@2.3.3"
 			],
 			"deprecated": []
 		},
