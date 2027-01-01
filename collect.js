@@ -16,6 +16,7 @@ const GITHUB = "https://raw.githubusercontent.com";
 const SNAPSHOTS = new URL("./data/snapshots/", import.meta.url);
 const ADVISORIES_FILE = new URL("./data/advisories.json", import.meta.url);
 const MALWARE_FILE = new URL("./data/malware.json", import.meta.url);
+const DEPENDENCIES_FILE = new URL("./data/dependencies.json", import.meta.url);
 const SEVERITIES = ["info", "low", "moderate", "high", "critical"];
 
 const run = promisify(execFile);
@@ -542,6 +543,28 @@ async function getMalware(owned) {
 		.sort((a, b) => a.published.localeCompare(b.published) || a.name.localeCompare(b.name));
 }
 
+// Dependencies that official packages use directly, with every installed version and the official packages using them, for comparing frameworks.
+function getInstalled({ lock }, official) {
+	let versions = new Map();
+	for (let [path, { version, os, cpu }] of Object.entries(lock)) {
+		if (path && version && !os && !cpu) {
+			let name = lockName(lock, path);
+			versions.set(name, (versions.get(name) || new Set()).add(version));
+		}
+	}
+	let users = new Map();
+	for (let name of official.toSorted()) {
+		let path = `node_modules/${name}`;
+		for (let child of lock[path] ? resolveEdges(lock, path) : []) {
+			let dep = lockName(lock, child);
+			if (versions.has(dep)) {
+				users.set(dep, (users.get(dep) || new Set()).add(name));
+			}
+		}
+	}
+	return Object.fromEntries([...users].sort(([a], [b]) => a.localeCompare(b)).map(([name, used]) => [name, { versions: [...versions.get(name)].sort(compareVersions), users: [...used] }]));
+}
+
 // Lists only what npm installs, since bundled copies never run install scripts or show deprecation notices.
 const getDependencyDetails = ({ installScripts, deprecated }) => ({ installScripts, deprecated });
 
@@ -680,6 +703,7 @@ function summarize(report, date, owned, vendoredUnder = new Map()) {
 	}
 
 	return {
+		reached,
 		flagged: new Map([...rank.keys()].map(name => [name, { name, severity: severityOf(name), ...(bundlersOf.has(name) && { bundlers: bundlersOf.get(name) }) }])),
 		dependencies: report.installed.size,
 		thirdPartyDependencies: [...report.installed.values()].filter(name => !owned.has(name)).length,
@@ -697,6 +721,7 @@ function summarize(report, date, owned, vendoredUnder = new Map()) {
 
 // Fetches every framework's metadata before collecting, so a failed fetch exits before any snapshots are written.
 let ecosystems = new Map();
+let installed = {};
 for (let framework of selected) {
 	console.log(`${framework.name}: fetching package metadata`);
 	ecosystems.set(framework, await getEcosystem(framework));
@@ -767,9 +792,17 @@ for (let framework of flags.malware ? [] : selected) {
 			let report = aliases.length ? await audit([...packages, ...peers, ...bundlers, ...aliases], date) : plain;
 			linkBundledPeers(report, vendored, aliasOf);
 			await fetchPublishedDates(report);
-			let { flagged, ...summary } = summarize(report, date, owned, vendoredUnder);
+			let { flagged, reached, ...summary } = summarize(report, date, owned, vendoredUnder);
 			Object.assign(snapshot, summary);
 			snapshot.dependencyDetails = getDependencyDetails(plain);
+			if (date === today) {
+				installed[framework.id] = {
+					dependencies: getInstalled(plain, packages.map(([name]) => name)),
+					// Names behind each package's vulnerability count, so counts can combine across packages without duplicates.
+					severities: Object.fromEntries([...flagged.values()].map(({ name, severity }) => [name, severity])),
+					vulnerable: Object.fromEntries([...reached].map(([name, names]) => [name, [...names].sort()])),
+				};
+			}
 			for (let p of snapshot.vulnerablePackages) {
 				if (vendoredBy.has(p.name)) {
 					p.vendoredBy = vendoredBy.get(p.name);
@@ -798,6 +831,15 @@ for (let framework of flags.malware ? [] : selected) {
 
 		await save(snapshot);
 	}
+}
+
+// Keeps only the latest trees, since full lists per day would grow the data quickly.
+if (Object.keys(installed).length) {
+	let previous = {};
+	try {
+		previous = JSON.parse(await readFile(DEPENDENCIES_FILE, "utf8"));
+	} catch {}
+	await writeFile(DEPENDENCIES_FILE, JSON.stringify({ ...previous, ...installed }) + "\n");
 }
 
 // Runs last and never throws, so an OSV outage keeps the previous records and the new snapshots.
