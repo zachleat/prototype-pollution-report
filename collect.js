@@ -556,6 +556,29 @@ function getInstalled({ lock, dependents }) {
 	return Object.fromEntries([...versions].sort(([a], [b]) => a.localeCompare(b)).map(([name, found]) => [name, { versions: [...found].sort(compareVersions), users: [...(dependents.get(name) || [])].sort() }]));
 }
 
+// The nearest official packages above each flagged dependency version, following the install tree up from every copy.
+function getFlagSources({ lock, parentPaths, installScripts, deprecated }, official) {
+	let sources = Object.fromEntries([...new Set([...installScripts, ...deprecated])].sort().map(key => [key, new Set()]));
+	for (let start of Object.keys(lock)) {
+		let found = start && sources[`${lockName(lock, start)}@${lock[start].version}`];
+		if (!found) {
+			continue;
+		}
+		let seen = new Set([start]);
+		for (let path of seen) {
+			for (let parent of parentPaths.get(path) || []) {
+				let name = parent && lockName(lock, parent);
+				if (parent === `node_modules/${name}` && official.has(name)) {
+					found.add(name);
+				} else if (parent) {
+					seen.add(parent);
+				}
+			}
+		}
+	}
+	return Object.fromEntries(Object.entries(sources).map(([key, found]) => [key, [...found].sort()]));
+}
+
 // Lists only what npm installs, since bundled copies never run install scripts or show deprecation notices.
 const getDependencyDetails = ({ installScripts, deprecated }) => ({ installScripts, deprecated });
 
@@ -789,6 +812,7 @@ for (let framework of flags.malware ? [] : selected) {
 				let tree = getInstalled(plain);
 				installed[framework.id] = {
 					dependencies: tree,
+					flagSources: getFlagSources(plain, new Set(packages.map(([name]) => name))),
 					// Names missing above, like bundled copies, to tell an unaffected dependency from an absent one.
 					others: [...new Set(Object.keys(report.lock).filter(Boolean).map(path => lockName(report.lock, path)))].filter(name => !tree[name]).sort(),
 				};

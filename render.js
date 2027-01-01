@@ -452,6 +452,7 @@ let dependencyDetails = ({ dependencyDetails: w }, f) => {
 	</div>`;
 };
 
+const MAX_VIA = 2;
 let flagList = (f, value, label, flag) => {
 	if (!value?.length) {
 		return "";
@@ -461,7 +462,9 @@ let flagList = (f, value, label, flag) => {
 		let at = spec.lastIndexOf("@");
 		let name = spec.slice(0, at);
 		let version = spec.slice(at + 1);
-		return `<li class="bundled">${prefix ?? ""}<a href="https://www.npmjs.com/package/${esc(name)}/v/${esc(version)}">${esc(name)}</a> <span class="muted">${esc(version)}</span></li>`;
+		let via = dependencies[f.id]?.flagSources?.[key] || [];
+		let more = via.length - MAX_VIA;
+		return `<li class="bundled">${prefix ?? ""}<a href="https://www.npmjs.com/package/${esc(name)}/v/${esc(version)}">${esc(name)}</a> <span class="muted">${esc(version)}</span>${via.length ? ` <span class="muted" title="${esc(via.join(", "))}">via ${via.slice(0, MAX_VIA).map(esc).join(", ")}${more > 0 ? `, and ${num(more)} more` : ""}</span>` : ""}</li>`;
 	}).join("")}`;
 };
 
@@ -912,7 +915,7 @@ summary { cursor: pointer; color: var(--text-2); font-size: 0.875em; }
 .ecosystem summary { color: var(--text); font-size: 0.9375em; }
 .cause { text-align: center; padding-inline: 0.3em; }
 .cause .icon { margin: 0; }
-.badge.zero { color: var(--muted); box-shadow: inset 0 0 0 1px var(--grid); opacity: 0.6; }
+.badge.zero { color: var(--text-2); box-shadow: inset 0 0 0 1px var(--axis); }
 .absent { color: var(--muted); opacity: 0.6; }
 .packages { columns: 18em; list-style: disc; padding: 0; margin: 0.75em 0 0; font-size: 0.8125em; }
 /* Each item gets its own margin, not padding on the list, so markers stay inside every column. */
