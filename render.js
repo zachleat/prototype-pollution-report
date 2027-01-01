@@ -677,9 +677,11 @@ let usedBy = ({ uses }) => latest.map(({ f }) => {
 	let more = official.length - MAX_NAMES;
 	return `<td class="cause"><span title="${esc(`${f.name}: ${official.slice(0, MAX_NAMES).join(", ")}${more > 0 ? `, and ${num(more)} more` : ""}`)}">${num(official.length)}</span></td>`;
 }).join("");
-let sharedRows = [...shared]
-	.sort(([a, x], [b, y]) => y.frameworks - x.frameworks || y.official.size - x.official.size || a.localeCompare(b))
-	.slice(0, TOP_SHARED)
+let rankedShared = [...shared]
+	.sort(([a, x], [b, y]) => y.frameworks - x.frameworks || y.official.size - x.official.size || a.localeCompare(b));
+// Ties with the last row's framework count all show.
+let topShared = rankedShared.filter(([, { frameworks }]) => frameworks >= (rankedShared[TOP_SHARED - 1]?.[1].frameworks ?? 1));
+let sharedRows = topShared
 	.map(([name, entry]) => `<tr>
 		<th scope="row"><a href="https://www.npmjs.com/package/${esc(name)}">${esc(name)}</a></th>
 		<td class="n strong">${num(entry.frameworks)}</td>
@@ -1058,7 +1060,7 @@ ${rootCauses && `		<li><a href="#causes">Root Causes</a></li>
 ${rootCauses}<section class="card" id="shared">
 	<hgroup>
 		<h2>Shared Dependencies</h2>
-		<p class="note">The ${TOP_SHARED} dependencies that official packages in the most frameworks install, directly or through other packages.</p>
+		<p class="note">The ${num(topShared.length)} dependencies that official packages in the most frameworks install, directly or through other packages.</p>
 	</hgroup>
 	<div class="stack">
 		<div class="scroll"><table class="scoreboard compact">
