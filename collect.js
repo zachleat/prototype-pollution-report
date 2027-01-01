@@ -842,6 +842,8 @@ for (let framework of flags.malware ? [] : selected) {
 		}
 		snapshot.packages = Object.fromEntries(packages);
 		snapshot.published = Object.fromEntries(packages.map(([name, version]) => [name, ecosystem.find(p => p.name === name).time[version]?.slice(0, 10)]));
+		// Names whose collected version was published with an npm provenance attestation.
+		snapshot.provenance = packages.filter(([name, version]) => ecosystem.find(p => p.name === name).versions[version].dist.attestations?.provenance).map(([name]) => name);
 
 		await save(snapshot);
 	}

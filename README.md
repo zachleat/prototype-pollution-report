@@ -11,6 +11,8 @@ Ecosystems are defined in `frameworks.js` as npm orgs (optionally narrowed by a 
 
 Past dates are point-in-time: packages resolve with `npm install --before`, and only advisories published by that date count (publish dates from OSV.dev, cached in `data/advisories.json`). Deprecated counts use today's status even for past dates, because npm doesn't record when a package was deprecated.
 
+Provenance records which official packages' checked versions have an npm provenance attestation; the attestations themselves aren't verified.
+
 Ecosystem installs use `--legacy-peer-deps` because official packages' peer ranges conflict; core packages are also audited alone with their required peers installed.
 
 Next.js's precompiled `dist/compiled` packages are audited as regular dependencies, with versions read from the release tag's `package.json` files on GitHub. Vite's bundled packages, listed in its `LICENSE.md`, are audited the same way wherever Vite appears in the install tree, with versions read from the release tag's `pnpm-lock.yaml`.
@@ -18,4 +20,5 @@ Next.js's precompiled `dist/compiled` packages are audited as regular dependenci
 Icons:
 
 - [Font Awesome](https://fontawesome.com/)
+- [Octicons](https://primer.style/octicons/) (MIT): provenance icon in `logos.js`
 - [Simple Icons](https://simpleicons.org/) (CC0): Nuxt, Next.js, Astro, Gatsby, TanStack, Solid, Remix, Preact, Lit and Vite logos in `logos.js`

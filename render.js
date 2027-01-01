@@ -2,6 +2,7 @@ import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { faCircleCheck as faCircleCheckRegular, faCircleXmark } from "@fortawesome/free-regular-svg-icons";
 import { faArrowDown, faArrowUp, faArrowUpRightFromSquare, faBook, faBoxOpen, faBug, faCircleCheck, faCircleInfo, faCircleXmark as faCircleXmarkSolid, faCloud, faCloudBolt, faCloudRain, faCloudShowersHeavy, faCloudSun, faCube, faDiagramProject, faShieldHalved, faSun } from "@fortawesome/free-solid-svg-icons";
 import frameworks from "./frameworks.js";
+import { unverified, verified } from "./logos.js";
 
 const SNAPSHOTS = new URL("./data/snapshots/", import.meta.url);
 const snapshotFiles = (await readdir(SNAPSHOTS)).filter(name => name.endsWith(".json")).sort();
@@ -53,6 +54,12 @@ const age = published => {
 	let label = days <= 30 ? `${days}d` : Math.round(days / 30.44) <= 12 ? `${Math.round(days / 30.44)}mo` : `${Math.round(days / 365.25 * 2) / 2}y`;
 	return ` <span class="badge age" title="Published ${formatDate(published)}">${label}</span>`;
 };
+
+// Links to the report npm shows on the version's page.
+const provenanceBadge = (s, name, version) => s.provenance?.includes(name) ? ` <a class="badge provenance" href="https://www.npmjs.com/package/${esc(name)}/v/${esc(version)}#provenance" aria-label="Published with provenance" title="Published with provenance">${kindIcon("provenance")}</a>` : "";
+const missingProvenance = (s, name) => s.provenance && !s.provenance.includes(name) ? ` <span class="badge provenance" role="img" aria-label="Published without provenance" title="Published without provenance">${kindIcon("no-provenance")}</span>` : "";
+// Snapshots from before provenance was collected show a dash.
+const provenanceCount = s => s.provenance ? `${Math.round(s.provenance.length / s.packageCount * 100)}%${s.provenance.length ? `<br><span class="third-party">(${num(s.provenance.length)})</span>` : ""}` : `<span class="muted">—</span>`;
 
 // Fallback data only gets the outdated treatment once it's more than three days older than the latest collection.
 const isOutdated = date => date && time(latestDate) - time(date) > 3 * 864e5;
@@ -133,10 +140,12 @@ const sprite = `<svg class="sprite" aria-hidden="true">${[
 	symbol("kind-vulnerability", faBug),
 	symbol("kind-dependency", faDiagramProject),
 	symbol("kind-advisory", faShieldHalved),
+	symbol("kind-provenance", verified),
+	symbol("kind-no-provenance", unverified),
 	symbol("docs", faBook),
 	symbol("external", faArrowUpRightFromSquare),
 ].join("")}</svg>`;
-const kindIcon = kind => `<svg class="kind" aria-hidden="true"><use href="#kind-${kind}"/></svg>`;
+const kindIcon = kind => `<svg class="kind ${kind}" aria-hidden="true"><use href="#kind-${kind}"/></svg>`;
 const icon = f => `<svg class="icon" aria-hidden="true" style="fill:var(--series-${f.slot})"><use href="#icon-${f.id}"/></svg>`;
 
 // Only the most severe pill is labeled; the rest show counts, with the severity in the tooltip.
@@ -477,6 +486,7 @@ let scoreboard = `<div class="scroll"><table class="scoreboard">
 		<th class="n">${kindIcon("vulnerability")}Vulnerabilities missing<br>from npm audit</th>
 		<th class="n">${kindIcon("advisory")}GitHub<br>Advisories</th>
 		<th class="n">${kindIcon("package")}Packages<br><span class="third-party">(Vulnerable)</span></th>
+		<th class="n">${kindIcon("provenance")}With<br>Provenance</th>
 		<th class="n">${kindIcon("dependency")}Dependencies<br>Used</th>
 		<th class="n">${kindIcon("dependency")}Dependency<br>Flags</th>
 	</tr></thead>
@@ -488,6 +498,7 @@ let scoreboard = `<div class="scroll"><table class="scoreboard">
 		<td class="n">${missingVulnerabilities(s)}</td>
 		<td class="n">${num(s.advisories.total)}</td>
 		<td class="n">${num(s.packageCount)}<br><span class="third-party">(${num(officialAffected(s))})</span></td>
+		<td class="n">${provenanceCount(s)}</td>
 		<td class="n">${num(s.dependencies)}</td>
 		<td class="n">${dependencyDetails(s, f)}</td>
 	</tr>`).join("")}</tbody>
@@ -509,9 +520,9 @@ let coreScoreboard = `<div class="scroll"><table class="scoreboard">
 		<th class="n">${kindIcon("dependency")}Dependencies<br>Used</th>
 		<th class="n">${kindIcon("dependency")}Dependency<br>Flags</th>
 	</tr></thead>
-	<tbody>${latestCore.map(({ f, date, s: { core, published } }) => `<tr${rowClass(date, core.vulnerabilities.total > 0 && "critical")}>
+	<tbody>${latestCore.map(({ f, date, s, s: { core, published } }) => `<tr${rowClass(date, core.vulnerabilities.total > 0 && "critical")}>
 		<td>${vulnerableIcon(core.vulnerabilities.total)}</td>
-		<th scope="row">${icon(f)}<a href="https://www.npmjs.com/package/${esc(core.name)}/v/${esc(core.version)}">${esc(core.name)}</a>${requestTimeCaution(f, core.vulnerabilities.total)} <span class="muted">${esc(core.version)}</span>${age(published?.[core.name])}${stale(date)}</th>
+		<th scope="row">${icon(f)}<a href="https://www.npmjs.com/package/${esc(core.name)}/v/${esc(core.version)}">${esc(core.name)}</a>${provenanceBadge(s, core.name, core.version)}${missingProvenance(s, core.name)}${requestTimeCaution(f, core.vulnerabilities.total)} <span class="muted">${esc(core.version)}</span>${age(published?.[core.name])}${stale(date)}</th>
 		<td class="n strong"><span class="total">${num(core.vulnerabilities.total)}</span>${delta(core.vulnerabilities.total, get(baseline, f.id)?.core?.vulnerabilities.total)}<br>${severityCounts(core.vulnerabilities)}</td>
 		<td class="spark">${sparkline(f, s => s.core?.vulnerabilities.total)}</td>
 		<td class="n">${missingVulnerabilities(core)}</td>
@@ -532,7 +543,7 @@ let details = latest.map(({ f, s, date }) => `<details class="ecosystem">
 		let vuln = s.vulnerablePackages.find(p => p.name === name && !p.vendoredBy);
 		let bundling = Object.entries(s.vendoredUsers || {}).filter(([, users]) => users[name]).map(([parent, users]) => ` <span class="badge bundling" title="${parent === name ? "Bundles its dependencies" : `Installs ${esc(parent)}, which bundles its dependencies`}"><svg class="bundle" aria-hidden="true"><use href="#bundle"/></svg>${esc(parent)}${parent === name ? "" : ` ${users[name].map(esc).join(", ")}`}</span>`).join("");
 		let published = age(s.published?.[name]).trim();
-		return `<li>${published ? `${published} ` : ""}${vuln ? `${packagePills(vuln).trim()} ` : ""}<a href="https://www.npmjs.com/package/${esc(name)}/v/${esc(version)}">${esc(name)}</a> <span class="muted">${esc(version)}</span>${bundling}</li>`;
+		return `<li>${published ? `${published} ` : ""}${vuln ? `${packagePills(vuln).trim()} ` : ""}<a href="https://www.npmjs.com/package/${esc(name)}/v/${esc(version)}">${esc(name)}</a>${provenanceBadge(s, name, version)}${missingProvenance(s, name)} <span class="muted">${esc(version)}</span>${bundling}</li>`;
 	}).join("")}${bundles(s).map(({ parent, version, specs, affected }) => {
 		let clean = specs.length - affected.length;
 		return `<li class="bundled-heading">Bundled by <span class="badge bundling"><svg class="bundle" aria-hidden="true"><use href="#bundle"/></svg>${esc(parent)}${version && !s.packages[parent] ? ` ${esc(version)}` : ""}</span></li>` + affected.map(spec => {
@@ -946,6 +957,8 @@ h1 .badge { font-size: 0.5em; vertical-align: middle; }
 .badge.stale { background: var(--caution); color: #0b0b0b; font-weight: 600; }
 .badge.key { opacity: 0.65; }
 .badge.bundling { background: rgb(100 108 255 / 0.14); }
+.badge.provenance { padding: 0; vertical-align: -0.125em; }
+.badge.provenance .kind { margin: 0; }
 .badge.rank { font-size: 1.25em; }
 /* A zero-width space gives the icon-only pill the same height and baseline as the text pills. */
 .badge.rank::before { content: "\\200b"; }
@@ -984,6 +997,8 @@ h1 .badge { font-size: 0.5em; vertical-align: middle; }
 .trend-chart { display: flex; flex-direction: column; gap: 0.4375em; }
 .affected p, .trend-chart .note { text-align: center; }
 .bundle, .docs, .kind { width: 1em; height: 1em; vertical-align: -0.125em; margin-inline-end: 0.3em; fill: currentColor; }
+.kind.provenance { fill: var(--good); }
+.kind.no-provenance { fill: var(--critical); }
 .external { width: 0.75em; height: 0.75em; margin-inline-start: 0.3em; fill: currentColor; }
 .badge.rank.none .weather { fill: light-dark(#f9cc05, var(--sun)); }
 </style>
@@ -1049,6 +1064,7 @@ ${rootCauses && `		<li><a href="#causes">Root Causes</a></li>
 			<li>Advisories are distinct GitHub security advisories matched anywhere in the install tree. One advisory can flag every package that depends on the affected one, and one package can have several advisories, so this can be higher or lower than Vulnerabilities.</li>
 			<li>Dependencies are unique <code>name@version</code> pairs across the whole ecosystem, installed together in one tree. Shared dependencies count once per version. Platform-specific builds of a native package (one per OS and CPU) count once.</li>
 			<li>Dependency flags count installed packages that run scripts on install or are deprecated today. Bundled dependencies aren’t included.</li>
+			<li>Provenance counts official packages whose checked version has an <a href="https://docs.npmjs.com/generating-provenance-statements">npm provenance attestation</a>, which links it to the source commit and workflow that built it. It doesn’t mean the code is safe, and it doesn’t affect forecasts.</li>
 			<li>Snapshots are fresh installs, which pick up the newest patch releases each package allows.</li>
 			<li>Each ecosystem also installs its core package’s required peer dependencies, like Vite for SvelteKit or React for Next.js, and its core package’s version of Vite (or the latest Vite, if the core doesn’t use it), so older versions from stale packages don’t displace it. Peer dependencies of other official packages aren’t installed.</li>
 		</ul>
@@ -1212,7 +1228,7 @@ for (let f of frameworks) {
 	let vulnerable = new Map(s.vulnerablePackages.map(p => [p.name, p]));
 	let packages = Object.fromEntries(Object.keys(s.packages).sort().map(name => {
 		let p = vulnerable.get(name);
-		return [name, { version: s.packages[name], vulnerabilities: vulnCounts(p?.vulnerabilities), ...(p ? p.advisories && { advisories: p.advisories } : { advisories: [] }) }];
+		return [name, { version: s.packages[name], ...(s.provenance && { provenance: s.provenance.includes(name) }), vulnerabilities: vulnCounts(p?.vulnerabilities), ...(p ? p.advisories && { advisories: p.advisories } : { advisories: [] }) }];
 	}));
 	let core = s.core && { name: s.core.name, version: s.core.version, vulnerabilities: vulnCounts(s.core.vulnerabilities) };
 	await writeFile(new URL(`${f.id}.json`, API), JSON.stringify({ framework: f.id, date: s.date, collectedAt: s.collectedAt, core, packages }));
