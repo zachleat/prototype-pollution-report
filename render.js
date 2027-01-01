@@ -573,6 +573,44 @@ let malwareSection = new Set(incidents.map(({ f }) => f.id)).size > 1 ? `<hgroup
 		<p class="footnote">Only includes malware reported to <a href="https://osv.dev/">OSV.dev</a>, under package names each framework owns today. Dates are when each report was published.</p>
 	</div>` : "";
 
+const TOP_CAUSES = 20;
+
+let causes = new Map();
+for (let { f, s } of latest) {
+	for (let { name, severity, affected } of s.rootCauses || []) {
+		causes.set(name, [...(causes.get(name) || []), { f, severity, affected }]);
+	}
+}
+let totalAffected = uses => uses.reduce((sum, { affected }) => sum + affected, 0);
+// Snapshots from before root causes were collected don't have any, so the section waits for data.
+let rootCauseRows = [...causes]
+	.sort(([a, x], [b, y]) => y.length - x.length || totalAffected(y) - totalAffected(x) || a.localeCompare(b))
+	.slice(0, TOP_CAUSES)
+	.map(([name, uses]) => `<tr>
+		<th scope="row"><a href="https://www.npmjs.com/package/${esc(name)}">${esc(name)}</a></th>
+		<td class="n strong">${num(totalAffected(uses))}</td>
+		<td><ul class="causes">${uses.sort((a, b) => b.affected - a.affected).map(({ f, severity, affected }) => `<li>${icon(f)}${esc(f.name)} <span class="badge ${severity}" role="img" aria-label="${num(affected)} affected, ${severity}" title="${num(affected)} affected, ${severity}">${num(affected)}</span></li>`).join("")}</ul></td>
+	</tr>`).join("");
+let rootCauses = rootCauseRows && `<section class="card" id="causes">
+	<hgroup>
+		<h2>Root Causes</h2>
+		<p class="note">The ${TOP_CAUSES} dependencies behind vulnerabilities in the most ecosystems.</p>
+	</hgroup>
+	<div class="stack">
+		<div class="scroll"><table class="scoreboard compact">
+			<thead><tr>
+				<th>${kindIcon("dependency")}Dependency</th>
+				<th class="n">${kindIcon("vulnerability")}Vulnerabilities</th>
+				<th>Frameworks affected<br>${SEVERITIES.map(sev => `<span class="badge ${sev} key">${sev}</span>`).join(" ")}</th>
+			</tr></thead>
+			<tbody>${rootCauseRows}</tbody>
+		</table></div>
+		<p class="footnote">Root causes are packages with their own advisories. Each count is the vulnerable packages it’s behind in that ecosystem, including itself, colored by its worst advisory there. One vulnerable package can have several causes, so counts overlap.</p>
+	</div>
+</section>
+
+`;
+
 let failures = snapshots.filter(s => s.error);
 
 let html = `<!doctype html>
@@ -799,6 +837,7 @@ tbody tr.outdated > :is(th, td) { background: light-dark(rgb(227 184 94 / 0.08),
 .sub { display: block; line-height: 1.1; margin-block-start: 0.25em; }
 summary { cursor: pointer; color: var(--text-2); font-size: 0.875em; }
 .ecosystem summary { color: var(--text); font-size: 0.9375em; }
+.causes { display: flex; flex-wrap: wrap; gap: 0.25em 1em; list-style: none; margin: 0; padding: 0; }
 .packages { columns: 18em; list-style: disc; padding: 0; margin: 0.75em 0 0; font-size: 0.8125em; }
 /* Each item gets its own margin, not padding on the list, so markers stay inside every column. */
 .packages li { break-inside: avoid; padding-block: 0.1em; margin-inline-start: 1.25em; }
@@ -903,7 +942,8 @@ ${sprite}
 <nav class="toc" aria-label="Table of contents">
 	<ol>
 		<li><a href="#ecosystem">Ecosystem Scoreboard</a></li>
-		<li><a href="#packages">Full Package Lists</a></li>
+${rootCauses && `		<li><a href="#causes">Root Causes</a></li>
+`}		<li><a href="#packages">Full Package Lists</a></li>
 		<li><a href="#core">Core-only Scoreboard</a></li>
 		<li><a href="#architecture">Architecture Overview</a></li>
 	</ol>
@@ -935,7 +975,7 @@ ${sprite}
 	${failures.length ? `<p class="note">Missing data, where the install failed: ${failures.map(s => `${esc(series.find(f => f.id === s.framework)?.name ?? s.framework)} on ${formatDate(s.date)}`).join(", ")}.</p>` : ""}
 </section>
 
-<section class="card" id="packages">
+${rootCauses}<section class="card" id="packages">
 	<h2>Full Package Lists</h2>
 	<div class="stack">
 		${details}

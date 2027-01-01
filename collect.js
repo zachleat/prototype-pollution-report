@@ -642,6 +642,23 @@ function summarize(report, date, owned, vendoredUnder = new Map()) {
 	]);
 	let severityOf = name => SEVERITIES[rank.get(name)];
 
+	// Packages with their own advisories, with how many vulnerable packages (themselves included) each one is behind; packages with several causes count under each.
+	let rootCauses = [...rank.keys()].flatMap(name => {
+		let own = vulns[name].via.filter(via => typeof via === "object" && isPublic(via)).map(via => SEVERITIES.indexOf(via.severity));
+		if (!own.length) {
+			return [];
+		}
+		let affected = new Set([name]);
+		for (let cause of affected) {
+			for (let dependent of rank.keys()) {
+				if (vulns[dependent].via.includes(cause)) {
+					affected.add(dependent);
+				}
+			}
+		}
+		return [{ name, severity: SEVERITIES[Math.max(...own)], affected: affected.size }];
+	}).sort((a, b) => b.affected - a.affected || a.name.localeCompare(b.name));
+
 	// Vulnerable packages in each direct dependency's installed tree, since npm only flags a dependent when no version in its range is safe, even if a fresh install picks a vulnerable one.
 	let reached = new Map();
 	let paths = Object.keys(report.lock).filter(Boolean);
@@ -668,6 +685,7 @@ function summarize(report, date, owned, vendoredUnder = new Map()) {
 		thirdPartyDependencies: [...report.installed.values()].filter(name => !owned.has(name)).length,
 		vulnerabilities: count([...rank.keys()].map(severityOf)),
 		advisories: count([...advisories.values()]),
+		rootCauses,
 		advisorySeverities: Object.fromEntries([...advisories].map(([url, severity]) => [advisoryId(url) ?? url, severity]).sort(([a], [b]) => a.localeCompare(b))),
 		// Third-party names with every severity that affects them, so the report can count each once across frameworks.
 		vulnerableDependencies: Object.fromEntries([...rank.keys()].filter(name => !owned.has(name)).sort().map(name => [name, [...new Set([severityOf(name), ...vulns[name].via.filter(via => typeof via === "object" && isPublic(via)).map(via => via.severity)])]])),
